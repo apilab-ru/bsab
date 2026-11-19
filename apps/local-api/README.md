@@ -15,12 +15,12 @@ A local NestJS companion server for **BSAB**. It runs on the same PC as Beat Sab
 
 Swagger UI: `https://localhost:3333/swagger`
 
-| Tag | Endpoints |
-| --- | --- |
-| `maps` | `GET maps?offset&limit`, `GET maps/ids`, `GET maps/install`, `POST maps/:id/upload-video` (multipart field `video`, optional `details` JSON), `PATCH maps/:id/cinema` |
-| `playlists` | `GET playlists`, `POST playlists`, `PATCH playlists/:id`, `DELETE playlists/:id`, `POST playlists/:playlistId/add-song/:songId` |
-| `proxy` | `GET proxy/file?file=`, `GET proxy/source?file=` (zip of a map folder) |
-| static | `GET /map/<mapFolder>/<file>` |
+| Tag         | Endpoints                                                                                                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `maps`      | `GET maps?offset&limit`, `GET maps/ids`, `GET maps/install`, `POST maps/:id/upload-video` (multipart field `video`, optional `details` JSON), `PATCH maps/:id/cinema` |
+| `playlists` | `GET playlists`, `POST playlists`, `PATCH playlists/:id`, `DELETE playlists/:id`, `POST playlists/:playlistId/add-song/:songId`                                       |
+| `proxy`     | `GET proxy/file?file=`, `GET proxy/source?file=` (zip of a map folder)                                                                                                |
+| static      | `GET /map/<mapFolder>/<file>`                                                                                                                                         |
 
 There is also a `local-parser` module (`GET parser/sync`) that syncs local maps with the remote BSAB API (`apiEndpoint`). It is currently disabled in `app.module.ts`.
 
@@ -28,15 +28,15 @@ There is also a `local-parser` module (`GET parser/sync`) that syncs local maps 
 
 All settings are in `src/environments/environment.ts`. **Edit the paths for your machine** before running:
 
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `port` | `3333` | HTTPS port (`PORT` env var overrides it) |
-| `levelsPath` | `<gamePath>/Beat Saber_Data/CustomLevels/` | Installed custom maps |
-| `playlistsPath` | `<gamePath>/Playlists/` | Game playlists |
-| `installPath` | local downloads folder | Zip archives to install |
-| `fileDir` | `F:/beat-saber-files/` | Root for `proxy/file` |
-| `apiEndpoint` | `https://api2.apilab.ru/bsab` | Remote BSAB API (used by `local-parser`) |
-| `ssl` | `src/assets/cert/localhost*.pem` | Self-signed cert. The server always runs on HTTPS so an HTTPS web client can call it |
+| Key             | Default                                    | Meaning                                                                              |
+| --------------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `port`          | `3333`                                     | HTTPS port (`PORT` env var overrides it)                                             |
+| `levelsPath`    | `<gamePath>/Beat Saber_Data/CustomLevels/` | Installed custom maps                                                                |
+| `playlistsPath` | `<gamePath>/Playlists/`                    | Game playlists                                                                       |
+| `installPath`   | local downloads folder                     | Zip archives to install                                                              |
+| `fileDir`       | `F:/beat-saber-files/`                     | Root for `proxy/file`                                                                |
+| `apiEndpoint`   | `https://api2.apilab.ru/bsab`              | Remote BSAB API (used by `local-parser`)                                             |
+| `ssl`           | `src/assets/cert/localhost*.pem`           | Self-signed cert. The server always runs on HTTPS so an HTTPS web client can call it |
 
 The browser has to trust the bundled certificate (for example with [mkcert](https://github.com/FiloSottile/mkcert)). Otherwise requests from the web client will fail.
 

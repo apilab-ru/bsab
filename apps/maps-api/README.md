@@ -8,13 +8,13 @@ NestJS backend for **BSAB**, a Beat Saber map browser. It builds a MySQL catalog
 - **Per-user state**: maps marked as "showed" are hidden for that user. Users can import liked songs and artists.
 - **Background parsing** with `@nestjs/schedule`:
 
-  | Schedule | Job |
-  | --- | --- |
-  | every 15 min | Parse new BeatSaver maps (`parser/beat`) |
-  | daily 22:23 | Full BeatSaver re-parse (`reload=true`) |
-  | every 5 min (:00) | Extract songs/authors from maps (`parser/songs`) |
-  | every 5 min (:30) | Load song metadata/tags from Discogs (`parser/songs/load`) |
-  | every 3rd day of week, 00:00 | Update BeatLeader ranked info (`parser/songs/bl-ranked`) |
+  | Schedule                     | Job                                                        |
+  | ---------------------------- | ---------------------------------------------------------- |
+  | every 15 min                 | Parse new BeatSaver maps (`parser/beat`)                   |
+  | daily 22:23                  | Full BeatSaver re-parse (`reload=true`)                    |
+  | every 5 min (:00)            | Extract songs/authors from maps (`parser/songs`)           |
+  | every 5 min (:30)            | Load song metadata/tags from Discogs (`parser/songs/load`) |
+  | every 3rd day of week, 00:00 | Update BeatLeader ranked info (`parser/songs/bl-ranked`)   |
 
 - **Auth**: email/password login and registration. Bearer tokens via `passport-http-bearer` (from `@bsab/shared/auth`).
 
@@ -22,10 +22,10 @@ NestJS backend for **BSAB**, a Beat Saber map browser. It builds a MySQL catalog
 
 Swagger UI: `https://localhost:3000/swagger` (dev, HTTPS with the bundled self-signed cert); production: `<host>/bsab/swagger`.
 
-| Tag | Endpoints |
-| --- | --- |
-| `maps` | `GET maps/list` (auth optional), `GET maps/:id`, `GET maps/tags`, `POST maps/showed`*, `POST maps/not-work`, `POST maps/showed-list` |
-| `users` | `POST users/login`, `POST users/registration`, `POST users/songs`*, `POST users/artists`* |
+| Tag      | Endpoints                                                                                                                                      |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `maps`   | `GET maps/list` (auth optional), `GET maps/:id`, `GET maps/tags`, `POST maps/showed`\*, `POST maps/not-work`, `POST maps/showed-list`          |
+| `users`  | `POST users/login`, `POST users/registration`, `POST users/songs`_, `POST users/artists`_                                                      |
 | `parser` | `GET parser/beat?page&reload`, `GET parser/songs`, `GET parser/songs/load`, `GET parser/songs/bl-ranked`, `GET parser/info`, `GET parser/stop` |
 
 \* Requires `Authorization: Bearer <token>`.
