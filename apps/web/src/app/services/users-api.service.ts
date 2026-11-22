@@ -27,6 +27,15 @@ export class UsersApiService {
          .then((res) => res.data);
    }
 
+   /**
+    * Replaces the liked songs of the user with the given list.
+    */
+   importSongs(songs: string[], userToken: string): Promise<void> {
+      return axios.post(this.api + 'songs', songs, {
+         headers: { Authorization: 'Bearer ' + userToken },
+      });
+   }
+
    load(): User | null {
       const user = localStorage.getItem(KEY_STORE_USER);
 
