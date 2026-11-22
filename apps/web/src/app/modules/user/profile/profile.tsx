@@ -1,6 +1,6 @@
 import styles from './profile.module.scss';
 import Header from '../../layout/header/header';
-import React, { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { mapsApiService } from '../../../services/maps-api-service';
 import Button from '@mui/material/Button';
 import { useDispatch, useSelector } from 'react-redux';
@@ -13,8 +13,8 @@ import { userService } from '../../../store-mobx/user-service';
 
 const Profile = () => {
   const dispatch = useDispatch();
-  const idsRef = React.createRef<HTMLTextAreaElement>();
-  const configFormRef = React.createRef<HTMLFormElement>();
+  const showedIdsRef = useRef<HTMLTextAreaElement>(null);
+  const configFormRef = useRef<HTMLFormElement>(null);
 
   const { user, config } = useSelector<RootState, UserState>(
     (state) => state.user
@@ -23,7 +23,7 @@ const Profile = () => {
   const [userTest] = useState(() => userService);
 
   const importShowedItems = () => {
-    const ids = JSON.parse(idsRef.current!.value);
+    const ids = JSON.parse(showedIdsRef.current!.value);
     mapsApiService
       .markAsShowedList(ids, user!.token)
       .then(() => alert('Success'));
@@ -34,8 +34,6 @@ const Profile = () => {
     const form = buildForm(event.target);
     dispatch(setConfig(form));
   };
-
-  const importSongs = () => {};
 
   return (
     <div>
@@ -51,31 +49,12 @@ const Profile = () => {
           <textarea
             id="import-showed-items"
             className={styles.textarea}
-            ref={idsRef}
+            ref={showedIdsRef}
             placeholder='["123", "456"]'
           />
           <Button
             className={styles.button}
             onClick={importShowedItems}
-            variant="contained"
-          >
-            Import
-          </Button>
-        </div>
-
-        <div className={styles.row}>
-          <label className={styles.label} htmlFor="import-liked-songs">
-            Import liked songs
-          </label>
-          <textarea
-            id="import-liked-songs"
-            className={styles.textarea}
-            ref={idsRef}
-            placeholder='["123", "456"]'
-          />
-          <Button
-            className={styles.button}
-            onClick={importSongs}
             variant="contained"
           >
             Import
