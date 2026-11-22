@@ -5,8 +5,6 @@ import { ParserLocalService } from './services/parser-local.service';
 @ApiTags('parser')
 @Controller('parser')
 export class ParserController {
-   private syncProcess = {};
-
    constructor(private parserService: ParserLocalService) {}
 
    @Get('sync')
