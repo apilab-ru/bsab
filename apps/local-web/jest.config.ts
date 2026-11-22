@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'local-web',
   preset: '../../jest.preset.js',

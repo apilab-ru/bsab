@@ -66,10 +66,10 @@
       }
     },
     "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["apps/local-web/**/*.{ts,tsx,js,jsx}"]
+        "command": "eslint apps/local-web",
+        "cwd": "."
       }
     },
     "test": {

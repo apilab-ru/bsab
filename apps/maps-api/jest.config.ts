@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'maps-api',
   preset: '../../jest.preset.js',

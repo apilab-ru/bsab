@@ -7,7 +7,14 @@
     "build": "nx build",
     "test": "nx test",
     "maps-api": "nx serve maps-api",
-    "maps-api:build": "nx build maps-api --prod"
+    "maps-api:build": "nx build maps-api --prod",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "node tools/scripts/format.mjs --all",
+    "format:check": "node tools/scripts/format.mjs --all --check",
+    "format:affected": "node tools/scripts/format.mjs --affected",
+    "format:affected:check": "node tools/scripts/format.mjs --affected --check",
+    "format:staged": "node tools/scripts/format.mjs --staged"
   },
   "private": true,
   "dependencies": {
@@ -57,11 +64,11 @@
   "devDependencies": {
     "@babel/core": "7.12.13",
     "@babel/preset-typescript": "7.12.13",
+    "@eslint/js": "^9.39.5",
     "@nestjs/schematics": "9.0.0",
     "@nestjs/testing": "9.0.0",
     "@nrwl/cli": "15.2.1",
     "@nrwl/cypress": "15.2.1",
-    "@nrwl/eslint-plugin-nx": "15.2.1",
     "@nrwl/jest": "15.2.1",
     "@nrwl/js": "15.2.1",
     "@nrwl/linter": "15.2.1",
@@ -79,6 +86,7 @@
     "@storybook/core-server": "6.5.13",
     "@storybook/manager-webpack5": "6.5.13",
     "@storybook/react": "6.5.13",
+    "@stylistic/eslint-plugin": "^5.10.0",
     "@svgr/webpack": "^5.4.0",
     "@testing-library/react": "13.4.0",
     "@types/cron": "^1.7.3",
@@ -88,18 +96,15 @@
     "@types/react": "18.0.20",
     "@types/react-dom": "18.0.6",
     "@types/react-router-dom": "5.3.3",
-    "@typescript-eslint/eslint-plugin": "5.36.1",
-    "@typescript-eslint/parser": "5.36.1",
     "babel-jest": "28.1.3",
     "babel-loader": "8.1.0",
     "cypress": "^11.0.0",
-    "eslint": "8.15.0",
-    "eslint-config-prettier": "8.1.0",
-    "eslint-plugin-cypress": "^2.10.3",
-    "eslint-plugin-import": "2.26.0",
-    "eslint-plugin-jsx-a11y": "6.6.1",
-    "eslint-plugin-react": "7.31.8",
-    "eslint-plugin-react-hooks": "4.6.0",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
     "jest": "28.1.1",
     "jest-environment-jsdom": "28.1.1",
     "knip": "^2.17.2",
@@ -109,7 +114,13 @@
     "ts-jest": "28.0.5",
     "ts-node": "10.9.1",
     "typescript": "4.8.4",
+    "typescript-eslint": "^8.73.0",
     "url-loader": "^3.0.0",
     "webpack": "5.75.0"
+  },
+  "overrides": {
+    "@nrwl/linter": {
+      "eslint": "$eslint"
+    }
   }
 }

@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'bsab-shared',
   preset: '../../jest.preset.js',

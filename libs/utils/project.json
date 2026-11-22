@@ -5,10 +5,10 @@
   "projectType": "library",
   "targets": {
     "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["libs/server-utils/**/*.ts"]
+        "command": "eslint libs/utils",
+        "cwd": "."
       }
     },
     "test": {
