@@ -1,4 +1,5 @@
 import styles from './map-details.module.scss';
+import { linkDescription } from './link-description';
 import { type MapDetail } from '@bsab/api/map/map-detail';
 import MapDifficult from '@bsab/ui-kit/map-difficult/map-difficult';
 import { format, parseISO } from 'date-fns';
@@ -18,16 +19,6 @@ export function MapDetails({ item }: MapDetailsProps) {
 
   const dateFormat = (date: string) =>
     format(parseISO(date), 'yyyy-MM-dd HH:mm');
-
-  const linkReplaceExp = new RegExp(
-    /(https{0,1}:\/\/([a-z.]*)[a-zA-z./0-9?\-=]*)/g
-  );
-
-  const prepareDescription = (description: string) =>
-    description.replace(
-      linkReplaceExp,
-      (link, _, name) => `<a href="${link}" target="_blank">${name}</a>`
-    );
 
   const addToGenericPlaylist = () => {
     localApiService.addSongToPlaylist(item.id).then(() => {
@@ -71,7 +62,7 @@ export function MapDetails({ item }: MapDetailsProps) {
         <div className={styles.detailName}>Description:</div>
         <div
           dangerouslySetInnerHTML={{
-            __html: prepareDescription(item.description),
+            __html: linkDescription(item.description),
           }}
           className={styles.description}
         />
