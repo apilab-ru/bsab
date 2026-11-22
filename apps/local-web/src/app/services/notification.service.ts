@@ -24,8 +24,6 @@ export class NotificationService {
    }
 
    addNotification = action((param: NotificationParam) => {
-      console.log(param);
-
       this.store.notifications.push({
          ...param,
          id: hashCodeNumber(param.message + param.type + new Date().getTime()),

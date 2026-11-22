@@ -40,7 +40,7 @@ export function CinemaEditor({ cinema, id, ...props }: CinemaEditorProps) {
         updateUploadProgress(false);
       })
       .catch((err) => {
-        console.log('xxx err', err);
+        console.error(err);
         updateUploadProgress(false);
       });
   };
@@ -57,7 +57,7 @@ export function CinemaEditor({ cinema, id, ...props }: CinemaEditorProps) {
         updateUploadProgress(false);
       })
       .catch((err) => {
-        console.log('xxx err', err);
+        console.error(err);
         updateUploadProgress(false);
       });
   };

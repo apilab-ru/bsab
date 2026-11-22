@@ -71,8 +71,6 @@ export class UserService {
    }
 
    loadUser(): Observable<User> {
-      console.log('xxx load user');
-
       return new Observable<User>((subject) => {
          let index = 0;
          setInterval(() => {

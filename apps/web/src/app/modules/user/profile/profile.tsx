@@ -21,7 +21,6 @@ const Profile = () => {
   );
 
   const [userTest] = useState(() => userService);
-  console.log('xxx userTest', userTest.user);
 
   const importShowedItems = () => {
     const ids = JSON.parse(idsRef.current!.value);

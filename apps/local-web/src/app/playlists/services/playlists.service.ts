@@ -89,8 +89,6 @@ export class PlaylistsService {
 
    private initPlaylists() {
       onBecomeObserved(this.store, 'list', () => {
-         console.log('xxx start loading', this.store.stats);
-
          if (this.store.stats !== DataStatus.empty) {
             return;
          }
