@@ -1,5 +1,5 @@
 import styles from './map-details.module.scss';
-import { linkDescription } from './link-description';
+import { prepareDescription } from './description-html';
 import { type MapDetail } from '@bsab/api/map/map-detail';
 import MapDifficult from '@bsab/ui-kit/map-difficult/map-difficult';
 import { format, parseISO } from 'date-fns';
@@ -62,7 +62,7 @@ export function MapDetails({ item }: MapDetailsProps) {
         <div className={styles.detailName}>Description:</div>
         <div
           dangerouslySetInnerHTML={{
-            __html: linkDescription(item.description),
+            __html: prepareDescription(item.description),
           }}
           className={styles.description}
         />
