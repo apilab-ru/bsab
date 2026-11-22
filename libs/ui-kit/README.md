@@ -36,7 +36,7 @@ Stories: `filter`, `map-player-v2`, `stars`.
 
 ## Dependencies
 
-- `@bsab/api` (the `libs/bsab-models` submodule): map, difficulty and request models
+- `@bsab/api` (`libs/bsab-models`): map, difficulty and request models
 - MUI 5, date-fns, jszip, three
 
 ## Commands

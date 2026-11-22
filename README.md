@@ -17,7 +17,7 @@ The Ratopia companion app (`ratopia-dictionary`) moved to its own repo, `ratopia
 | [`shared`](libs/shared/README.md) | lib | `libs/shared` | Small framework-agnostic helpers (forms, Redux helpers, hashing). |
 | [`bsab-shared`](libs/bsab-shared/README.md) | lib | `libs/bsab-shared` | NestJS modules shared by the backends: auth, map/tag entities and services, settings. |
 | [`utils`](libs/utils/README.md) | lib | `libs/utils` | NestJS helpers: exception filter, error log service, auth guards. |
-| [`bsab-models`](libs/bsab-models/README.md) | lib (git submodule) | `libs/bsab-models` | TypeScript models shared with the backend API. |
+| [`bsab-models`](libs/bsab-models/README.md) | lib | `libs/bsab-models` | TypeScript models shared with the backend API. |
 
 Dependency graph (run `npx nx graph` for the live version):
 
@@ -43,14 +43,9 @@ bsab-shared        ──> bsab-models, utils
 ## Getting started
 
 ```bash
-git clone --recurse-submodules <repo-url>
-# or, in an existing clone:
-git submodule update --init
-
+git clone <repo-url>
 npm install
 ```
-
-`libs/bsab-models` is a git submodule. Without it, no project in this repo will compile.
 
 `maps-api` also needs `apps/maps-api/src/app/config/config.ts` (git-ignored, holds DB and API credentials). See [apps/maps-api/README.md](apps/maps-api/README.md).
 

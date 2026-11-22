@@ -27,10 +27,8 @@ starting; if a newer major exists, stop and ask the user.
    - a Verify gate still fails after 3 fix attempts,
    - a step requires deleting app features or changing behavior,
    - a dependency has no version compatible with the target (report the conflict).
-6. **Submodule.** `libs/bsab-models` is a git submodule (separate repo). Commit changes there first
-   (`cd libs/bsab-models && git commit`), then commit the updated pointer in the parent repo.
-7. **Do not** change `src/environments/*` API URLs, backend contracts or UI text.
-8. End each commit message with the attribution trailer required by the session.
+6. **Do not** change `src/environments/*` API URLs, backend contracts or UI text.
+7. End each commit message with the attribution trailer required by the session.
 
 ## Target versions
 
@@ -56,7 +54,7 @@ starting; if a newer major exists, stop and ask the user.
 
 ## Project facts the agent needs
 
-- Projects: apps `web`, `local-web`; libs `ui-kit`, `shared`, `bsab-models` (submodule).
+- Projects: apps `web`, `local-web`; libs `ui-kit`, `shared`, `bsab-models`.
 - Aliases (`tsconfig.base.json`): `@bsab/api/*` → `libs/bsab-models/src/*`, `@bsab/ui-kit/*` → `libs/ui-kit/src/*`, `@shared/*` → `libs/shared/src/*`.
 - Build: `@nrwl/webpack:webpack` with `compiler: "babel"`, SCSS (CSS modules), Jest, Storybook only in `ui-kit`.
 - State: `web` = Redux Toolkit + one redux-observable epic; `local-web` = MobX singletons.
@@ -69,7 +67,7 @@ starting; if a newer major exists, stop and ask the user.
 ### Step 0.1 — Branch and Node
 **Action**
 ```bash
-git checkout master && git pull && git submodule update --init
+git checkout master && git pull
 git checkout -b upgrade/2026
 echo "24" > .nvmrc
 node -v   # must be >= 22.22
@@ -98,8 +96,7 @@ Add a render test for `ui-kit` components `Filter`, `MapListItem`, `MapDifficult
    `@nestjs/schematics`, `@nestjs/testing`, `@types/express`, `@types/cron`, `reflect-metadata`,
    `cypress`, `eslint-plugin-cypress`, `@nrwl/cypress`, `@storybook/theming`.
 3. In every `project.json`, change `"$schema": "..\\..\\node_modules\\..."` to `"../../node_modules/nx/schemas/project-schema.json"`.
-4. In `libs/bsab-models/project.json` (submodule): rename `api-interfaces` → `bsab-models`, fix `sourceRoot` and lint paths to `libs/bsab-models/...`. Commit inside the submodule first.
-5. Do **not** remove `core-js`/`regenerator-runtime` yet (handled in Step 4.5).
+4. Do **not** remove `core-js`/`regenerator-runtime` yet (handled in Step 4.5).
 **Verify** `npm install` clean, `VERIFY` passes, `npx nx show projects` lists all 5 projects.
 **Commit** `chore: remove unused dependencies and fix project configs`
 
