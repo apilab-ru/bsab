@@ -9,21 +9,21 @@ import { SettingsEntity } from '@bsab/shared/settings/entites/settings.entity';
 import { PARSER_ENTITIES } from '../parser/entites';
 
 export const DB_CONFIG: ConnectionOptions = {
-  type: 'mysql',
-  port: 3306,
-  ...config.db,
-  entities: [
-    MapEntity,
-    UserMapShowEntity,
-    TagEntity,
-    ErrorEntity,
-    SettingsEntity,
-    ...PARSER_ENTITIES,
-    ...USER_ENTITIES,
-  ],
-  migrationsRun: false,
-  synchronize: false,
-  charset: 'utf8mb4',
+   type: 'mysql',
+   port: 3306,
+   ...config.db,
+   entities: [
+      MapEntity,
+      UserMapShowEntity,
+      TagEntity,
+      ErrorEntity,
+      SettingsEntity,
+      ...PARSER_ENTITIES,
+      ...USER_ENTITIES,
+   ],
+   migrationsRun: false,
+   synchronize: false,
+   charset: 'utf8mb4',
 
-  //logging: 'all'
+   //logging: 'all'
 };

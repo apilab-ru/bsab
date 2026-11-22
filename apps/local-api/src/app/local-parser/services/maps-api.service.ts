@@ -9,19 +9,19 @@ import { MapsSearch } from '@bsab/shared/maps/interfaces/maps-search';
 
 @Injectable()
 export class MapsApiService {
-  constructor(private httpService: HttpService) {}
+   constructor(private httpService: HttpService) {}
 
-  loadMaps(query?: MapsSearch): Observable<PageResponse<MapDetail>> {
-    return this.httpService
-      .get(environment.apiEndpoint + '/maps/list', {
-        params: {
-          ...query,
-        },
-        headers: {
-          accept: 'application/json',
-          'Accept-Encoding': 'gzip,deflate,compress',
-        },
-      })
-      .pipe(map((res) => res.data));
-  }
+   loadMaps(query?: MapsSearch): Observable<PageResponse<MapDetail>> {
+      return this.httpService
+         .get(environment.apiEndpoint + '/maps/list', {
+            params: {
+               ...query,
+            },
+            headers: {
+               accept: 'application/json',
+               'Accept-Encoding': 'gzip,deflate,compress',
+            },
+         })
+         .pipe(map((res) => res.data));
+   }
 }

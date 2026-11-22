@@ -6,8 +6,8 @@ import { MapsApiService } from './services/maps-api.service';
 import { ParserLocalService } from './services/parser-local.service';
 
 @Module({
-  imports: [HttpModule, ScheduleModule.forRoot()],
-  controllers: [ParserController],
-  providers: [MapsApiService, ParserLocalService],
+   imports: [HttpModule, ScheduleModule.forRoot()],
+   controllers: [ParserController],
+   providers: [MapsApiService, ParserLocalService],
 })
 export class LocalParserModule {}

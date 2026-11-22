@@ -13,11 +13,15 @@ import {
    DoubleSide,
    MeshPhongMaterial,
 } from 'three';
-import { type Renderer } from "three/src/renderers/WebGLRenderer";
-import { type Scene } from "three/src/scenes/Scene";
-import { type Camera } from "three/src/cameras/Camera";
-import { type MapLineCell, type MapLineRow, MapNoteCutDirection } from "@bsab/api/map/difficulty";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry";
+import { type Renderer } from 'three/src/renderers/WebGLRenderer';
+import { type Scene } from 'three/src/scenes/Scene';
+import { type Camera } from 'three/src/cameras/Camera';
+import {
+   type MapLineCell,
+   type MapLineRow,
+   MapNoteCutDirection,
+} from '@bsab/api/map/difficulty';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry';
 
 const LINE_MAP_CELL: Record<MapLineCell, number> = {
    0: -0.15,
@@ -31,7 +35,7 @@ const LINE_MAP_ROW: Record<MapLineRow, number> = {
    2: 0.125,
 };
 const NOTE_ROTATION: Record<MapNoteCutDirection, number> = {
-   [MapNoteCutDirection.bottom] : 3.15,
+   [MapNoteCutDirection.bottom]: 3.15,
    [MapNoteCutDirection.top]: 0,
    [MapNoteCutDirection.topLeft]: -2.5,
    [MapNoteCutDirection.topRight]: 2.5,
@@ -39,7 +43,7 @@ const NOTE_ROTATION: Record<MapNoteCutDirection, number> = {
    [MapNoteCutDirection.right]: 1.57,
    [MapNoteCutDirection.bottomLeft]: -7,
    [MapNoteCutDirection.bottomRight]: 7,
-}
+};
 
 import triangle from './images/triangle.png';
 
@@ -48,7 +52,7 @@ export class SceneService {
    private renderer: Renderer;
    private scene: Scene;
    private camera: Camera;
-   private sceneSizes: { width: number, height: number };
+   private sceneSizes: { width: number; height: number };
 
    setContainer(container: HTMLElement): void {
       this.container = container;
@@ -81,7 +85,13 @@ export class SceneService {
       this.render();
    }
 
-   renderNote(z: number, color: number, ceil: MapLineCell, row: MapLineRow, cutDirection: MapNoteCutDirection): void {
+   renderNote(
+      z: number,
+      color: number,
+      ceil: MapLineCell,
+      row: MapLineRow,
+      cutDirection: MapNoteCutDirection
+   ): void {
       const geometry = new RoundedBoxGeometry(0.1, 0.1, 0.1, 1, 0.01);
 
       const baseMaterial = new MeshBasicMaterial({
@@ -103,7 +113,7 @@ export class SceneService {
          baseMaterial,
       ];
 
-      const cube = new Mesh(geometry, materials)
+      const cube = new Mesh(geometry, materials);
       cube.position.z = z;
       cube.rotation.x = 0.1;
       cube.position.x = LINE_MAP_CELL[ceil];
@@ -111,7 +121,7 @@ export class SceneService {
 
       cube.rotation.z = NOTE_ROTATION[cutDirection];
 
-      this.scene.add(cube)
+      this.scene.add(cube);
    }
 
    private initCamera(): void {
@@ -122,7 +132,7 @@ export class SceneService {
 
    private initScene(): void {
       this.scene = new ThreeScene();
-      this.scene.background = new Color("black");
+      this.scene.background = new Color('black');
 
       // https://r105.threejsfundamentals.org/threejs/lessons/threejs-lights.html
       const light = new DirectionalLight(0xffffff, 10000);
@@ -134,7 +144,11 @@ export class SceneService {
       this.scene.add(new AmbientLight(0xffffff, 1));
    }
 
-   private initRenderer(canvasContainer: HTMLElement, width: number, height: number): void {
+   private initRenderer(
+      canvasContainer: HTMLElement,
+      width: number,
+      height: number
+   ): void {
       // Создаём редерер (по умолчанию будет использован WebGL2)
       // antialias отвечает за сглаживание объектов
       this.renderer = new WebGLRenderer({ antialias: true });
@@ -144,5 +158,4 @@ export class SceneService {
       //Добавляем рендерер в узел-контейнер, который мы прокинули извне
       canvasContainer.appendChild(this.renderer.domElement);
    }
-
 }

@@ -9,15 +9,15 @@ import { UsersModule } from './users/users.module';
 import { ParserModule } from './parser/parser.module';
 
 @Module({
-  imports: [
-    HttpModule,
-    TypeOrmModule.forRoot(DB_CONFIG),
-    MapsModule,
-    AuthModule,
-    UsersModule,
-    ParserModule,
-  ],
-  controllers: [],
-  providers: [SettingsService],
+   imports: [
+      HttpModule,
+      TypeOrmModule.forRoot(DB_CONFIG),
+      MapsModule,
+      AuthModule,
+      UsersModule,
+      ParserModule,
+   ],
+   controllers: [],
+   providers: [SettingsService],
 })
 export class AppModule {}

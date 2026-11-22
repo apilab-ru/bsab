@@ -11,61 +11,61 @@ import { environment } from '../../../environments/environment';
 
 @Injectable()
 export class SongsMetaApiService {
-  private config = config.discsongs;
+   private config = config.discsongs;
 
-  constructor(
-    private httpService: HttpService,
-    private tagsService: TagsService,
-  ) {}
+   constructor(
+      private httpService: HttpService,
+      private tagsService: TagsService
+   ) {}
 
-  loadSongMeta(title: string, artist?: string): Observable<SongMeta | null> {
-    return this.searchSongs(title, artist).pipe(
-      delay(environment.timeout),
-      switchMap(({ results }) => {
-        if (!results.length) {
-          return of(null);
-        }
+   loadSongMeta(title: string, artist?: string): Observable<SongMeta | null> {
+      return this.searchSongs(title, artist).pipe(
+         delay(environment.timeout),
+         switchMap(({ results }) => {
+            if (!results.length) {
+               return of(null);
+            }
 
-        const result = results[0];
+            const result = results[0];
 
-        return this.tagsService
-          .getOrAddTags([...(result.genre || []), ...(result.style || [])])
-          .pipe(
-            map((tags) => ({
-              id: result.id,
-              tags,
-            })),
-          );
-      }),
-    );
-  }
+            return this.tagsService
+               .getOrAddTags([...(result.genre || []), ...(result.style || [])])
+               .pipe(
+                  map((tags) => ({
+                     id: result.id,
+                     tags,
+                  }))
+               );
+         })
+      );
+   }
 
-  searchSongs(title: string, artist?: string): Observable<DiscSongsPage> {
-    return this.httpService
-      .get<DiscSongsPage>(this.config.url + '/database/search', {
-        params: {
-          title,
-          artist,
-          per_page: 1,
-          token: this.config.token,
-        },
-        headers: {
-          'Accept-Encoding': 'gzip,deflate,compress',
-        },
-      })
-      .pipe(map((res) => this.mapResultData(res.data)));
-  }
+   searchSongs(title: string, artist?: string): Observable<DiscSongsPage> {
+      return this.httpService
+         .get<DiscSongsPage>(this.config.url + '/database/search', {
+            params: {
+               title,
+               artist,
+               per_page: 1,
+               token: this.config.token,
+            },
+            headers: {
+               'Accept-Encoding': 'gzip,deflate,compress',
+            },
+         })
+         .pipe(map((res) => this.mapResultData(res.data)));
+   }
 
-  private mapResultData(result: DiscSongsPage): DiscSongsPage {
-    return {
-      pagination: result.pagination,
-      results: result.results.map((item) => ({
-        id: item.id,
-        title: item.title,
-        style: item.style,
-        genre: item.genre,
-        label: item.label,
-      })),
-    };
-  }
+   private mapResultData(result: DiscSongsPage): DiscSongsPage {
+      return {
+         pagination: result.pagination,
+         results: result.results.map((item) => ({
+            id: item.id,
+            title: item.title,
+            style: item.style,
+            genre: item.genre,
+            label: item.label,
+         })),
+      };
+   }
 }

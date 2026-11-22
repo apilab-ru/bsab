@@ -7,17 +7,17 @@ import { environment } from '../environments/environment';
 import { PlaylistsModule } from './playlists/playlists.module';
 
 @Module({
-  imports: [
-    //LocalParserModule,
-    ProxyModule,
-    MapsLocalModule,
-    PlaylistsModule,
-    ServeStaticModule.forRoot({
-      rootPath: environment.levelsPath,
-      serveRoot: '/map',
-    }),
-  ],
-  controllers: [],
-  providers: [],
+   imports: [
+      //LocalParserModule,
+      ProxyModule,
+      MapsLocalModule,
+      PlaylistsModule,
+      ServeStaticModule.forRoot({
+         rootPath: environment.levelsPath,
+         serveRoot: '/map',
+      }),
+   ],
+   controllers: [],
+   providers: [],
 })
 export class AppModule {}

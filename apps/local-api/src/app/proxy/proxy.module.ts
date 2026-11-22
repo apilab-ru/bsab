@@ -4,8 +4,8 @@ import { ProxyService } from './services/proxy.service';
 import { ParserController } from './proxy.controler';
 
 @Module({
-  imports: [HttpModule],
-  controllers: [ParserController],
-  providers: [ProxyService],
+   imports: [HttpModule],
+   controllers: [ParserController],
+   providers: [ProxyService],
 })
 export class ProxyModule {}

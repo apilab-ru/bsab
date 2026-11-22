@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { OrderDirection, OrderField } from '@bsab/api/request/request';
 import { type StorePayload } from '@shared/store/payload';
-import { type SearchValue } from "@bsab/ui-kit/filter";
+import { type SearchValue } from '@bsab/ui-kit/filter';
 
 // https://redux-toolkit.js.org/usage/usage-guide
 
@@ -30,7 +30,10 @@ export const filterSlice = createSlice({
          state.offset = 0;
       },
 
-      filterSetFromLocation: (state, { payload }: StorePayload<Partial<FilterState>>) => {
+      filterSetFromLocation: (
+         state,
+         { payload }: StorePayload<Partial<FilterState>>
+      ) => {
          state.baseOffset = payload.offset || 0;
 
          Object.entries(payload).forEach(([key, value]) => {
@@ -48,9 +51,10 @@ export const filterSlice = createSlice({
 
       setOffset: (state, { payload }: StorePayload<number>) => {
          state.offset = payload;
-      }
-   }
+      },
+   },
 });
 
-export const { add, remove, filterSet, setOffset, filterSetFromLocation } = filterSlice.actions;
+export const { add, remove, filterSet, setOffset, filterSetFromLocation } =
+   filterSlice.actions;
 export const filterReducer = filterSlice.reducer;

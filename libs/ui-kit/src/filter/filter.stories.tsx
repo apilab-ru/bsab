@@ -1,6 +1,6 @@
-import { type Story } from "@storybook/react";
-import { Filter, type FilterProps, type SearchValue } from "./index";
-import { type FilterItem, FilterItemType } from "./models/filter";
+import { type Story } from '@storybook/react';
+import { Filter, type FilterProps, type SearchValue } from './index';
+import { type FilterItem, FilterItemType } from './models/filter';
 
 export default {
   component: Filter,
@@ -26,7 +26,7 @@ const filterItems: FilterItem[] = [
     key: 'cinema',
     type: FilterItemType.boolean,
     unique: true,
-  }
+  },
 ];
 
 Primary.args = {
@@ -35,5 +35,5 @@ Primary.args = {
   onAddValue: (item) => values.push(item),
   onDeleteValue: (index) => {
     values.splice(index, 1);
-  }
+  },
 };

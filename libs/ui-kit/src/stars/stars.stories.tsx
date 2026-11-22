@@ -11,5 +11,5 @@ const Template: Story<StarsProps> = (args) => <Stars {...args} />;
 export const Primary = Template.bind({});
 
 Primary.args = {
-  stars: 5
+  stars: 5,
 };

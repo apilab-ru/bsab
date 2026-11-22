@@ -12,105 +12,105 @@ const DEFAULT_PREFIX = 'data:image/png;';
 
 @Injectable()
 export class PlaylistsService {
-  private lastChange?: Date;
-  private cache: Playlist[];
-  private path = environment.playlistsPath;
+   private lastChange?: Date;
+   private cache: Playlist[];
+   private path = environment.playlistsPath;
 
-  async getById(id: string): Promise<Playlist | null> {
-    return this.parserPlaylist(id);
-  }
+   async getById(id: string): Promise<Playlist | null> {
+      return this.parserPlaylist(id);
+   }
 
-  async addSongToPlaylist(
-    playlist: Playlist,
-    map: LocalMap,
-  ): Promise<Playlist> {
-    playlist.songs.push({
-      songName: map.songName,
-      levelAuthorName: map.songAuthorName,
-      hash: map.hash,
-      levelid: `custom_level_${map.hash}`,
-      difficulties: map.difficultMap.flatMap((mode) =>
-        mode.list.map((it) => ({
-          characteristic: mode.mode,
-          name: it.difficulty,
-        })),
-      ),
-    });
+   async addSongToPlaylist(
+      playlist: Playlist,
+      map: LocalMap
+   ): Promise<Playlist> {
+      playlist.songs.push({
+         songName: map.songName,
+         levelAuthorName: map.songAuthorName,
+         hash: map.hash,
+         levelid: `custom_level_${map.hash}`,
+         difficulties: map.difficultMap.flatMap((mode) =>
+            mode.list.map((it) => ({
+               characteristic: mode.mode,
+               name: it.difficulty,
+            }))
+         ),
+      });
 
-    return playlist;
-  }
+      return playlist;
+   }
 
-  async getList(): Promise<Playlist[]> {
-    const { mtime } = await fs.promises.stat(this.path);
+   async getList(): Promise<Playlist[]> {
+      const { mtime } = await fs.promises.stat(this.path);
 
-    if (this.cache && mtime === this.lastChange) {
+      if (this.cache && mtime === this.lastChange) {
+         return this.cache;
+      }
+
+      const files = (await fs.promises.readdir(this.path)).filter((it) =>
+         it.includes(PLAYLIST_EXT)
+      );
+
+      this.cache = await Promise.all(
+         files.map((file) => this.parserPlaylist(file))
+      );
+
       return this.cache;
-    }
+   }
 
-    const files = (await fs.promises.readdir(this.path)).filter((it) =>
-      it.includes(PLAYLIST_EXT),
-    );
+   private prepareImage(image: string): string {
+      IMAGE_PREFIX_LIST.forEach((prefix) => {
+         image = image.replace(prefix, '');
+      });
 
-    this.cache = await Promise.all(
-      files.map((file) => this.parserPlaylist(file)),
-    );
+      return image;
+   }
 
-    return this.cache;
-  }
+   async updatePlaylist(id: string, playlist: Playlist): Promise<void> {
+      const data = JSON.stringify({
+         ...playlist,
+         image: this.prepareImage(playlist.image),
+      });
 
-  private prepareImage(image: string): string {
-    IMAGE_PREFIX_LIST.forEach((prefix) => {
-      image = image.replace(prefix, '');
-    });
+      await fs.promises.writeFile(this.path + id, data);
+   }
 
-    return image;
-  }
+   async createPlaylist(data: Playlist): Promise<Playlist> {
+      let id = data.id || kebabCase(data.playlistTitle);
 
-  async updatePlaylist(id: string, playlist: Playlist): Promise<void> {
-    const data = JSON.stringify({
-      ...playlist,
-      image: this.prepareImage(playlist.image),
-    });
+      const exists = (await fs.promises.readdir(this.path)).filter((it) =>
+         it.includes(id)
+      );
 
-    await fs.promises.writeFile(this.path + id, data);
-  }
+      if (exists.length) {
+         id += `(${exists.length + 1})`;
+      }
 
-  async createPlaylist(data: Playlist): Promise<Playlist> {
-    let id = data.id || kebabCase(data.playlistTitle);
+      id += PLAYLIST_EXT;
 
-    const exists = (await fs.promises.readdir(this.path)).filter((it) =>
-      it.includes(id),
-    );
+      const playlist = {
+         ...data,
+         id,
+         image: this.prepareImage(data.image),
+      };
 
-    if (exists.length) {
-      id += `(${exists.length + 1})`;
-    }
+      await fs.promises.writeFile(this.path + id, JSON.stringify(playlist));
 
-    id += PLAYLIST_EXT;
+      return playlist;
+   }
 
-    const playlist = {
-      ...data,
-      id,
-      image: this.prepareImage(data.image),
-    };
+   async removePlaylist(id: string): Promise<void> {
+      await fs.promises.unlink(this.path + id);
+   }
 
-    await fs.promises.writeFile(this.path + id, JSON.stringify(playlist));
+   private async parserPlaylist(path: string): Promise<Playlist> {
+      const data = await fs.promises.readFile(this.path + path, 'utf8');
+      const item: Playlist = JSON.parse(data);
 
-    return playlist;
-  }
-
-  async removePlaylist(id: string): Promise<void> {
-    await fs.promises.unlink(this.path + id);
-  }
-
-  private async parserPlaylist(path: string): Promise<Playlist> {
-    const data = await fs.promises.readFile(this.path + path, 'utf8');
-    const item: Playlist = JSON.parse(data);
-
-    return {
-      ...item,
-      id: path,
-      image: DEFAULT_PREFIX + item.image,
-    };
-  }
+      return {
+         ...item,
+         id: path,
+         image: DEFAULT_PREFIX + item.image,
+      };
+   }
 }

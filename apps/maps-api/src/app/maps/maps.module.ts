@@ -10,12 +10,12 @@ import { ErrorsService } from '@utils/exceptions/errors-service';
 import { AuthModule } from '@bsab/shared/auth/auth.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([MapEntity, TagEntity]),
-    ScheduleModule.forRoot(),
-    AuthModule,
-  ],
-  controllers: [MapsController],
-  providers: [TagsService, MapsService, ErrorsService],
+   imports: [
+      TypeOrmModule.forFeature([MapEntity, TagEntity]),
+      ScheduleModule.forRoot(),
+      AuthModule,
+   ],
+   controllers: [MapsController],
+   providers: [TagsService, MapsService, ErrorsService],
 })
 export class MapsModule {}

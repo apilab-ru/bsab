@@ -1,10 +1,14 @@
 // https://www.digitalocean.com/community/tutorials/how-to-build-forms-in-react
 
-export function formReducer<T, Key extends keyof T>(state:T, key: Key, value: T[Key]): T {
+export function formReducer<T, Key extends keyof T>(
+   state: T,
+   key: Key,
+   value: T[Key]
+): T {
    return {
       ...state,
-      [key]: value
-   }
+      [key]: value,
+   };
 }
 
 // const [formData, setFormData] = useReducer(formReducer, {});

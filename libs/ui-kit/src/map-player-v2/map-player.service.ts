@@ -1,5 +1,5 @@
-import { type MapSourceData } from "./interface";
-import { type SceneService } from "./scene.service";
+import { type MapSourceData } from './interface';
+import { type SceneService } from './scene.service';
 
 const SECONDS_IN_MINUTE = 60;
 
@@ -8,17 +8,16 @@ export class MapPlayerService {
    private steps: number;
    private duration: number;
    private env = {
-      colors: [0xff0000, 0x3575c9, 0xffff00]
+      colors: [0xff0000, 0x3575c9, 0xffff00],
    };
 
-   constructor(
-      private sceneService: SceneService,
-   ) {
-   }
+   constructor(private sceneService: SceneService) {}
 
    setData(data: MapSourceData): void {
       this.data = data;
-      this.steps = Math.ceil(data.duration / SECONDS_IN_MINUTE * data.info.bpm);
+      this.steps = Math.ceil(
+         (data.duration / SECONDS_IN_MINUTE) * data.info.bpm
+      );
       this.duration = data.duration;
 
       const [diff] = Object.keys(data.diffs);
@@ -37,15 +36,14 @@ export class MapPlayerService {
       // temp start note
       // this.sceneService.renderNote(this.steps - 2, this.env.colors[2], 1, 1, MapNoteCutDirection.topRight)
 
-      this.data.diffs[diff].notes.forEach(note => {
+      this.data.diffs[diff].notes.forEach((note) => {
          this.sceneService.renderNote(
             this.steps - note.time,
             this.env.colors[note.type],
             note.lineCell,
             note.lineRow,
-            note.cutDirection,
+            note.cutDirection
          );
-      })
+      });
    }
-
 }

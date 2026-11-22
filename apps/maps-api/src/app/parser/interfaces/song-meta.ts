@@ -1,4 +1,4 @@
 export interface SongMeta {
-  id: number;
-  tags: number[];
+   id: number;
+   tags: number[];
 }

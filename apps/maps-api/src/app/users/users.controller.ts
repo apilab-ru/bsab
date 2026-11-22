@@ -8,62 +8,62 @@ import { AuthGuard } from '@nestjs/passport';
 @ApiTags('users')
 @Controller('users')
 export class UsersController {
-  constructor(private userService: UsersService) {}
+   constructor(private userService: UsersService) {}
 
-  @Post('songs')
-  @UseGuards(AuthGuard())
-  @ApiBody({
-    type: 'string',
-    isArray: true,
-  })
-  importSongs(
-    @Body() list: string[],
-    @Request() { user }: { user: User },
-  ): Promise<BaseResponse> {
-    return this.userService
-      .updateUserSongs(list, user.id)
-      .then(() => new BaseResponse());
-  }
+   @Post('songs')
+   @UseGuards(AuthGuard())
+   @ApiBody({
+      type: 'string',
+      isArray: true,
+   })
+   importSongs(
+      @Body() list: string[],
+      @Request() { user }: { user: User }
+   ): Promise<BaseResponse> {
+      return this.userService
+         .updateUserSongs(list, user.id)
+         .then(() => new BaseResponse());
+   }
 
-  @Post('artists')
-  @UseGuards(AuthGuard())
-  @ApiBody({
-    type: 'string',
-    isArray: true,
-  })
-  importArtists(
-    @Body() list: string[],
-    @Request() { user }: { user: User },
-  ): Promise<BaseResponse> {
-    return this.userService
-      .updateUserArtists(list, user.id)
-      .then(() => new BaseResponse());
-  }
+   @Post('artists')
+   @UseGuards(AuthGuard())
+   @ApiBody({
+      type: 'string',
+      isArray: true,
+   })
+   importArtists(
+      @Body() list: string[],
+      @Request() { user }: { user: User }
+   ): Promise<BaseResponse> {
+      return this.userService
+         .updateUserArtists(list, user.id)
+         .then(() => new BaseResponse());
+   }
 
-  @Post('login')
-  @ApiBody({
-    schema: {
-      properties: {
-        email: { type: 'string' },
-        password: { type: 'string' },
+   @Post('login')
+   @ApiBody({
+      schema: {
+         properties: {
+            email: { type: 'string' },
+            password: { type: 'string' },
+         },
       },
-    },
-  })
-  async login(@Body() params: UserAuthParams): Promise<User> {
-    return await this.userService.login(params);
-  }
+   })
+   async login(@Body() params: UserAuthParams): Promise<User> {
+      return await this.userService.login(params);
+   }
 
-  @Post('registration')
-  @ApiBody({
-    schema: {
-      properties: {
-        email: { type: 'string' },
-        password: { type: 'string' },
-        name: { type: 'string' },
+   @Post('registration')
+   @ApiBody({
+      schema: {
+         properties: {
+            email: { type: 'string' },
+            password: { type: 'string' },
+            name: { type: 'string' },
+         },
       },
-    },
-  })
-  async registration(@Body() params: UserRegParams): Promise<User> {
-    return await this.userService.registration(params);
-  }
+   })
+   async registration(@Body() params: UserRegParams): Promise<User> {
+      return await this.userService.registration(params);
+   }
 }

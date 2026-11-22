@@ -2,6 +2,6 @@
 // When building for production, this file is replaced with `environment.prod.ts`.
 
 export const environment = {
-  production: false,
-  api: 'https://api2.apilab.ru/bsab',
+   production: false,
+   api: 'https://api2.apilab.ru/bsab',
 };

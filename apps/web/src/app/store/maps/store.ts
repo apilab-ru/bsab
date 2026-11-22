@@ -40,14 +40,14 @@ export const mapsSlice = createSlice({
          state.isLoading = true;
       },
 
-      setList: (state: MapsState, { payload }: StorePayload<SetMapsPayload>) => {
+      setList: (
+         state: MapsState,
+         { payload }: StorePayload<SetMapsPayload>
+      ) => {
          const { isMerge, list, ...params } = payload;
 
          if (isMerge) {
-            state.list = [
-               ...state.list,
-               ...list
-            ];
+            state.list = [...state.list, ...list];
          } else {
             state.list = list;
          }
@@ -57,7 +57,7 @@ export const mapsSlice = createSlice({
          Object.entries(params).forEach(([key, value]) => {
             // @ts-expect-error -- dynamic key assignment on the store state
             state[key] = value;
-         })
+         });
       },
 
       setOpened: (state, { payload }: { payload: string | null }) => {
@@ -72,10 +72,10 @@ export const mapsSlice = createSlice({
 
       resetShowed: (state) => {
          state.showed = [];
-      }
+      },
    },
-
 });
 
-export const { load, setList, setOpened, addToShowed, resetShowed } = mapsSlice.actions;
+export const { load, setList, setOpened, addToShowed, resetShowed } =
+   mapsSlice.actions;
 export const mapsReducer = mapsSlice.reducer;

@@ -1,7 +1,7 @@
 export class StringableObject {
-  constructor(public data: object) {}
+   constructor(public data: object) {}
 
-  toString(): string {
-    return JSON.stringify(this.data);
-  }
+   toString(): string {
+      return JSON.stringify(this.data);
+   }
 }

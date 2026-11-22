@@ -1,6 +1,6 @@
-import { useDispatch } from "react-redux";
-import { type AppStore } from "./store";
-import { type AsyncThunkAction } from "@reduxjs/toolkit";
+import { useDispatch } from 'react-redux';
+import { type AppStore } from './store';
+import { type AsyncThunkAction } from '@reduxjs/toolkit';
 
 type ThunkDispatch = (action: AsyncThunkAction<any, any, any>) => void;
 

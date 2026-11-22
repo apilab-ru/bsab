@@ -4,16 +4,16 @@ import { SettingsEntity } from '../entites/settings.entity';
 
 @Injectable()
 export class SettingsService {
-  private repository: Repository<SettingsEntity>;
+   private repository: Repository<SettingsEntity>;
 
-  constructor(connection: Connection) {
-    this.repository = connection.getRepository(SettingsEntity);
-  }
+   constructor(connection: Connection) {
+      this.repository = connection.getRepository(SettingsEntity);
+   }
 
-  updateSettings(id: string, data: any): void {
-    this.repository.save({
-      id,
-      data,
-    });
-  }
+   updateSettings(id: string, data: any): void {
+      this.repository.save({
+         id,
+         data,
+      });
+   }
 }

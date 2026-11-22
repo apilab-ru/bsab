@@ -1,7 +1,7 @@
-import { createAsyncThunk } from "@reduxjs/toolkit";
-import { addToShowed } from "./store";
-import { type RootState } from "../store";
-import { mapsApiService } from "../../services/maps-api-service";
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { addToShowed } from './store';
+import { type RootState } from '../store';
+import { mapsApiService } from '../../services/maps-api-service';
 
 export const mapMarkShowed = createAsyncThunk<void, string>(
    'maps/markAsShowed',

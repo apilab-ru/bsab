@@ -1,9 +1,15 @@
-import { useDispatch } from "react-redux";
-import { type OrderDirection, type OrderField } from "@bsab/api/request/request";
-import { type FilterState, filterSetFromLocation } from "../../../store/filter/store";
+import { useDispatch } from 'react-redux';
+import {
+  type OrderDirection,
+  type OrderField,
+} from '@bsab/api/request/request';
+import {
+  type FilterState,
+  filterSetFromLocation,
+} from '../../../store/filter/store';
 import { useLocation } from 'react-router-dom';
-import { Maps } from "../maps/maps";
-import { useEffect } from "react";
+import { Maps } from '../maps/maps';
+import { useEffect } from 'react';
 
 export function MapsRoot() {
   const dispatch = useDispatch();
@@ -37,11 +43,9 @@ export function MapsRoot() {
     }
 
     dispatch(filterSetFromLocation(setParams));
-  }, [])
+  }, []);
 
-  return (
-    <Maps/>
-  );
+  return <Maps />;
 }
 
 export default MapsRoot;

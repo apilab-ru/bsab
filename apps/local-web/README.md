@@ -17,14 +17,15 @@ browser must trust its certificate: open `https://localhost:3333/` once and acce
 
 ## Routes
 
-| Path | Page | Purpose |
-| --- | --- | --- |
-| `/` | `playlists/components/playlist-page` | Grid of playlists. Click one to open the editor (`?openedId=<id>`). |
-| `/maps` | `maps/components/maps-page` | All local maps with client-side filtering, Cinema editor and "save as playlist" |
+| Path    | Page                                 | Purpose                                                                         |
+| ------- | ------------------------------------ | ------------------------------------------------------------------------------- |
+| `/`     | `playlists/components/playlist-page` | Grid of playlists. Click one to open the editor (`?openedId=<id>`).             |
+| `/maps` | `maps/components/maps-page`          | All local maps with client-side filtering, Cinema editor and "save as playlist" |
 
 ## Features
 
 ### Maps (`/maps`)
+
 - Loads **all** local maps by fetching pages of 100 from `GET /maps` until `hasMore` is false.
 - Client-side filters (`maps/models/filter-items.ts`): Search, Cinema, CinemaVideo, NPS from/to,
   Playlist, BPM from/to, Duration from/to. They are saved in the URL as `?filter=<JSON>`.
@@ -35,6 +36,7 @@ browser must trust its certificate: open `https://localhost:3333/` once and acce
   edit video metadata (`PATCH /maps/:id/cinema`), unlink the file, and search YouTube for the song.
 
 ### Playlists (`/`)
+
 - Lists playlists (`GET /playlists`) with cover, title and song count, plus a link to `/maps` filtered by that playlist.
 - Editor (`playlist-edit`): rename, upload and crop a cover image (`react-image-crop` +
   `canvasPreview` from `@bsab/api/utils`), reorder or remove songs, save (`PATCH /playlists/:id`), and
@@ -63,14 +65,14 @@ src/app
 
 ### Local API endpoints used
 
-| Method | Path |
-| --- | --- |
-| GET | `/maps?limit&offset` → `MapsResponse` |
-| POST | `/maps/:id/upload-video` (multipart: `video`, `details`) |
-| PATCH | `/maps/:id/cinema` |
-| GET | `/map/:id/:videoFile` (video playback) |
-| GET / POST | `/playlists` |
-| PATCH / DELETE | `/playlists/:id` |
+| Method         | Path                                                     |
+| -------------- | -------------------------------------------------------- |
+| GET            | `/maps?limit&offset` → `MapsResponse`                    |
+| POST           | `/maps/:id/upload-video` (multipart: `video`, `details`) |
+| PATCH          | `/maps/:id/cinema`                                       |
+| GET            | `/map/:id/:videoFile` (video playback)                   |
+| GET / POST     | `/playlists`                                             |
+| PATCH / DELETE | `/playlists/:id`                                         |
 
 ## Dependencies
 

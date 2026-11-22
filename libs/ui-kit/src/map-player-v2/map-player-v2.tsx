@@ -1,9 +1,9 @@
 import styles from './map-player-v2.module.scss';
-import { MapParserService } from "./map-parser.service";
-import React, { useEffect, useState } from "react";
-import { type MapSourceData } from "./interface";
-import { SceneService } from "./scene.service";
-import { MapPlayerService } from "./map-player.service";
+import { MapParserService } from './map-parser.service';
+import React, { useEffect, useState } from 'react';
+import { type MapSourceData } from './interface';
+import { SceneService } from './scene.service';
+import { MapPlayerService } from './map-player.service';
 
 const mapParserService = new MapParserService();
 const sceneService = new SceneService();
@@ -20,23 +20,23 @@ export function MapPlayerV2({ sourceUrl, duration }: MapPlayerProps) {
   const audioElementRef = React.createRef<HTMLAudioElement>();
 
   useEffect(() => {
-    mapParserService.fetchData(sourceUrl, duration).then(data => {
+    mapParserService.fetchData(sourceUrl, duration).then((data) => {
       setSourceData(data);
-    })
+    });
   }, [sourceUrl, duration]);
 
   useEffect(() => {
     if (sourceData) {
       mapPlayerService.setData(sourceData);
     }
-  }, [sourceData])
+  }, [sourceData]);
 
   useEffect(() => {
     sceneService.setContainer(sceneRef.current!);
 
     return () => {
       console.log('xxx destroy');
-    }
+    };
   }, []);
 
   useEffect(() => {
@@ -47,13 +47,18 @@ export function MapPlayerV2({ sourceUrl, duration }: MapPlayerProps) {
 
     return () => {
       clearInterval(interval);
-    }
+    };
   }, [audioElementRef]);
 
   return (
-    <div className={ styles.container }>
-      <div className={ styles.canvas } ref={ sceneRef } />
-      <audio className={ styles.player } controls src={ sourceData?.song } ref={ audioElementRef }/>
+    <div className={styles.container}>
+      <div className={styles.canvas} ref={sceneRef} />
+      <audio
+        className={styles.player}
+        controls
+        src={sourceData?.song}
+        ref={audioElementRef}
+      />
     </div>
   );
 }

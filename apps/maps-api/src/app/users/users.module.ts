@@ -8,11 +8,11 @@ import { UsersService } from './services/users.service';
 import { AuthModule } from '@bsab/shared/auth/auth.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([UserEntity, UserArtistEntity, UserSongsEntity]),
-    AuthModule,
-  ],
-  controllers: [UsersController],
-  providers: [UsersService],
+   imports: [
+      TypeOrmModule.forFeature([UserEntity, UserArtistEntity, UserSongsEntity]),
+      AuthModule,
+   ],
+   controllers: [UsersController],
+   providers: [UsersService],
 })
 export class UsersModule {}

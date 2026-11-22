@@ -17,5 +17,5 @@ const Template: Story<MapPlayerProps> = (args) => <MapPlayerV2 {...args} />;
 export const Primary = Template.bind({});
 Primary.args = {
   sourceUrl,
-  duration: 89
+  duration: 89,
 };

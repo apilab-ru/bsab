@@ -1,6 +1,6 @@
-import { TextField } from "@mui/material";
-import React from "react";
-import { type TextFieldProps } from "@mui/material/TextField/TextField";
+import { TextField } from '@mui/material';
+import React from 'react';
+import { type TextFieldProps } from '@mui/material/TextField/TextField';
 
 export class Input extends React.Component<TextFieldProps> {
   visibleProps!: TextFieldProps;
@@ -15,18 +15,18 @@ export class Input extends React.Component<TextFieldProps> {
     const { value, ...visibleProps } = this.props;
     this.visibleProps = visibleProps;
     this.state = {
-      value
+      value,
     };
   }
 
   render() {
-    return <TextField
-      {...this.props}
-      value={ this.state.value}
-      onChange={ event => this.setState({ value: event.target.value }) }
-      ref={this.valueRef}
-    />
+    return (
+      <TextField
+        {...this.props}
+        value={this.state.value}
+        onChange={(event) => this.setState({ value: event.target.value })}
+        ref={this.valueRef}
+      />
+    );
   }
-
 }
-

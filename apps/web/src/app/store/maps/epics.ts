@@ -1,17 +1,28 @@
-import { catchError, debounceTime, filter, map, type Observable, of, switchMap, withLatestFrom } from 'rxjs';
+import {
+   catchError,
+   debounceTime,
+   filter,
+   map,
+   type Observable,
+   of,
+   switchMap,
+   withLatestFrom,
+} from 'rxjs';
 import { type MapsLoadPayload, setList, type SetMapsPayload } from './store';
 import { mapsApiService } from '../../services/maps-api-service';
 import { MAPS_LIMIT } from '../../services/const';
-import { type StateObservable } from "redux-observable";
-import { type RootState } from "../store";
+import { type StateObservable } from 'redux-observable';
+import { type RootState } from '../store';
 
-export function mapsLoadEpic(action$: Observable<{ type: string, payload: MapsLoadPayload }>, state: StateObservable<RootState>) {
-
+export function mapsLoadEpic(
+   action$: Observable<{ type: string; payload: MapsLoadPayload }>,
+   state: StateObservable<RootState>
+) {
    const userData$ = state.pipe(
       // @ts-expect-error -- state$ is not typed with RootState
-      map(data => data.user),
-      filter(user => user.user !== undefined),
-   )
+      map((data) => data.user),
+      filter((user) => user.user !== undefined)
+   );
 
    return action$.pipe(
       filter(({ type }) => type === 'maps/load'),
@@ -20,15 +31,11 @@ export function mapsLoadEpic(action$: Observable<{ type: string, payload: MapsLo
       // @ts-expect-error -- withLatestFrom type does not match the untyped epic stream
       withLatestFrom(userData$),
       switchMap(([payload, userData]) => {
-
-
-         return mapsApiService.loadList(
-            payload,
-            userData.user?.token,
-            userData.config?.localApi
-         ).then(result => {
-            return { result, payload };
-         })
+         return mapsApiService
+            .loadList(payload, userData.user?.token, userData.config?.localApi)
+            .then((result) => {
+               return { result, payload };
+            });
       }),
       map(({ payload, result }) => {
          const list = result.list;

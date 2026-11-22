@@ -30,9 +30,7 @@
           "configFolder": "libs/ui-kit/.storybook",
           "assets": []
         },
-        "styles": [
-          "libs/ui-kit/.storybook/global.scss"
-        ]
+        "styles": ["libs/ui-kit/.storybook/global.scss"]
       },
       "configurations": {
         "ci": {
@@ -49,9 +47,7 @@
         "config": {
           "configFolder": "libs/ui-kit/.storybook"
         },
-        "styles": [
-          "libs/ui-kit/.storybook/global.scss"
-        ]
+        "styles": ["libs/ui-kit/.storybook/global.scss"]
       },
       "configurations": {
         "ci": {

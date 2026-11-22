@@ -3,8 +3,8 @@ import { MapsLocalService } from './services/maps-local-service';
 import { MapsLocalController } from './maps.controler';
 
 @Module({
-  imports: [],
-  controllers: [MapsLocalController],
-  providers: [MapsLocalService],
+   imports: [],
+   controllers: [MapsLocalController],
+   providers: [MapsLocalService],
 })
 export class MapsLocalModule {}

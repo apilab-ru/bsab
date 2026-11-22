@@ -1,5 +1,5 @@
-import { FILER_INIT_STATE, type FilterState } from "../store/filter/store";
-import { prepareUrlParams } from "../helpers/url";
+import { FILER_INIT_STATE, type FilterState } from '../store/filter/store';
+import { prepareUrlParams } from '../helpers/url';
 interface QueryParams {
    filter?: string;
    page?: string;
@@ -8,14 +8,13 @@ interface QueryParams {
 }
 
 class FilterService {
-
    buildQuery(state: FilterState) {
       const { values, orderField, orderDirection } = state;
 
       const params: QueryParams = {};
 
       if (values.length) {
-         params.filter = JSON.stringify(values)
+         params.filter = JSON.stringify(values);
       }
 
       if (orderField !== FILER_INIT_STATE.orderField) {
@@ -28,9 +27,8 @@ class FilterService {
 
       const stringValues = prepareUrlParams(params);
 
-      return "/?" + stringValues;
+      return '/?' + stringValues;
    }
-
 }
 
 export const filterService = new FilterService();
