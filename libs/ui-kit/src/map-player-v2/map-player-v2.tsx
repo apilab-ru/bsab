@@ -1,6 +1,6 @@
 import styles from './map-player-v2.module.scss';
 import { MapParserService } from './map-parser.service';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { type MapSourceData } from './interface';
 import { SceneService } from './scene.service';
 import { MapPlayerService } from './map-player.service';
@@ -16,8 +16,8 @@ export interface MapPlayerProps {
 
 export function MapPlayerV2({ sourceUrl, duration }: MapPlayerProps) {
   const [sourceData, setSourceData] = useState<MapSourceData | null>(null);
-  const sceneRef = React.createRef<HTMLDivElement>();
-  const audioElementRef = React.createRef<HTMLAudioElement>();
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const audioElementRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     mapParserService.fetchData(sourceUrl, duration).then((data) => {
@@ -33,10 +33,6 @@ export function MapPlayerV2({ sourceUrl, duration }: MapPlayerProps) {
 
   useEffect(() => {
     sceneService.setContainer(sceneRef.current!);
-
-    return () => {
-      console.log('xxx destroy');
-    };
   }, []);
 
   useEffect(() => {

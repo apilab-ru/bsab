@@ -4,7 +4,7 @@ import { PlaylistEdit } from '../playlist-edit/playlist-edit';
 import styles from './playlist-page.module.scss';
 import { type Playlist } from '@bsab/api/local/playlist';
 import { observer } from 'mobx-react';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { mapsService } from '../../../maps/services/maps.service';
 import { playlistsService } from '../../services/playlists.service';
 import Header from '../../../layout/components/header/header';

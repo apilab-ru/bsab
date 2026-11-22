@@ -1,4 +1,4 @@
-import React, { type FC } from 'react';
+import { type FC } from 'react';
 import './filter-chip.scss';
 import {
   type FilterItem,

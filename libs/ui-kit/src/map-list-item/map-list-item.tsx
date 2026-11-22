@@ -1,4 +1,4 @@
-import React, { type FC, type ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 import './map-list-item.scss';
 import { format, parseISO } from 'date-fns';
 import { type IMapItem } from './interface';

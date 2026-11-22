@@ -67,7 +67,7 @@ export class ParserLocalService {
       return combineLatest([
          this.uploadFile(item.downloadURL, id + '/zip.zip').pipe(
             this.retryTimeoutWithDelay(),
-            catchError((error) => {
+            catchError(() => {
                /*this.errorsService.addError(error, {
                   id,
                   downloadURL: item.downloadURL,
@@ -78,7 +78,7 @@ export class ParserLocalService {
          ),
          this.uploadFile(item.coverURL, id + '/cover.jpg').pipe(
             this.retryTimeoutWithDelay(),
-            catchError((error) => {
+            catchError(() => {
                /*this.errorsService.addError(error, {
                   id,
                   coverURL: item.coverURL,
@@ -88,7 +88,7 @@ export class ParserLocalService {
          ),
          this.uploadFile(item.previewURL, id + '/sound.mp3').pipe(
             this.retryTimeoutWithDelay(),
-            catchError((error) => {
+            catchError(() => {
                /*this.errorsService.addError(error, {
                   id,
                   previewURL: item.previewURL,

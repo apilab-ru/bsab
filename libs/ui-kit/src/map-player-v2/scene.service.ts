@@ -5,13 +5,10 @@ import {
    Scene as ThreeScene,
    WebGLRenderer,
    Color,
-   BoxGeometry,
    DirectionalLight,
    AmbientLight,
-   MeshLambertMaterial,
    TextureLoader,
    DoubleSide,
-   MeshPhongMaterial,
 } from 'three';
 import { type Renderer } from 'three/src/renderers/WebGLRenderer';
 import { type Scene } from 'three/src/scenes/Scene';

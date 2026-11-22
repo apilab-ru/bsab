@@ -1,4 +1,4 @@
-import React, { type FC } from 'react';
+import { type FC } from 'react';
 import './order-control.scss';
 import { MenuItem, Select } from '@mui/material';
 import { OrderDirection, type OrderField } from '@bsab/api/request/request';

@@ -36,7 +36,7 @@ export class PlaylistsController {
    async addSong(
       @Param('playlistId') playlistId: string,
       @Param('songId') songId: string
-   ): Promise<any> {
+   ): Promise<void> {
       const song = await this.mapsService.loadMapById(songId);
       let playlist = await this.playlistsService.getById(playlistId);
 

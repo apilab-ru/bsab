@@ -24,7 +24,7 @@ export class ParserController {
       const buffer = await this.proxyService
          .proxyFile(query.file)
          .catch((error) => {
-            console.log('xxx error', error);
+            console.error(error);
          });
 
       if (!buffer) {
@@ -86,8 +86,7 @@ export class ParserController {
          stream.pipe(res);
       } catch (e) {
          res.status(404);
-         console.log('dir', dir);
-         console.error(e);
+         console.error('File not found in', dir, e);
          res.send('File not found');
       }
    }

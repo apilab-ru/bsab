@@ -1,5 +1,4 @@
 import styles from './footer.module.scss';
-import React from 'react';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
 import { type RootState } from '../../../store/store';

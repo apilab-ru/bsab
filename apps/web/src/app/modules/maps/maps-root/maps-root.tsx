@@ -43,6 +43,7 @@ export function MapsRoot() {
     }
 
     dispatch(filterSetFromLocation(setParams));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read the URL only on mount
   }, []);
 
   return <Maps />;

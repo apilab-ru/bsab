@@ -6,7 +6,6 @@ import {
 } from '@bsab/api/user/user';
 import axios from 'axios';
 import { type UserConfig } from '../models/user-config';
-import { NotificationParam } from '../models/notification';
 
 const KEY_STORE_USER = 'bsabUser';
 const KEY_STORE_CONFIG = 'bsabConfig';

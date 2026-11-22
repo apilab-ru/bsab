@@ -1,5 +1,4 @@
 import styles from './progress-loader.module.scss';
-import React from 'react';
 
 export interface ProgressLoaderProps {
   className?: string;

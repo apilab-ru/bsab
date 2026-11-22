@@ -1,4 +1,3 @@
-import React from 'react';
 import './app.scss';
 import { Route, Routes } from 'react-router-dom';
 import Profile from './modules/user/profile/profile';

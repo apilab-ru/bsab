@@ -1,4 +1,4 @@
-import React, { type FC } from 'react';
+import { type FC } from 'react';
 import './filter-dropdown.scss';
 import {
   type FilterItem,
@@ -27,12 +27,12 @@ interface listItemsProps<T> {
   withNegative?: boolean;
 }
 
-const ListItems: FC<listItemsProps<any>> = ({
+const ListItems = <T extends string | null>({
   items,
   selected,
   onChange,
   withNegative,
-}) => {
+}: listItemsProps<T>) => {
   const hasNegative = (item: Partial<FilterItem>) =>
     withNegative || (item as FilterItem).type === FilterItemType.boolean;
 
@@ -41,7 +41,7 @@ const ListItems: FC<listItemsProps<any>> = ({
       {items.map(({ key, name, ...item }) => (
         <div className="line" key={key}>
           <Button
-            onClick={() => onChange(key)}
+            onClick={() => onChange(key as T)}
             classes={selected === key ? { root: '-active' } : {}}
           >
             {name}
@@ -49,7 +49,7 @@ const ListItems: FC<listItemsProps<any>> = ({
           </Button>
           {hasNegative(item) && (
             <Button
-              onClick={() => onChange(key, true)}
+              onClick={() => onChange(key as T, true)}
               classes={{ root: '-negative' }}
             >
               −

@@ -1,4 +1,4 @@
-import { type User, UserAuthParams } from '@bsab/api/user/user';
+import { type User } from '@bsab/api/user/user';
 import {
    createSlice,
    isFulfilled,
@@ -87,7 +87,7 @@ export const usersSlice = createSlice({
 
       builder.addMatcher(
          (action) => !!(isUserAction(action) && isFulfilled(action)),
-         (state, action) => {
+         (state) => {
             state.loading = false;
          }
       );

@@ -5,13 +5,8 @@ import { format, parseISO } from 'date-fns';
 import { formatDuration } from '@bsab/ui-kit/date-utils/duration';
 import Tags from '../tags/tags';
 import Button from '@mui/material/Button';
-import { mapsApiService } from '../../../services/maps-api-service';
 import { addNotification } from '../../../store/user/store';
 import { useAppDispatch } from '../../../store';
-import { useSelector } from 'react-redux';
-import { type RootState } from '../../../store/store';
-import { MapsState } from '../../../store/maps/store';
-import { type FilterState } from '../../../store/filter/store';
 import { localApiService } from '../../../services/local-api.service';
 
 export interface MapDetailsProps {
@@ -20,7 +15,6 @@ export interface MapDetailsProps {
 
 export function MapDetails({ item }: MapDetailsProps) {
   const dispatch = useAppDispatch();
-  const filter = useSelector<RootState, FilterState>((state) => state.filter);
 
   const dateFormat = (date: string) =>
     format(parseISO(date), 'yyyy-MM-dd HH:mm');
@@ -34,17 +28,6 @@ export function MapDetails({ item }: MapDetailsProps) {
       linkReplaceExp,
       (link, _, name) => `<a href="${link}" target="_blank">${name}</a>`
     );
-
-  const markNotWorking = () => {
-    mapsApiService.markAsNotWorking(item.id).then(() => {
-      dispatch(
-        addNotification({
-          message: 'Map marked',
-          type: 'success',
-        })
-      );
-    });
-  };
 
   const addToGenericPlaylist = () => {
     localApiService.addSongToPlaylist(item.id).then(() => {

@@ -40,13 +40,11 @@ export class MapsService {
    }
 
    updateItem(item: MapEntity): Observable<MapEntity> {
-      return from(this.repository.save(item)).pipe(map((result) => item));
+      return from(this.repository.save(item)).pipe(map(() => item));
    }
 
    upsertItem(item: MapEntity): Observable<MapEntity> {
-      return from(this.repository.upsert(item, ['id'])).pipe(
-         map((result) => item)
-      );
+      return from(this.repository.upsert(item, ['id'])).pipe(map(() => item));
    }
 
    saveList(list: MapEntity[]): Observable<MapEntity[]> {

@@ -1,7 +1,7 @@
 import styles from './maps-page.module.scss';
 
 import MapsList from '../maps-list/maps-list';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { router } from '../../../services/router';
 import { MapPlayer } from '@bsab/ui-kit/map-player';
 import { type LocalMap } from '@bsab/api/map/map';
@@ -39,7 +39,7 @@ export const MapsPage = () => {
 
   useEffect(() => {
     const routeFilterParams = getFilter();
-    const storeParams = toJS(filter);
+    const storeParams = toJS(mapsService.filter);
 
     if (!isEqual(routeFilterParams, storeParams)) {
       mapsService.filter = routeFilterParams;
@@ -63,9 +63,6 @@ export const MapsPage = () => {
 
     mapsService.setCinemaId(id);
   };
-
-  const { openedId: queryOpenedId, cinemaId: queryCinemaId } =
-    router.getQueryParams<QueryParams>();
 
   /*if (queryOpenedId && queryOpenedId !== openedId) {
     openItem(queryOpenedId);

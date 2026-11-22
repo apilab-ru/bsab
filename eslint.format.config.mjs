@@ -1,4 +1,7 @@
 import stylistic from '@stylistic/eslint-plugin';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 import { FORMAT_RULES, IGNORES } from './eslint.config.mjs';
 
@@ -11,7 +14,14 @@ export default [
 
   {
     files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
-    plugins: { '@stylistic': stylistic },
+    // Other plugins are loaded only so that eslint-disable comments for their rules resolve.
+    plugins: {
+      '@stylistic': stylistic,
+      '@typescript-eslint': tseslint.plugin,
+      react,
+      'react-hooks': reactHooks,
+      'jsx-a11y': jsxA11y,
+    },
     languageOptions: {
       parser: tseslint.parser,
       ecmaVersion: 'latest',

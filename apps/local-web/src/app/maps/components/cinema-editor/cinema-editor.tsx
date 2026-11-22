@@ -2,7 +2,7 @@ import styles from './cinema-editor.module.scss';
 import { type MapCinema } from '@bsab/api/map/map';
 import { Button, Dialog } from '@mui/material';
 import FileControl from '../file-control/file-control';
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { mapsService } from '../../services/maps.service';
 import ProgressLoader from '@bsab/ui-kit/progress-loader/progress-loader';
 
@@ -36,7 +36,7 @@ export function CinemaEditor({ cinema, id, ...props }: CinemaEditorProps) {
 
     mapsService
       .uploadCinemaVideo(id!, file)
-      .then((cinema) => {
+      .then(() => {
         updateUploadProgress(false);
       })
       .catch((err) => {
@@ -53,7 +53,7 @@ export function CinemaEditor({ cinema, id, ...props }: CinemaEditorProps) {
         ...(cinema || {}),
         videoFile: undefined,
       })
-      .then((cinema) => {
+      .then(() => {
         updateUploadProgress(false);
       })
       .catch((err) => {

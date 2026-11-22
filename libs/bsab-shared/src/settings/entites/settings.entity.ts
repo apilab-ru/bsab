@@ -12,5 +12,5 @@ export class SettingsEntity {
    @Column({
       type: 'json',
    })
-   data: any;
+   data: unknown;
 }

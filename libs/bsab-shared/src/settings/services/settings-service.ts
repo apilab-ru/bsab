@@ -10,7 +10,7 @@ export class SettingsService {
       this.repository = connection.getRepository(SettingsEntity);
    }
 
-   updateSettings(id: string, data: any): void {
+   updateSettings(id: string, data: unknown): void {
       this.repository.save({
          id,
          data,

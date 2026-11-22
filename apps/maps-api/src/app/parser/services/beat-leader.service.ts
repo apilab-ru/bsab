@@ -38,7 +38,7 @@ export class BeatLeaderService {
       return new Date(item.blRankedDate).getTime() / 1000;
    }
 
-   updateBeatLeaders(): Observable<any[]> {
+   updateBeatLeaders() {
       const lastDate$ = from(
          this.mapsService
             .loadList({

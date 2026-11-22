@@ -311,6 +311,7 @@ export class Filter extends React.Component<FilterProps> {
             {this.state.values.map((item, index) => (
               <FilterChip
                 className="chipItem"
+                // eslint-disable-next-line react/no-array-index-key -- a filter key can repeat and values have no ID
                 key={index}
                 item={item}
                 detail={this.getFilterItem(item.key)}

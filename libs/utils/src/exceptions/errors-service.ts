@@ -15,7 +15,7 @@ export class ErrorsService {
       this.repository = connection.getRepository(ErrorEntity);
    }
 
-   addError(error: Error | object, data: any): void {
+   addError(error: Error | object, data: unknown): void {
       if (!(error instanceof Error)) {
          error = new StringableObject(error);
       }

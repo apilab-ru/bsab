@@ -97,7 +97,7 @@ class MapsApiService {
       return localApi + '/proxy/file?file=' + file;
    }
 
-   private convertParams(params: Record<string, any>): string {
+   private convertParams(params: object): string {
       const preparedObject = Object.entries(params)
          .filter(([_key, value]) => !!value)
          .reduce(

@@ -189,6 +189,9 @@ export default tseslint.config(
         ...globals.node,
       },
     },
+    rules: {
+      'no-console': 'off',
+    },
   },
 
   // Tests.

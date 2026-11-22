@@ -1,4 +1,4 @@
-import React, { type FC, type ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import styles from './header.module.scss';
 import { Link, NavLink } from 'react-router-dom';
 import { useSelector } from 'react-redux';

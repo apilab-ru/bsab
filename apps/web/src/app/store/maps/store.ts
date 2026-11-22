@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { type FilterState } from '../filter/store';
 import { type Tag } from '@bsab/api/request/request';
-import { mapsApiService } from '../../services/maps-api-service';
 import { type MapDetail } from '@bsab/api/map/map-detail';
 import { type StorePayload } from '@shared/store/payload';
 
@@ -36,7 +35,7 @@ export const mapsSlice = createSlice({
    name: 'maps',
    initialState,
    reducers: {
-      load: (state, { payload }: StorePayload<Partial<MapsLoadPayload>>) => {
+      load: (state, _action: StorePayload<Partial<MapsLoadPayload>>) => {
          state.isLoading = true;
       },
 

@@ -1,5 +1,5 @@
-import { ApiQuery, ApiTags } from '@nestjs/swagger';
-import { Controller, Get, Query, Res } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { Controller, Get } from '@nestjs/common';
 import { ParserLocalService } from './services/parser-local.service';
 
 @ApiTags('parser')
@@ -10,7 +10,7 @@ export class ParserController {
    constructor(private parserService: ParserLocalService) {}
 
    @Get('sync')
-   parserBeat(): any {
+   parserBeat() {
       return this.parserService.loadMaps().toPromise();
 
       //return 'success';

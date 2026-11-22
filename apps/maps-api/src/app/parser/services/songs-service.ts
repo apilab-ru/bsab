@@ -16,7 +16,6 @@ import { BandEntity } from '../entites/band.entity';
 import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
 import { SettingsService } from '@bsab/shared/settings/services/settings-service';
 import { BeatLeaderService } from './beat-leader.service';
-import { OrderDirection } from '@bsab/api/request/request';
 
 interface SongMinimal extends Omit<SongEntity, 'id' | 'discId'> {}
 
@@ -48,7 +47,7 @@ export class SongsService {
       return name.trim().toLocaleLowerCase();
    }
 
-   loadSongs(): Observable<any> {
+   loadSongs() {
       return from(
          this.songRepo.find({
             take: 20,

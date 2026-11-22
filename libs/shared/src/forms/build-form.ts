@@ -1,4 +1,4 @@
-export function buildForm<T extends Record<string, any>>(form: any): T {
+export function buildForm<T extends object>(form: EventTarget): T {
    const data: T = {} as T;
 
    (form as HTMLFormElement).querySelectorAll('input').forEach((item) => {

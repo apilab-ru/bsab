@@ -3,7 +3,7 @@ import { type Playlist, type PlaylistData } from '@bsab/api/local/playlist';
 import axios from 'axios';
 
 export class PlaylistApiService {
-   loadPlaylists(): Promise<{ list: any[] }> {
+   loadPlaylists(): Promise<{ list: Playlist[] }> {
       return axios.get(environment.api + 'playlists').then((res) => res.data);
    }
 

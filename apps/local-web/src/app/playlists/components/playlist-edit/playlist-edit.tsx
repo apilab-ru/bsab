@@ -224,6 +224,7 @@ export class PlaylistEdit extends React.Component<PlaylistEditProps> {
             <div className="line">
               {this.state.songs.map((item, index) => (
                 <MapListItem
+                  // eslint-disable-next-line react/no-array-index-key -- a playlist can contain the same song twice
                   key={'song-item-' + index}
                   item={item.map}
                   click={() => {}}

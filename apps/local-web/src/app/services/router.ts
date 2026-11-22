@@ -29,7 +29,7 @@ export class Router {
       window.history.pushState({ page: 'main' }, '', location.pathname + query);
    }
 
-   getQueryParams<T extends Record<string, any>>(): Partial<T> {
+   getQueryParams<T extends object>(): Partial<T> {
       const urlSearchParams = new URLSearchParams(window.location.search);
 
       return Object.fromEntries(urlSearchParams.entries()) as Partial<T>;

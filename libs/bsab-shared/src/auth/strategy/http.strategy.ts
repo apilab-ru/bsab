@@ -10,7 +10,7 @@ export class HttpStrategy extends PassportStrategy(Strategy) {
       super();
    }
 
-   async validate(token: string, ...params): Promise<UserEntity> {
+   async validate(token: string): Promise<UserEntity> {
       /*if (environment.autoAuthUser) {
          return this.authService.byId(environment.autoAuthUser);
       }*/

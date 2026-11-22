@@ -44,8 +44,6 @@ export class MapsLocalService {
    }
 
    async loadMaps(offset = 0, limit = 10000): Promise<MapsResponse> {
-      const { mtime } = await fs.promises.stat(environment.levelsPath);
-
       const files = await fs.promises.readdir(environment.levelsPath);
 
       const maps = await Promise.all(
@@ -127,8 +125,6 @@ export class MapsLocalService {
                   ).then(() => file);
                })
                .then((file) => {
-                  console.log('xxx file complete', file);
-
                   if (withDelete) {
                      return fs.promises.unlink(
                         environment.installPath + '/' + file

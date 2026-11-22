@@ -19,7 +19,6 @@ import {
 import { MapCinema } from '@bsab/api/map/map';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { RequestFile } from './models/request-file';
-import { Playlist } from '@bsab/api/local/playlist';
 
 @ApiTags('maps')
 @Controller('maps')

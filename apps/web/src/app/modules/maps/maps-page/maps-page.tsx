@@ -1,13 +1,9 @@
-import React, { type FC } from 'react';
+import { type FC } from 'react';
 import styles from './maps-page.module.scss';
 import { useSelector } from 'react-redux';
 import MapsList from '../maps-list/maps-list';
 import { type RootState } from '../../../store/store';
-import {
-  type MapsState,
-  setOpened,
-  addToShowed,
-} from '../../../store/maps/store';
+import { type MapsState, setOpened } from '../../../store/maps/store';
 import { MapPlayer } from '@bsab/ui-kit/map-player';
 import MapDetails from '../map-details/map-details';
 import { type FilterState, setOffset } from '../../../store/filter/store';

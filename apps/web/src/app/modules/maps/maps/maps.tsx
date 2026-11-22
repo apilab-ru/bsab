@@ -1,7 +1,6 @@
 import styles from './maps.module.scss';
 import Header from '../../layout/header/header';
 import MapsPage from '../maps-page/maps-page';
-import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   add,

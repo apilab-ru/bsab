@@ -1,6 +1,5 @@
 import './map-difficult.scss';
 import { type MapDiffiDetail } from '@bsab/api/map/map';
-import React from 'react';
 
 export interface MapDifficultProps {
   details: MapDiffiDetail[];
@@ -21,7 +20,7 @@ export function MapDifficult({ details, className }: MapDifficultProps) {
   if (!details) {
     console.trace('details');
 
-    return <></>;
+    return null;
   }
 
   const uniqList = details.filter(
