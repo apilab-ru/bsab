@@ -16,8 +16,10 @@
     "baseUrl": ".",
     "paths": {
       "@bsab/api/*": ["libs/bsab-models/src/*"],
+      "@bsab/shared/*": ["libs/bsab-shared/src/*"],
       "@bsab/ui-kit/*": ["libs/ui-kit/src/*"],
-      "@shared/*": ["libs/shared/src/*"]
+      "@shared/*": ["libs/shared/src/*"],
+      "@utils/*": ["libs/utils/src/*"]
     }
   },
   "exclude": ["node_modules", "tmp"]

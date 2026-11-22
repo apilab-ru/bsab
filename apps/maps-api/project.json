@@ -1,6 +1,6 @@
 {
   "name": "maps-api",
-  "$schema": "..\\..\\node_modules\\nx\\schemas\\project-schema.json",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/maps-api/src",
   "projectType": "application",
   "targets": {

@@ -1,8 +1,9 @@
 # Bsab
 
-Nx monorepo (Nx 15, React 18, TypeScript) with tools for **Beat Saber** custom maps.
+Nx monorepo (Nx 15, React 18, NestJS 9, TypeScript) with tools for **Beat Saber** custom maps.
 
 The Ratopia companion app (`ratopia-dictionary`) moved to its own repo, `ratopia-monorepo`, with its git history.
+`maps-api` and `local-api` (plus `bsab-shared` and `utils`) moved here from `nest-monorepo`, with their git history.
 
 ## Projects
 
@@ -10,8 +11,12 @@ The Ratopia companion app (`ratopia-dictionary`) moved to its own repo, `ratopia
 | --- | --- | --- | --- |
 | [`web`](apps/web/README.md) | app | `apps/web` | Public catalogue of Beat Saber maps: search, filter, preview, install. |
 | [`local-web`](apps/local-web/README.md) | app | `apps/local-web` | UI for a local API: manage local maps, playlists and Cinema videos. |
+| [`maps-api`](apps/maps-api/README.md) | app | `apps/maps-api` | NestJS + TypeORM/MySQL backend: map catalogue parsed from BeatSaver/BeatLeader, users, tags. Port 3000. |
+| [`local-api`](apps/local-api/README.md) | app | `apps/local-api` | NestJS (HTTPS) local companion: reads/installs maps in the Beat Saber folder, playlists, file proxy. Port 3333. |
 | [`ui-kit`](libs/ui-kit/README.md) | lib | `libs/ui-kit` | Shared React components: filter, map card, map players, loaders. |
 | [`shared`](libs/shared/README.md) | lib | `libs/shared` | Small framework-agnostic helpers (forms, Redux helpers, hashing). |
+| [`bsab-shared`](libs/bsab-shared/README.md) | lib | `libs/bsab-shared` | NestJS modules shared by the backends: auth, map/tag entities and services, settings. |
+| [`utils`](libs/utils/README.md) | lib | `libs/utils` | NestJS helpers: exception filter, error log service, auth guards. |
 | [`bsab-models`](libs/bsab-models/README.md) | lib (git submodule) | `libs/bsab-models` | TypeScript models shared with the backend API. |
 
 Dependency graph (run `npx nx graph` for the live version):
@@ -20,6 +25,9 @@ Dependency graph (run `npx nx graph` for the live version):
 web                ──> ui-kit, bsab-models, shared
 local-web          ──> ui-kit, bsab-models
 ui-kit             ──> bsab-models
+maps-api           ──> bsab-shared, bsab-models, utils
+local-api          ──> bsab-shared, bsab-models, utils
+bsab-shared        ──> bsab-models, utils
 ```
 
 ### Import aliases (`tsconfig.base.json`)
@@ -27,8 +35,10 @@ ui-kit             ──> bsab-models
 | Alias | Points to |
 | --- | --- |
 | `@bsab/api/*` | `libs/bsab-models/src/*` |
+| `@bsab/shared/*` | `libs/bsab-shared/src/*` |
 | `@bsab/ui-kit/*` | `libs/ui-kit/src/*` |
 | `@shared/*` | `libs/shared/src/*` |
+| `@utils/*` | `libs/utils/src/*` |
 
 ## Getting started
 
@@ -40,7 +50,9 @@ git submodule update --init
 npm install
 ```
 
-`libs/bsab-models` is a git submodule. Without it, `web`, `local-web` and `ui-kit` will not compile.
+`libs/bsab-models` is a git submodule. Without it, no project in this repo will compile.
+
+`maps-api` also needs `apps/maps-api/src/app/config/config.ts` (git-ignored, holds DB and API credentials). See [apps/maps-api/README.md](apps/maps-api/README.md).
 
 ## Common commands
 
@@ -48,6 +60,8 @@ npm install
 npx nx serve web                  # http://localhost:4200
 npx nx serve local-web            # http://localhost:4212
 npx nx storybook ui-kit           # http://localhost:4400
+npx nx serve maps-api             # http://localhost:3000 (npm run maps-api)
+npx nx serve local-api            # https://localhost:3333
 
 npx nx build <project>            # production build to dist/apps/<project>
 npx nx test <project>             # Jest unit tests
@@ -55,20 +69,20 @@ npx nx lint <project>             # ESLint
 npx nx affected:test              # test only projects changed vs. master
 ```
 
-## External services
-
-The apps in this repo are frontends only. The backends they call live elsewhere:
+## Backends
 
 | App | Backend | Configured in |
 | --- | --- | --- |
-| `web` | Remote bsab API `https://api2.apilab.ru/bsab`, plus an optional local API | `apps/web/src/environments/` |
-| `local-web` | Local API at `https://localhost:3333/` (formerly the `local-api` project, no longer in this repo) | `apps/local-web/src/environments/` |
+| `web` | `maps-api`, deployed at `https://api2.apilab.ru/bsab`, plus an optional `local-api` | `apps/web/src/environments/` |
+| `local-web` | `local-api` at `https://localhost:3333/` | `apps/local-web/src/environments/` |
+
+`maps-api` runs on shared hosting through Phusion Passenger (see `apps/maps-api/src/.htaccess`).
 
 ## Tooling
 
-- **Nx 15.2** with the `@nrwl/react`, `@nrwl/webpack`, `@nrwl/jest` and `@nrwl/storybook` plugins.
+- **Nx 15.2** with the `@nrwl/react`, `@nrwl/webpack`, `@nrwl/node`, `@nrwl/jest` and `@nrwl/storybook` plugins.
   The default project is `web`, so `npm start`, `npm run build` and `npm test` use `web`.
-- **Babel** compiles the apps (`compiler: "babel"`). Styles are SCSS, mostly CSS modules (`*.module.scss`).
+- **Babel** compiles the React apps (`compiler: "babel"`); the NestJS apps use `tsc`. Styles are SCSS, mostly CSS modules (`*.module.scss`).
 - **Jest 28** for tests, **ESLint 8** and **Prettier 2** (single quotes) for code style.
 - **Storybook 6.5** for `ui-kit`.
 - **knip** is installed and can find unused files, exports and dependencies: `npx knip`.

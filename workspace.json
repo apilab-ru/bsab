@@ -3,9 +3,13 @@
   "version": 2,
   "projects": {
     "bsab-models": "libs/bsab-models",
+    "bsab-shared": "libs/bsab-shared",
+    "local-api": "apps/local-api",
     "local-web": "apps/local-web",
+    "maps-api": "apps/maps-api",
     "shared": "libs/shared",
     "ui-kit": "libs/ui-kit",
+    "utils": "libs/utils",
     "web": "apps/web"
   }
 }
