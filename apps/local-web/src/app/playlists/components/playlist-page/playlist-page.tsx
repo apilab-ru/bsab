@@ -2,7 +2,7 @@ import { router } from "../../../services/router";
 import { PlaylistContainer } from "../playlist-container/playlist-container";
 import { PlaylistEdit } from "../playlist-edit/playlist-edit";
 import styles from './playlist-page.module.scss';
-import { Playlist } from "@bsab/api/local/playlist";
+import { type Playlist } from "@bsab/api/local/playlist";
 import { observer } from "mobx-react";
 import React, { useState } from "react";
 import { mapsService } from "../../../maps/services/maps.service";
@@ -16,7 +16,7 @@ interface QueryParams {
 
 export function PlaylistPage() {
   const [{ list, openedId }] = useState(playlistsService)
-  const playlist: Playlist = list?.find(item => item.id === openedId)!;
+  const playlist: Playlist = (list ?? []).find(item => item.id === openedId)!;
 
   const [{ list: maps }] = useState(mapsService)
 
@@ -40,6 +40,7 @@ export function PlaylistPage() {
   }
 
   const { openedId: queryOpenedId } = router.getQueryParams<QueryParams>();
+
   if (queryOpenedId && queryOpenedId !== openedId) {
     openPlaylist(queryOpenedId);
   }

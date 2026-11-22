@@ -1,11 +1,11 @@
 import styles from './profile.module.scss';
 import Header from '../../layout/header/header';
-import React, { FormEvent, useState } from 'react';
+import React, { type FormEvent, useState } from 'react';
 import { mapsApiService } from '../../../services/maps-api-service';
 import Button from "@mui/material/Button";
 import { useDispatch, useSelector } from "react-redux";
-import { setConfig, UserState } from "../../../store/user/store";
-import { RootState } from "../../../store/store";
+import { setConfig, type UserState } from "../../../store/user/store";
+import { type RootState } from "../../../store/store";
 import { buildForm } from "@shared/forms/build-form";
 import { Input } from "@bsab/ui-kit/input/input";
 import { observer } from "mobx-react";
@@ -36,7 +36,7 @@ const Profile = () => {
 
   return (
     <div>
-      <Header></Header>
+      <Header />
 
       <p>
         { JSON.stringify(userTest.user) }
@@ -44,23 +44,23 @@ const Profile = () => {
 
       <div className={styles.content}>
         <div className={styles.row}>
-          <label className={styles.label}>Import showed items</label>
-          <textarea className={styles.textarea} ref={idsRef} placeholder='["123", "456"]'></textarea>
+          <label className={styles.label} htmlFor="import-showed-items">Import showed items</label>
+          <textarea id="import-showed-items" className={styles.textarea} ref={idsRef} placeholder='["123", "456"]' />
           <Button className={styles.button} onClick={importShowedItems} variant="contained">
             Import
           </Button>
         </div>
 
         <div className={styles.row}>
-          <label className={styles.label}>Import liked songs</label>
-          <textarea className={styles.textarea} ref={idsRef} placeholder='["123", "456"]'></textarea>
+          <label className={styles.label} htmlFor="import-liked-songs">Import liked songs</label>
+          <textarea id="import-liked-songs" className={styles.textarea} ref={idsRef} placeholder='["123", "456"]' />
           <Button className={styles.button} onClick={importSongs} variant="contained">
             Import
           </Button>
         </div>
 
         <form className={styles.row} onSubmit={ saveConfig } ref={ configFormRef }>
-          <label className={styles.label}>User Configs</label>
+          <span className={styles.label}>User Configs</span>
 
           <Input
             className={styles.line}

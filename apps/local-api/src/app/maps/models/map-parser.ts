@@ -39,6 +39,7 @@ function isV2(
   detail: RavMapDifficultDetail,
 ): detail is RavMapDifficultDetailV2 {
   const version = (detail as RavMapDifficultDetailV2)._version;
+
   return (
     (version && version[0] === '2') ||
     !!(detail as RavMapDifficultDetailV2)._notes
@@ -49,5 +50,6 @@ function isV3(
   detail: RavMapDifficultDetail,
 ): detail is RavMapDifficultDetailV3 {
   const version = (detail as RavMapDifficultDetailV3).version;
+
   return version && version[0] === '3';
 }

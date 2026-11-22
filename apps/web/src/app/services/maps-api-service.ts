@@ -1,10 +1,10 @@
-import { FilterState } from "../store/filter/store";
+import { type FilterState } from "../store/filter/store";
 import { prepareFilterRequest } from "../models/search";
 import { environment } from "../../environments/environment";
-import { MapDetail, MapDetailRaw } from '@bsab/api/map/map-detail';
+import { type MapDetail, type MapDetailRaw } from '@bsab/api/map/map-detail';
 import { MAPS_LIMIT } from './const';
 import axios from 'axios';
-import { PageResponse } from "@bsab/api/map/page";
+import { type PageResponse } from "@bsab/api/map/page";
 
 class MapsApiService {
    constructor(
@@ -22,6 +22,7 @@ class MapsApiService {
          orderField: filter.orderField,
          orderDirection: filter.orderDirection,
       });
+
       return fetch(this.api + '/maps/list?' + params, {
          headers: {
             ...(userToken ? {'Authorization': 'Bearer ' + userToken} : {}),
@@ -84,6 +85,7 @@ class MapsApiService {
             ...req,
             [key]: typeof value === 'object' ? JSON.stringify(value) : value,
          }), {})
+
       return new URLSearchParams(preparedObject).toString();
    }
 }

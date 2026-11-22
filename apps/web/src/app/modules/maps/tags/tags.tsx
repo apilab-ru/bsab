@@ -1,7 +1,7 @@
 import styles from './tags.module.scss';
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store/store";
-import { FilterState } from "../../../store/filter/store";
+import { type RootState } from "../../../store/store";
+import { type FilterState } from "../../../store/filter/store";
 import { FilterKey } from "@bsab/api/request/request";
 import { filterService } from "../../../services/filter.service";
 import cloneDeep from 'lodash/cloneDeep';
@@ -27,7 +27,7 @@ export function Tags({ tags, className,  }: TagsProps) {
   return (
     <span className={styles.tags + ' ' + className} >
       { tags.map(id => tagsMeta.find(it => it.id === id)).filter(it => !!it).map(tag =>
-        <a key={tag!.id} className={styles.tag} href={ getLink(tag!.id) } target='_blank'>{ tag!.name }</a>
+        <a key={tag!.id} className={styles.tag} href={ getLink(tag!.id) } target='_blank' rel="noreferrer">{ tag!.name }</a>
       )}
     </span>
   );

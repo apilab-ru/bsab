@@ -1,11 +1,11 @@
 import * as JSZip from "jszip";
-import { MapSourceData } from "./interface";
-import { MapDataInfo, MapDataInfoRavV2 } from "@bsab/api/map/info";
+import { type MapSourceData } from "./interface";
+import { type MapDataInfo, type MapDataInfoRavV2 } from "@bsab/api/map/info";
 import { MAP_MODE_CONVERT } from "@bsab/api/map/map";
 import {
    DIFFICULTY_MAP,
-   MapDifficulty,
-   MapDifficultyRawV2,
+   type MapDifficulty,
+   type MapDifficultyRawV2,
 } from "@bsab/api/map/difficulty";
 
 export class MapParserService {

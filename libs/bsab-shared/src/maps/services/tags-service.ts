@@ -15,7 +15,7 @@ import {
 } from 'rxjs';
 import { Connection, Repository } from 'typeorm';
 import { TagEntity } from '../entites/tag.entity';
-const camelCase = require('lodash/camelCase');
+import { camelCase } from 'lodash';
 
 const TAGS_CAST_MAP = {
   hipHop: 'hipHopRock',
@@ -101,6 +101,7 @@ export class TagsService {
       list.forEach((item) => {
         mapTags[item.name] = item.id;
       });
+
       return mapTags;
     });
   }

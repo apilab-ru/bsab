@@ -1,10 +1,10 @@
-import { User, UserAuthParams } from "@bsab/api/user/user";
-import { UserConfig } from "../models/user-config";
-import { Notification } from "../models/notification";
-import { UsersApiService, usersApiService } from "../services/users-api.service";
+import { type User, type UserAuthParams } from "@bsab/api/user/user";
+import { type UserConfig } from "../models/user-config";
+import { type Notification } from "../models/notification";
+import { type UsersApiService, usersApiService } from "../services/users-api.service";
 import { hashCodeNumber } from "@shared/string/hash-code";
 import { makeAutoObservable, onBecomeObserved, onBecomeUnobserved, runInAction } from 'mobx';
-import { Observable, Subscription } from "rxjs";
+import { Observable, type Subscription } from "rxjs";
 
 
 export class UserService {

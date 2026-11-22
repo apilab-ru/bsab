@@ -1,14 +1,14 @@
-import { catchError, debounceTime, filter, map, Observable, of, switchMap, withLatestFrom } from 'rxjs';
-import { MapsLoadPayload, setList, SetMapsPayload } from './store';
+import { catchError, debounceTime, filter, map, type Observable, of, switchMap, withLatestFrom } from 'rxjs';
+import { type MapsLoadPayload, setList, type SetMapsPayload } from './store';
 import { mapsApiService } from '../../services/maps-api-service';
 import { MAPS_LIMIT } from '../../services/const';
-import { StateObservable } from "redux-observable";
-import { RootState } from "../store";
+import { type StateObservable } from "redux-observable";
+import { type RootState } from "../store";
 
 export function mapsLoadEpic(action$: Observable<{ type: string, payload: MapsLoadPayload }>, state: StateObservable<RootState>) {
 
    const userData$ = state.pipe(
-      // @ts-ignore
+      // @ts-expect-error -- state$ is not typed with RootState
       map(data => data.user),
       filter(user => user.user !== undefined),
    )
@@ -17,7 +17,7 @@ export function mapsLoadEpic(action$: Observable<{ type: string, payload: MapsLo
       filter(({ type }) => type === 'maps/load'),
       debounceTime(100),
       map(({ payload }) => payload),
-      // @ts-ignore
+      // @ts-expect-error -- withLatestFrom type does not match the untyped epic stream
       withLatestFrom(userData$),
       switchMap(([payload, userData]) => {
 
@@ -33,13 +33,14 @@ export function mapsLoadEpic(action$: Observable<{ type: string, payload: MapsLo
       map(({ payload, result }) => {
          const list = result.list;
 
-         let params: Partial<SetMapsPayload> = {};
+         const params: Partial<SetMapsPayload> = {};
+
          if (payload.strategy === 'future') {
             params.hasMore = list.length >= MAPS_LIMIT;
          }
 
          return setList({
-            list: list,
+            list,
             isMerge: payload.offset! > 1,
             strategy: payload.strategy,
             total: result.total,

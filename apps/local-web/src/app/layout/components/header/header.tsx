@@ -1,7 +1,7 @@
 import styles from './header.module.scss';
 import { Link } from "react-router-dom";
 import { Button } from "@mui/material";
-import { FC, ReactNode } from "react";
+import { type FC, type ReactNode } from "react";
 
 interface HeaderProps {
   children?: ReactNode;

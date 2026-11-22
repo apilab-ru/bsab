@@ -6,7 +6,7 @@ import MapsRoot from './modules/maps/maps-root/maps-root';
 import Footer from "./modules/layout/footer/footer";
 import { useAppDispatch } from "./store";
 import { userLoad } from "./store/user/middlewares";
-import { SnackbarOrigin, SnackbarProvider } from "notistack";
+import { type SnackbarOrigin, SnackbarProvider } from "notistack";
 
 function App() {
   const dispatch = useAppDispatch();

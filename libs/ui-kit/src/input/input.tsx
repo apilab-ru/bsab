@@ -1,6 +1,6 @@
 import { TextField } from "@mui/material";
 import React from "react";
-import { TextFieldProps } from "@mui/material/TextField/TextField";
+import { type TextFieldProps } from "@mui/material/TextField/TextField";
 
 export class Input extends React.Component<TextFieldProps> {
   visibleProps!: TextFieldProps;
@@ -14,7 +14,6 @@ export class Input extends React.Component<TextFieldProps> {
 
     const { value, ...visibleProps } = this.props;
     this.visibleProps = visibleProps;
-    // @ts-ignore
     this.state = {
       value
     };

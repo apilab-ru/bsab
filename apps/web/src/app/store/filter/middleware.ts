@@ -1,6 +1,6 @@
 import { load } from '../maps/store';
-import { RootState } from '../store';
-import { Dispatch, Middleware, MiddlewareAPI } from 'redux';
+import { type RootState } from '../store';
+import { type Dispatch, type Middleware, type MiddlewareAPI } from 'redux';
 import { LOAD_NEXT_OFFSET } from '../../services/const';
 import { filterService } from "../../services/filter.service";
 

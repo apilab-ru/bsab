@@ -20,8 +20,8 @@ import { MapsIdsResponse, MapsResponse } from '@bsab/api/map/response';
 import { DEFAULT_MAP_CINEMA } from '../models/cinema';
 import { RequestFile } from '../models/request-file';
 
-const fs = require('fs');
-const crypto = require('crypto');
+import * as fs from 'fs';
+import * as crypto from 'crypto';
 
 const CACHE_FILE = 'local-cache.json';
 const INFO_FILE = 'Info.dat';
@@ -83,6 +83,7 @@ export class MapsLocalService {
         }
 
         notFound.push(item.id);
+
         return null;
       })
       .filter((it) => !!it);
@@ -166,7 +167,7 @@ export class MapsLocalService {
     fileNames: string[],
   ): Promise<{ name: string; data: string }[]> {
     return Promise.all(
-      fileNames.map((name) => fs.promises.readFile(path + name) as string),
+      fileNames.map((name) => fs.promises.readFile(path + name, 'utf8')),
     ).then((contents) => {
       return fileNames.map((name, index) => ({
         name,
@@ -190,6 +191,7 @@ export class MapsLocalService {
 
     const cacheFile = await fs.promises.readFile(
       environment.levelsPath + id + '/' + CACHE_FILE,
+      'utf8',
     );
     const cache = JSON.parse(cacheFile) as MapCacheDetail;
 
@@ -218,6 +220,7 @@ export class MapsLocalService {
   }> {
     const file = await fs.promises.readFile(
       environment.levelsPath + id + '/' + INFO_FILE,
+      'utf8',
     );
     const { ctime } = await fs.promises.stat(
       environment.levelsPath + id + '/' + INFO_FILE,
@@ -233,11 +236,12 @@ export class MapsLocalService {
       files,
     ).catch((error) => {
       console.error('error read', error);
+
       return [];
     });
 
     return {
-      createdAt: ctime,
+      createdAt: ctime.toISOString(),
       rav,
       file,
       filesMap,
@@ -281,6 +285,7 @@ export class MapsLocalService {
     difficultMap.forEach((group) => {
       group.list.forEach((item) => {
         const data = mapDifficultData[item.file];
+
         if (data) {
           if (!duration) {
             duration = Math.ceil((data.times / rav._beatsPerMinute) * 60);

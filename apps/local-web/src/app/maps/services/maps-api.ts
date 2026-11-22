@@ -1,7 +1,7 @@
 import { environment } from "../../../environments/environment";
-import { MapsResponse, PageRequest } from "@bsab/api/map/response";
+import { type MapsResponse, type PageRequest } from "@bsab/api/map/response";
 import axios from 'axios';
-import { MapCinema } from "@bsab/api/map/map";
+import { type MapCinema } from "@bsab/api/map/map";
 
 
 export class MapsApiService {

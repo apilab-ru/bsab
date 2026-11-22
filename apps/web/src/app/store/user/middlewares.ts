@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { usersApiService } from "../../services/users-api.service";
 import { addNotification, setConfig, setUser } from "./store";
-import { UserAuthParams, UserRegParams } from "@bsab/api/user/user";
+import { type UserAuthParams, type UserRegParams } from "@bsab/api/user/user";
 
 export const userLoad = createAsyncThunk(
    'user/load',

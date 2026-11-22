@@ -1,7 +1,6 @@
-import { Story } from "@storybook/react";
-import { Filter, FilterProps, SearchValue } from "./index";
-import { FilterItem, FilterItemType } from "./models/filter";
-import { FilterKey } from "../../../bsab-models/src/request/request";
+import { type Story } from "@storybook/react";
+import { Filter, type FilterProps, type SearchValue } from "./index";
+import { type FilterItem, FilterItemType } from "./models/filter";
 
 export default {
   component: Filter,
@@ -12,7 +11,7 @@ const Template: Story<FilterProps> = (args) => <Filter {...args} />;
 
 export const Primary = Template.bind({});
 
-let values: SearchValue[] = [];
+const values: SearchValue[] = [];
 
 const filterItems: FilterItem[] = [
   {

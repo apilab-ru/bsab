@@ -1,11 +1,12 @@
 import './playlists-container.scss';
-import { Playlist } from "@bsab/api/local/playlist";
+import { type Playlist } from "@bsab/api/local/playlist";
 import { observer } from "mobx-react";
 import { useState } from "react";
 import { playlistsService } from "../../services/playlists.service";
 import LinkIcon from '@mui/icons-material/Link';
 import { Link } from "react-router-dom";
 import { Links } from "../../../links";
+import { clickable } from "@bsab/ui-kit/a11y/clickable";
 
 export interface PlaylistContainerProps {
   openPlaylist: (id: string) => void;
@@ -29,11 +30,12 @@ export function PlaylistContainer(props: PlaylistContainerProps) {
           <div
             className={ getClassName(item) }
             key={ item.id }
-            onClick={ () => props.openPlaylist(item.id) }
+            { ...clickable(() => props.openPlaylist(item.id)) }
           >
             <img
               className='playlistContainer__item-image'
               src={ item.image }
+              alt=''
             />
             <Link to={ makeMapsLink(item) } className='playlistContainer__item-link' onClick={ event => event.stopPropagation() }>
               <LinkIcon/>

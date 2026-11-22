@@ -1,14 +1,14 @@
 import styles from './auth.module.scss';
 import { Alert, Dialog, Tab, Tabs, TextField } from "@mui/material";
 import Button from "@mui/material/Button";
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { buildForm } from "@shared/forms/build-form";
-import { UserRegParams } from "@bsab/api/user/user";
-import { setError, UserState } from "../../../store/user/store";
+import { type UserRegParams } from "@bsab/api/user/user";
+import { setError, type UserState } from "../../../store/user/store";
 import { useAppDispatch } from "../../../store";
 import { userLogin, userRegistration } from "../../../store/user/middlewares";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store/store";
+import { type RootState } from "../../../store/store";
 
 export interface AuthProps {
   isOpened: boolean,

@@ -128,6 +128,7 @@ export class MapsService {
 
     if (query.tagsPositive) {
       const ids = JSON.parse(query.tagsPositive).map((it) => +it);
+
       if (ids.length) {
         queryRunner.andWhere(
           '(' +
@@ -141,6 +142,7 @@ export class MapsService {
 
     if (query.tagsNegative) {
       const ids = JSON.parse(query.tagsNegative).map((it) => +it);
+
       if (ids.length) {
         queryRunner.andWhere(
           '(' +

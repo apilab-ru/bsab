@@ -2,11 +2,11 @@ import styles from './footer.module.scss';
 import React from "react";
 import { useSnackbar } from "notistack";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store/store";
-import { removeNotifications, UserState } from "../../../store/user/store";
+import { type RootState } from "../../../store/store";
+import { removeNotifications, type UserState } from "../../../store/user/store";
 import { useAppDispatch } from "../../../store";
-import { MapsState } from "../../../store/maps/store";
-import { FilterState } from "../../../store/filter/store";
+import { type MapsState } from "../../../store/maps/store";
+import { type FilterState } from "../../../store/filter/store";
 import ProgressLoader from "@bsab/ui-kit/progress-loader/progress-loader";
 
 export function Footer() {

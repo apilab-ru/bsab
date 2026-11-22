@@ -1,5 +1,5 @@
 import styles from './cinema-editor.module.scss';
-import { MapCinema } from "@bsab/api/map/map";
+import { type MapCinema } from "@bsab/api/map/map";
 import { Button, Dialog } from "@mui/material";
 import FileControl from "../file-control/file-control";
 import React, { useEffect, useState } from "react";
@@ -94,10 +94,10 @@ export function CinemaEditor({ cinema, id, ...props }: CinemaEditorProps) {
               { decodeURIComponent(id!) }
             </pre>
             { cinema?.videoID &&
-              <a href={ youTubeLink + cinema.videoID } target='_blank' className={styles.link}>You tube link</a>
+              <a href={ youTubeLink + cinema.videoID } target='_blank' className={styles.link} rel="noreferrer">You tube link</a>
             }
             { cinema?.title &&
-              <a href={ makeSearchLink(cinema.title)} target='_blank' className={styles.link}>
+              <a href={ makeSearchLink(cinema.title)} target='_blank' className={styles.link} rel="noreferrer">
                 Search by { cinema.title }
               </a>
             }

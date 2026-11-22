@@ -20,7 +20,7 @@ import { environment } from '../../../environments/environment';
 import { MapsApiService } from './maps-api.service';
 import { OrderDirection, OrderField } from '@bsab/api/request/request';
 
-const path = require('path');
+import * as path from 'path';
 
 @Injectable()
 export class ParserLocalService {

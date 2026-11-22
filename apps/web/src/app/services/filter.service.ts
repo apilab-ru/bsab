@@ -1,4 +1,4 @@
-import { FILER_INIT_STATE, FilterState } from "../store/filter/store";
+import { FILER_INIT_STATE, type FilterState } from "../store/filter/store";
 import { prepareUrlParams } from "../helpers/url";
 interface QueryParams {
    filter?: string;
@@ -17,9 +17,11 @@ class FilterService {
       if (values.length) {
          params.filter = JSON.stringify(values)
       }
+
       if (orderField !== FILER_INIT_STATE.orderField) {
          params.orderField = orderField;
       }
+
       if (orderDirection !== FILER_INIT_STATE.orderDirection) {
          params.orderDirection = orderDirection;
       }

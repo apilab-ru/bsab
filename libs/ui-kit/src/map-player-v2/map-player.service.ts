@@ -1,5 +1,5 @@
-import { MapSourceData } from "./interface";
-import { SceneService } from "./scene.service";
+import { type MapSourceData } from "./interface";
+import { type SceneService } from "./scene.service";
 
 const SECONDS_IN_MINUTE = 60;
 

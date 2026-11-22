@@ -1,4 +1,4 @@
-import { MapStat } from '../../../../../../libs/bsab-shared/src/maps/interfaces/map';
+import { MapStat } from '@bsab/shared/maps/interfaces/map';
 import { Difficulty } from '@bsab/api/map/difficulty';
 
 export enum UploaderType {

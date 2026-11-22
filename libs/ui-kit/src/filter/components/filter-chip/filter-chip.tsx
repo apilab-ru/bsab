@@ -1,8 +1,9 @@
-import React, { FC } from 'react';
+import React, { type FC } from 'react';
 import './filter-chip.scss';
-import { FilterItem, FilterItemType, SearchValue } from "../../models/filter";
+import { type FilterItem, FilterItemType, type SearchValue } from "../../models/filter";
 
 import { IconButton } from "@mui/material";
+import { clickable } from "../../../a11y/clickable";
 
 interface FilterChipProps {
     item: SearchValue;
@@ -21,10 +22,10 @@ const FilterChip: FC<FilterChipProps> = ({ item, onDelete, onEdit, className, de
 
     return (
         <div className={'FilterChip' + (item.not ? ' -not' : '') + (' ' + className)  }>
-            <div className="name" onClick={ onEdit }>
+            <div className="name" { ...clickable(onEdit) }>
                 { detail.name }
             </div>
-            <div className="value" onClick={ onEdit }>
+            <div className="value" { ...clickable(onEdit) }>
                 { item.not &&
                     <span>Not </span>
                 }

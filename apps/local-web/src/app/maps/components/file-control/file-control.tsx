@@ -1,5 +1,6 @@
 import styles from './file-control.module.scss';
-import React, { ReactNode } from "react";
+import {type ReactNode} from "react";
+import type React from "react";
 
 export interface FileControlProps {
   children: ReactNode;
@@ -21,7 +22,7 @@ export function FileControl({ children, className, fileChange }: FileControlProp
   return (
     <label className={styles.label + ' ' + className}>
       <span>{ children }</span>
-      <input className={styles.file} type='file' accept={'.mp4'} onChange={onFileChange}/>
+      <input className={styles.file} type='file' accept=".mp4" onChange={onFileChange}/>
     </label>
   );
 }

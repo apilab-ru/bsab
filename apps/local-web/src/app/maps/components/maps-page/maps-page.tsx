@@ -4,17 +4,17 @@ import MapsList from '../maps-list/maps-list';
 import React, { useEffect, useState } from "react";
 import { router } from "../../../services/router";
 import { MapPlayer } from '@bsab/ui-kit/map-player';
-import { LocalMap } from '@bsab/api/map/map';
+import { type LocalMap } from '@bsab/api/map/map';
 import { observer } from "mobx-react";
 import { mapsService } from "../../services/maps.service";
 import Header from "../../../layout/components/header/header";
-import { Filter, SearchValue } from "@bsab/ui-kit/filter";
+import { Filter, type SearchValue } from "@bsab/ui-kit/filter";
 import { LOCAL_FILTER_ITEMS } from "../../models/filter-items";
 import CinemaEditor from "../cinema-editor/cinema-editor";
 import { toJS } from "mobx";
 import { isEqual } from "lodash";
 import { Button } from "@mui/material";
-import { Song } from "@bsab/api/local/playlist";
+import { type Song } from "@bsab/api/local/playlist";
 import { playlistsService } from "../../../playlists/services/playlists.service";
 import { notificationService } from "../../../services/notification.service";
 import { PLAYLIST_IMAGE } from "../../../playlists/services/playlist-image";
@@ -30,6 +30,10 @@ interface QueryParams {
 export const MapsPage = () => {
   const [{ listByFilter, list, openedId, filter, cinemaId }] = useState(mapsService);
 
+  const getFilter = () => JSON.parse(router.getQueryParams<QueryParams>().filter || '[]');
+
+  const setFilter = (params: SearchValue[]) => router.updateQuery({ filter: JSON.stringify(params) })
+
   useEffect(() => {
     const routeFilterParams = getFilter();
     const storeParams = toJS(filter);
@@ -38,10 +42,6 @@ export const MapsPage = () => {
       mapsService.filter = routeFilterParams;
     }
   }, [])
-
-  const getFilter = () => JSON.parse(router.getQueryParams<QueryParams>().filter || '[]');
-
-  const setFilter = (params: SearchValue[]) => router.updateQuery({ filter: JSON.stringify(params) })
 
   const navigate = useNavigate();
 

@@ -13,10 +13,10 @@ import {
    DoubleSide,
    MeshPhongMaterial,
 } from 'three';
-import { Renderer } from "three/src/renderers/WebGLRenderer";
-import { Scene } from "three/src/scenes/Scene";
-import { Camera } from "three/src/cameras/Camera";
-import { MapLineCell, MapLineRow, MapNoteCutDirection } from "@bsab/api/map/difficulty";
+import { type Renderer } from "three/src/renderers/WebGLRenderer";
+import { type Scene } from "three/src/scenes/Scene";
+import { type Camera } from "three/src/cameras/Camera";
+import { type MapLineCell, type MapLineRow, MapNoteCutDirection } from "@bsab/api/map/difficulty";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry";
 
 const LINE_MAP_CELL: Record<MapLineCell, number> = {
@@ -41,7 +41,7 @@ const NOTE_ROTATION: Record<MapNoteCutDirection, number> = {
    [MapNoteCutDirection.bottomRight]: 7,
 }
 
-const triangle = require('./images/triangle.png');
+import triangle from './images/triangle.png';
 
 export class SceneService {
    private container: HTMLElement;

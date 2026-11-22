@@ -104,6 +104,13 @@ export default tseslint.config(
       'object-shorthand': 'warn',
 
       '@typescript-eslint/no-empty-function': 'off',
+      // Allow `interface A extends B {}` for declaration merging and named aliases.
+      '@typescript-eslint/no-empty-object-type': [
+        'error',
+        { allowInterfaces: 'with-single-extends' },
+      ],
+      // Allow `declare global { namespace NodeJS {} }` augmentations.
+      '@typescript-eslint/no-namespace': ['error', { allowDeclarations: true }],
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': [
         'warn',
@@ -152,6 +159,8 @@ export default tseslint.config(
         { props: 'never', children: 'never' },
       ],
       'react/no-array-index-key': 'warn',
+      // Map songs and local videos have no caption files.
+      'jsx-a11y/media-has-caption': 'off',
       '@typescript-eslint/consistent-type-imports': [
         'warn',
         { fixStyle: 'inline-type-imports' },

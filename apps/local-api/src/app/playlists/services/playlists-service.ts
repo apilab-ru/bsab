@@ -3,16 +3,16 @@ import { Playlist } from '@bsab/api/local/playlist';
 import { Injectable } from '@nestjs/common';
 import { LocalMap } from '@bsab/api/map/map';
 
-const fs = require('fs');
+import * as fs from 'fs';
+import { kebabCase } from 'lodash';
 
 const PLAYLIST_EXT = '.bplist';
 const IMAGE_PREFIX_LIST = ['data:image/png;', 'data:image/avif;'];
 const DEFAULT_PREFIX = 'data:image/png;';
-const kebabCase = require('lodash/kebabCase');
 
 @Injectable()
 export class PlaylistsService {
-  private lastChange: string;
+  private lastChange?: Date;
   private cache: Playlist[];
   private path = environment.playlistsPath;
 
@@ -104,7 +104,7 @@ export class PlaylistsService {
   }
 
   private async parserPlaylist(path: string): Promise<Playlist> {
-    const data = await fs.promises.readFile(this.path + path);
+    const data = await fs.promises.readFile(this.path + path, 'utf8');
     const item: Playlist = JSON.parse(data);
 
     return {

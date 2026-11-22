@@ -2,7 +2,7 @@ export function buildForm<T extends Record<string, any>>(form: any): T {
    const data: T = {} as T;
 
    (form as HTMLFormElement).querySelectorAll('input').forEach(item => {
-      // @ts-ignore
+      // @ts-expect-error -- dynamic key assignment on the form data object
       data[item.name] = item.value;
    })
 

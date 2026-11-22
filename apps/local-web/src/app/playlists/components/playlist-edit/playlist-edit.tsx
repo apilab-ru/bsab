@@ -1,12 +1,12 @@
 import 'react-image-crop/src/ReactCrop.scss'
 import './playlist-edit.scss';
-import { Playlist, Song } from "@bsab/api/local/playlist";
+import { type Playlist, type Song } from "@bsab/api/local/playlist";
 import Button from "@mui/material/Button";
-import ReactCrop, { centerCrop, Crop, makeAspectCrop } from 'react-image-crop';
+import ReactCrop, { centerCrop, type Crop, makeAspectCrop } from 'react-image-crop';
 import React from "react";
 import { TextField } from "@mui/material";
 import { canvasPreview } from "@bsab/api/utils/canvas-preview";
-import { LocalMap } from "@bsab/api/map/map";
+import { type LocalMap } from "@bsab/api/map/map";
 import { MapListItem } from "@bsab/ui-kit/map-list-item";
 
 interface PlaylistEditProps {
@@ -85,7 +85,7 @@ export class PlaylistEdit extends React.Component<PlaylistEditProps> {
   }
 
   replaceImage = () => {
-    // @ts-ignore
+    // @ts-expect-error -- canvasPreview crop type differs from react-image-crop state type
     canvasPreview(this.imageRef.current!, this.state.crop!).then(image => {
       this.setState({
         image
@@ -94,7 +94,7 @@ export class PlaylistEdit extends React.Component<PlaylistEditProps> {
   }
 
   save = () => {
-    // @ts-ignore
+    // @ts-expect-error -- component state is not typed with these fields
     const { image, playlistTitle }: { image: string, playlistTitle: string } = this.state;
     this.props.save({
       ...this.props.playlist!,
@@ -164,10 +164,11 @@ export class PlaylistEdit extends React.Component<PlaylistEditProps> {
               />
               <div>Click for replace image</div>
             </label>
-            <ReactCrop className={"rect-crop"} crop={ this.state.crop } onChange={ this.setCrop } aspect={ 1 }>
+            <ReactCrop className="rect-crop" crop={ this.state.crop } onChange={ this.setCrop } aspect={ 1 }>
               <img
                 ref={ this.imageRef }
                 src={ this.state.image }
+                alt='Playlist cover'
                 onLoad={ this.onImageLoad }
               />
             </ReactCrop>

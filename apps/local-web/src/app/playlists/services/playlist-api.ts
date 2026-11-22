@@ -1,5 +1,5 @@
 import { environment } from "../../../environments/environment";
-import { Playlist, PlaylistData } from "@bsab/api/local/playlist";
+import { type Playlist, type PlaylistData } from "@bsab/api/local/playlist";
 import axios from 'axios';
 
 export class PlaylistApiService {

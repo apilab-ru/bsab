@@ -1,7 +1,7 @@
 import styles from './map-player-v2.module.scss';
 import { MapParserService } from "./map-parser.service";
 import React, { useEffect, useState } from "react";
-import { MapSourceData } from "./interface";
+import { type MapSourceData } from "./interface";
 import { SceneService } from "./scene.service";
 import { MapPlayerService } from "./map-player.service";
 
@@ -52,7 +52,7 @@ export function MapPlayerV2({ sourceUrl, duration }: MapPlayerProps) {
 
   return (
     <div className={ styles.container }>
-      <div className={ styles.canvas } ref={ sceneRef }></div>
+      <div className={ styles.canvas } ref={ sceneRef } />
       <audio className={ styles.player } controls src={ sourceData?.song } ref={ audioElementRef }/>
     </div>
   );

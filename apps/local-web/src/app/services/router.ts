@@ -30,6 +30,7 @@ export class Router {
 
   getQueryParams<T extends Record<string, any>>(): Partial<T> {
     const urlSearchParams = new URLSearchParams(window.location.search);
+
     return Object.fromEntries(urlSearchParams.entries()) as Partial<T>;
   }
 }

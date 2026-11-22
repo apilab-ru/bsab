@@ -1,9 +1,10 @@
-import React, { FC, ReactNode } from 'react';
+import React, { type FC, type ReactNode } from 'react';
 import './map-list-item.scss';
 import { format, parseISO } from "date-fns";
-import { IMapItem } from './interface';
+import { type IMapItem } from './interface';
 import MapDifficult from '../map-difficult/map-difficult';
 import { formatDuration } from '@bsab/ui-kit/date-utils/duration';
+import { clickable } from '../a11y/clickable';
 
 interface MapListItemProps {
   item: IMapItem;
@@ -24,14 +25,14 @@ export const MapListItem: FC<MapListItemProps> = ({ item, click, className, chil
   const statRound = (score: number) => (score * 100).toFixed(2)
 
   return (
-    <div className={'MapListItem ' + className} title={ item.id } onClick={ click }>
-      <div className="color"></div>
+    <div className={'MapListItem ' + className} title={ item.id } { ...(click ? clickable(click) : {}) }>
+      <div className="color" />
       <div className="row">
-        <img loading="lazy" className="album" src={ item.coverURL }/>
+        <img loading="lazy" className="album" src={ item.coverURL } alt=""/>
         { !item?.stats ? '' :
           <div className="stat">
-            <span className="down"></span>
-            <span className="up" style={{ width: statRound(item.stats.score) + '%' }}></span>
+            <span className="down" />
+            <span className="up" style={{ width: statRound(item.stats.score) + '%' }} />
             <span className="score">{ statRound(item.stats.score) }</span>
           </div>
         }
@@ -44,15 +45,15 @@ export const MapListItem: FC<MapListItemProps> = ({ item, click, className, chil
           }
         </div>
         <div className="line -date">
-          { dateFormat(item.createdAt) } / <b className={'duration'}>{ formatDuration(item.duration) }</b>
+          { dateFormat(item.createdAt) } / <b className="duration">{ formatDuration(item.duration) }</b>
         </div>
         <MapDifficult
           details={item.difsDetails}
           className="line"
-        ></MapDifficult>
+         />
 
         { !children ? '' :
-          <div className={"line"}>
+          <div className="line">
             { children }
           </div>
         }

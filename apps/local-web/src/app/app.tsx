@@ -3,7 +3,7 @@ import PlaylistPage from './playlists/components/playlist-page/playlist-page';
 import MapsPage from "./maps/components/maps-page/maps-page";
 import styles from './app.module.scss';
 import { Links } from "./links";
-import { SnackbarOrigin, SnackbarProvider } from "notistack";
+import { type SnackbarOrigin, SnackbarProvider } from "notistack";
 import Footer from "./layout/components/footer/footer";
 
 export function App() {

@@ -1,8 +1,8 @@
-import React, { FC } from 'react';
+import React, { type FC } from 'react';
 import './filter-dropdown.scss';
-import { FilterItem, FilterItemType, FilterItemValue } from '../../models/filter';
+import { type FilterItem, FilterItemType, type FilterItemValue } from '../../models/filter';
 import { Button } from '@mui/material';
-import { FilterKey } from "@bsab/api/request/request";
+import { type FilterKey } from "@bsab/api/request/request";
 
 interface FilterDropdownProps {
   onChangeGroup: (group: FilterKey | null, isNegative?: boolean) => void;
@@ -25,7 +25,7 @@ interface listItemsProps<T> {
 
 const ListItems: FC<listItemsProps<any>> = ({ items, selected, onChange, withNegative }) => {
 
-  const hasNegative = (item: Partial<FilterItem> | {}) => withNegative || (item as FilterItem).type === FilterItemType.boolean;
+  const hasNegative = (item: Partial<FilterItem>) => withNegative || (item as FilterItem).type === FilterItemType.boolean;
 
   return (
     <div className='list'>

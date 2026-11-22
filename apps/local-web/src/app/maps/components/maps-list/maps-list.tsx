@@ -1,5 +1,5 @@
 import './maps-list.scss';
-import { LocalMap } from "@bsab/api/map/map";
+import { type LocalMap } from "@bsab/api/map/map";
 import { MapListItem } from "@bsab/ui-kit/map-list-item"
 import React from "react";
 import Cinema from "../cinema/cinema";

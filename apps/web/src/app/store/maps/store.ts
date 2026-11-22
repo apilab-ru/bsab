@@ -1,9 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { FilterState } from '../filter/store';
-import { Tag } from '@bsab/api/request/request';
+import { type FilterState } from '../filter/store';
+import { type Tag } from '@bsab/api/request/request';
 import { mapsApiService } from '../../services/maps-api-service';
-import { MapDetail } from '@bsab/api/map/map-detail';
-import { StorePayload } from '@shared/store/payload';
+import { type MapDetail } from '@bsab/api/map/map-detail';
+import { type StorePayload } from '@shared/store/payload';
 
 const initialState = {
    list: [] as MapDetail[],
@@ -42,6 +42,7 @@ export const mapsSlice = createSlice({
 
       setList: (state: MapsState, { payload }: StorePayload<SetMapsPayload>) => {
          const { isMerge, list, ...params } = payload;
+
          if (isMerge) {
             state.list = [
                ...state.list,
@@ -50,10 +51,11 @@ export const mapsSlice = createSlice({
          } else {
             state.list = list;
          }
+
          state.isLoading = false;
 
          Object.entries(params).forEach(([key, value]) => {
-            // @ts-ignore
+            // @ts-expect-error -- dynamic key assignment on the store state
             state[key] = value;
          })
       },

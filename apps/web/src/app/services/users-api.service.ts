@@ -1,7 +1,7 @@
 import { environment } from "../../environments/environment";
-import { User, UserAuthParams, UserRegParams } from "@bsab/api/user/user";
+import { type User, type UserAuthParams, type UserRegParams } from "@bsab/api/user/user";
 import axios from 'axios';
-import { UserConfig } from "../models/user-config";
+import { type UserConfig } from "../models/user-config";
 import { NotificationParam } from "../models/notification";
 
 const KEY_STORE_USER = 'bsabUser';

@@ -1,5 +1,5 @@
 import './map-difficult.scss';
-import { MapDiffiDetail } from '@bsab/api/map/map';
+import { type MapDiffiDetail } from '@bsab/api/map/map';
 import React from 'react';
 
 export interface MapDifficultProps {
@@ -20,6 +20,7 @@ export function MapDifficult({ details, className }: MapDifficultProps) {
 
   if (!details) {
     console.trace('details');
+
     return (<></>);
   }
 

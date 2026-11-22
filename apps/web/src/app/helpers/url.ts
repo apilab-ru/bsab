@@ -1,4 +1,4 @@
-export function prepareUrlParams(params: Object): string {
+export function prepareUrlParams(params: object): string {
    return Object.entries(params)
       .map(([key, value]) => `${ key }=${ value }`)
       .join('&');

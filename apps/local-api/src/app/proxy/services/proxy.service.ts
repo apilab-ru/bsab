@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import fs = require('fs');
+import * as fs from 'fs';
 import { environment } from '../../../environments/environment';
-const path = require('path');
+import * as path from 'path';
 
 @Injectable()
 export class ProxyService {
@@ -28,6 +28,7 @@ export class ProxyService {
 
       default:
         console.error('Not found type', ext, file);
+
         return '';
     }
   }

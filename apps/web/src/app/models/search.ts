@@ -1,6 +1,6 @@
-import { SearchValue } from "@bsab/ui-kit/filter";
-import { FilterKey, FilterRequest } from "@bsab/api/request/request";
-import { FilterItem, FilterItemType } from "@bsab/ui-kit/filter";
+import { type SearchValue } from "@bsab/ui-kit/filter";
+import { FilterKey, type FilterRequest } from "@bsab/api/request/request";
+import { type FilterItem, FilterItemType } from "@bsab/ui-kit/filter";
 import { TAGS_LIST } from "@bsab/ui-kit/filter/models/tags";
 
 export const ORDER_FIELDS = [
@@ -41,7 +41,7 @@ export function prepareFilterRequest(items: SearchValue[]): FilterRequest {
    const args: Omit<FilterRequest, 'tags'> = {};
 
    Object.keys(FilterKey).filter(key => key !== 'tags').forEach(key => {
-      // @ts-ignore
+      // @ts-expect-error -- dynamic key assignment on a typed object
       args[key] = findValueByKey<string>(items, key as FilterKey);
    });
 

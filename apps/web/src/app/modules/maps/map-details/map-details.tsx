@@ -1,5 +1,5 @@
 import styles from './map-details.module.scss';
-import { MapDetail } from '@bsab/api/map/map-detail';
+import { type MapDetail } from '@bsab/api/map/map-detail';
 import MapDifficult from '@bsab/ui-kit/map-difficult/map-difficult';
 import { format, parseISO } from 'date-fns';
 import { formatDuration } from '@bsab/ui-kit/date-utils/duration';
@@ -9,9 +9,9 @@ import { mapsApiService } from "../../../services/maps-api-service";
 import { addNotification } from "../../../store/user/store";
 import { useAppDispatch } from "../../../store";
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store/store";
+import { type RootState } from "../../../store/store";
 import { MapsState } from "../../../store/maps/store";
-import { FilterState } from "../../../store/filter/store";
+import { type FilterState } from "../../../store/filter/store";
 import { localApiService } from "../../../services/local-api.service";
 
 export interface MapDetailsProps {
@@ -24,7 +24,7 @@ export function MapDetails({ item }: MapDetailsProps) {
 
   const dateFormat = (date: string) => format(parseISO(date), 'yyyy-MM-dd HH:mm');
 
-  const linkReplaceExp = new RegExp(/(https{0,1}:\/\/([a-z\.]*)[a-zA-z\.\/0-9?\-=]*)/g);
+  const linkReplaceExp = new RegExp(/(https{0,1}:\/\/([a-z.]*)[a-zA-z./0-9?\-=]*)/g);
 
   const prepareDescription = (description: string) => description.replace(
     linkReplaceExp,
@@ -64,7 +64,7 @@ export function MapDetails({ item }: MapDetailsProps) {
           </div>
         </div>
 
-        <img className={styles.cover} src={ item.coverURL }/>
+        <img className={styles.cover} src={ item.coverURL } alt=''/>
       </div>
 
 
@@ -80,14 +80,14 @@ export function MapDetails({ item }: MapDetailsProps) {
         <div
           dangerouslySetInnerHTML={{ __html: prepareDescription(item.description) }}
           className={styles.description}
-        ></div>
+         />
       </div>
 
       { !item.tags?.length ? '' :
         <div className={styles.detailLine}>
           <span className={styles.detailName}>Tags:</span>
 
-          <Tags tags={item.tags}></Tags>
+          <Tags tags={item.tags} />
         </div>
       }
 
@@ -107,9 +107,9 @@ export function MapDetails({ item }: MapDetailsProps) {
       </div>
 
       <div className={styles.detailLine + ' ' + styles.flex}>
-        <a className={styles.button} onClick={addToGenericPlaylist}>
-          <Button variant="contained">To Playlist</Button>
-        </a>
+        <div className={styles.button}>
+          <Button variant="contained" onClick={addToGenericPlaylist}>To Playlist</Button>
+        </div>
       </div>
 
     </div>

@@ -7,9 +7,7 @@ import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
 import { AuthorsService } from './authors-service';
 import { MapsService } from '@bsab/shared/maps/services/maps-service';
 
-const camelCase = require('lodash/camelCase');
-const flatMap = require('lodash/flatMap');
-const uniq = require('lodash/uniq');
+import { camelCase, flatMap, uniq } from 'lodash';
 
 import { ErrorsService } from '@utils/exceptions/errors-service';
 import { DifficultyDetail } from '@bsab/shared/maps/interfaces/map';

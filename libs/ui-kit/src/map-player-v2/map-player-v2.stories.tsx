@@ -1,5 +1,5 @@
-import { Story, Meta } from '@storybook/react';
-import { MapPlayerV2, MapPlayerProps } from './map-player-v2';
+import { type Story, type Meta } from '@storybook/react';
+import { MapPlayerV2, type MapPlayerProps } from './map-player-v2';
 
 export default {
   component: MapPlayerV2,

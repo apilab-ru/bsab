@@ -1,10 +1,10 @@
-import { User, UserAuthParams } from "@bsab/api/user/user";
+import { type User, UserAuthParams } from "@bsab/api/user/user";
 import { createSlice, isFulfilled, isPending, isRejected } from "@reduxjs/toolkit";
-import { StorePayload } from "@shared/store/payload";
+import { type StorePayload } from "@shared/store/payload";
 import { makeCheckAction } from "@shared/store/test-action";
-import { UserConfig } from "../../models/user-config";
+import { type UserConfig } from "../../models/user-config";
 import { usersApiService } from "../../services/users-api.service";
-import { Notification, NotificationParam } from "../../models/notification";
+import { type Notification, type NotificationParam } from "../../models/notification";
 import { hashCodeNumber } from "@shared/string/hash-code";
 
 const initialState = {

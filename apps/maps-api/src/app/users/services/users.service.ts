@@ -109,6 +109,7 @@ export class UsersService {
   private passwordHash(password: string): string {
     const shasum = crypto.createHash('sha1');
     shasum.update(password);
+
     return shasum.digest('hex');
   }
 
@@ -126,6 +127,7 @@ export class UsersService {
     for (let i = 0; i < length; i++) {
       result += characters.charAt(Math.floor(Math.random() * charactersLength));
     }
+
     return result;
   }
 }

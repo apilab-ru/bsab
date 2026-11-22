@@ -1,10 +1,10 @@
-import React, { FormEvent } from 'react';
+import React, { type FormEvent } from 'react';
 import './filter.scss';
 import FilterDropdown from '../filter-dropdown/filter-dropdown';
-import { FilterItem, FilterItemType, FilterItemValue, SearchValue } from '../../models/filter';
+import { type FilterItem, FilterItemType, type FilterItemValue, type SearchValue } from '../../models/filter';
 import Popover from '@mui/material/Popover';
 import FilterChip from '../filter-chip/filter-chip';
-import { FilterKey } from '@bsab/api/request/request';
+import { type FilterKey } from '@bsab/api/request/request';
 
 export interface FilterProps {
   values: SearchValue[];
@@ -146,6 +146,7 @@ export class Filter extends React.Component<FilterProps> {
       this.setState({
         filterText: value
       });
+
       return;
     }
 
@@ -178,6 +179,7 @@ export class Filter extends React.Component<FilterProps> {
     if (item.type === FilterItemType.list) {
       const currentItemValues = this.filterValues(group, item.values);
       const focusValue = currentItemValues ? currentItemValues[0].key : null;
+
       return this.setState({
         group,
         currentItemValues,
@@ -199,6 +201,7 @@ export class Filter extends React.Component<FilterProps> {
     const current = this.state.values
       .filter(it => it.key === group)
       .map(it => it.value);
+
     return values.filter(it => !current.includes(it.key));
   }
 
@@ -243,9 +246,11 @@ export class Filter extends React.Component<FilterProps> {
 
     const maxIndex = items.length - 1;
     let index = items.findIndex(it => it.key === current);
+
     if (index === -1) {
       index = 0;
     }
+
     index += offset;
 
     if (index < 0) {
@@ -280,7 +285,7 @@ export class Filter extends React.Component<FilterProps> {
           <div className="chips">
             {this.state.values.map((item, index) =>
               <FilterChip
-                className={'chipItem'}
+                className="chipItem"
                 key={index}
                 item={item}
                 detail={this.getFilterItem(item.key)}

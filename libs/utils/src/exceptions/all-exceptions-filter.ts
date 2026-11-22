@@ -55,6 +55,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
           return HttpStatus.BAD_REQUEST;
         } else {
           captureException(exception);
+
           return HttpStatus.INTERNAL_SERVER_ERROR;
         }
     }

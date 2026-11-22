@@ -7,7 +7,7 @@ export interface ProgressLoaderProps {
 
 export function ProgressLoader({ className }: ProgressLoaderProps) {
   return (
-    <div className={styles.loader + ' ' + className}></div>
+    <div className={styles.loader + ' ' + className} />
   );
 }
 

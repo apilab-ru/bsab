@@ -1,4 +1,4 @@
-import { FilterItem, FilterItemType } from "@bsab/ui-kit/filter";
+import { type FilterItem, FilterItemType } from "@bsab/ui-kit/filter";
 
 export enum LocalFilterKey {
    search = 'search',

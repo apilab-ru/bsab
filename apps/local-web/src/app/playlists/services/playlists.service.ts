@@ -1,5 +1,5 @@
-import { playlistApiService, PlaylistApiService } from "./playlist-api";
-import { Playlist, PlaylistData } from "@bsab/api/local/playlist";
+import { playlistApiService, type PlaylistApiService } from "./playlist-api";
+import { type Playlist, type PlaylistData } from "@bsab/api/local/playlist";
 import { DataStatus } from "../../models/status";
 import { action, makeAutoObservable, onBecomeObserved, runInAction, toJS } from "mobx";
 

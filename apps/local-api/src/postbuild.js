@@ -3,10 +3,11 @@ const fs = require('fs');
 const nodeModulesPath = '"./../../';
 
 function fromDir(startPath, filter, callback) {
-  var files = fs.readdirSync(startPath);
-  for (var i = 0; i < files.length; i++) {
-    var filename = path.join(startPath, files[i]);
-    var stat = fs.lstatSync(filename);
+  const files = fs.readdirSync(startPath);
+  for (let i = 0; i < files.length; i++) {
+    const filename = path.join(startPath, files[i]);
+    const stat = fs.lstatSync(filename);
+
     if (stat.isDirectory()) {
       fromDir(filename, filter, callback); //recurse
     } else if (filter.test(filename)) callback(filename);
@@ -37,6 +38,7 @@ fromDir('./dist', /\.js$/, function (filename) {
     for (let i = 0; i < depth; i++) {
       path += '../';
     }
+
     return path + 'node_modules/';
   };
 
@@ -44,6 +46,7 @@ fromDir('./dist', /\.js$/, function (filename) {
     if (err) {
       return console.log(err);
     }
+
     let result = data;
     replaceList.forEach((regEx) => {
       result = result.replace(regEx, (it) => {

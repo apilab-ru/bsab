@@ -52,6 +52,7 @@ export class ParserController {
     };
 
     this.parserPage(page, reload);
+
     return 'success';
   }
 
@@ -101,6 +102,7 @@ export class ParserController {
   @Get('stop')
   parserStop() {
     this.parsingStopped = true;
+
     return this.lastMetaParsed;
   }
 

@@ -1,9 +1,9 @@
-import React, { FC, ReactNode, useState } from 'react';
+import React, { type FC, type ReactNode, useState } from 'react';
 import styles from './header.module.scss';
 import { Link, NavLink } from 'react-router-dom';
 import { useSelector } from "react-redux";
-import { RootState } from "../../../store/store";
-import { UserState } from "../../../store/user/store";
+import { type RootState } from "../../../store/store";
+import { type UserState } from "../../../store/user/store";
 import Button from "@mui/material/Button";
 import { Auth } from "../../user/auth/auth";
 
@@ -22,7 +22,7 @@ const Header: FC<HeaderProps> = ({ children }) => {
   return (
     <div className={styles.header}>
       <div className={styles.row}>
-        <Link className={styles.title} to={'/'}>BeatSaber Maps</Link>
+        <Link className={styles.title} to="/">BeatSaber Maps</Link>
       </div>
       <div className={styles.content}>
         {children}

@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from 'react';
+import React, { type FC, type ReactNode } from 'react';
 import { Dialog } from '@mui/material';
 import './map-player.scss';
 
@@ -35,7 +35,7 @@ export const MapPlayer: FC<MapPlayerProps> = ({ isOpened, handleClose, sourceUrl
   return (
     <Dialog onClose={ handleClose } open={ isOpened } maxWidth={false}>
       <div className="mapPlayerContent">
-        <iframe className="mapPlayerFrame" src={ getLink(sourceUrl) }/>
+        <iframe className="mapPlayerFrame" title="Map preview" src={ getLink(sourceUrl) }/>
         {children}
       </div>
     </Dialog>

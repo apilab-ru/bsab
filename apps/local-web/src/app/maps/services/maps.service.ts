@@ -1,9 +1,9 @@
-import { LocalMap, MapCinema } from "@bsab/api/map/map";
+import { type LocalMap, type MapCinema } from "@bsab/api/map/map";
 import { DataStatus } from "../../models/status";
 import { action, makeAutoObservable, onBecomeObserved, runInAction } from "mobx";
-import { mapsApiService, MapsApiService } from "./maps-api";
-import { SearchValue } from "@bsab/ui-kit/filter";
-import { PlaylistsService, playlistsService } from "../../playlists/services/playlists.service";
+import { mapsApiService, type MapsApiService } from "./maps-api";
+import { type SearchValue } from "@bsab/ui-kit/filter";
+import { type PlaylistsService, playlistsService } from "../../playlists/services/playlists.service";
 import { LocalFilterKey } from "../models/filter-items";
 
 function parseBoolean(value: string): boolean {
@@ -86,7 +86,7 @@ export class MapsService {
 
    private localUpdateMapCinema = action((id: string, cinema: MapCinema) => {
       this.store.list = this.store.list.map(item => {
-         return item.id === id ? { ...item, cinema: cinema } : item
+         return item.id === id ? { ...item, cinema } : item
       })
    })
 

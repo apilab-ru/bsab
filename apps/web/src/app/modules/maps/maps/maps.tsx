@@ -3,13 +3,13 @@ import Header from '../../layout/header/header';
 import MapsPage from '../maps-page/maps-page';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { add, FilterState, remove, filterSet } from '../../../store/filter/store';
+import { add, type FilterState, remove, filterSet } from '../../../store/filter/store';
 
 import OrderControl from '../order-control/order-control';
-import { RootState } from '../../../store/store';
-import { UserState } from "../../../store/user/store";
+import { type RootState } from '../../../store/store';
+import { type UserState } from "../../../store/user/store";
 import { resetShowed } from "../../../store/maps/store";
-import { AnyAction } from "@reduxjs/toolkit";
+import { type AnyAction } from "@reduxjs/toolkit";
 import { Filter } from "@bsab/ui-kit/filter";
 import { FILTER_ITEMS } from "../../../models/search";
 

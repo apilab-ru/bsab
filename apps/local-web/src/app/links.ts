@@ -1,7 +1,7 @@
 export const Links = {
    maps: {
       path: '/maps',
-      filter: (params: Object) => `/maps?filter=${JSON.stringify(
+      filter: (params: object) => `/maps?filter=${JSON.stringify(
          Object.entries(params).map(([key, value]) => ({ key, value }))
       )}`
    },
