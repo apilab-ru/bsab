@@ -1,5 +1,5 @@
 export default {
-   displayName: 'server-utils',
+   displayName: 'utils',
    preset: '../../jest.preset.js',
    globals: {
       'ts-jest': {
@@ -11,5 +11,5 @@ export default {
       '^.+\\.[tj]s$': 'ts-jest',
    },
    moduleFileExtensions: ['ts', 'js', 'html'],
-   coverageDirectory: '../../coverage/libs/server-utils',
+   coverageDirectory: '../../coverage/libs/utils',
 };

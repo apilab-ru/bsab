@@ -18,7 +18,7 @@ import {
    type MapLineRow,
    MapNoteCutDirection,
 } from '@bsab/api/map/difficulty';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const LINE_MAP_CELL: Record<MapLineCell, number> = {
    0: -0.15,
@@ -45,14 +45,13 @@ const NOTE_ROTATION: Record<MapNoteCutDirection, number> = {
 import triangle from './images/triangle.png';
 
 export class SceneService {
-   private container: HTMLElement;
-   private renderer: Renderer;
-   private scene: Scene;
-   private camera: Camera;
-   private sceneSizes: { width: number; height: number };
+   // setContainer() sets these fields. Call it before other methods.
+   private renderer!: Renderer;
+   private scene!: Scene;
+   private camera!: Camera;
+   private sceneSizes!: { width: number; height: number };
 
    setContainer(container: HTMLElement): void {
-      this.container = container;
       const { width, height } = container.getBoundingClientRect();
 
       this.sceneSizes = { width, height };

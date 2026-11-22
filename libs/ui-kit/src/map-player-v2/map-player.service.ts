@@ -4,9 +4,10 @@ import { type SceneService } from './scene.service';
 const SECONDS_IN_MINUTE = 60;
 
 export class MapPlayerService {
-   private data: MapSourceData;
-   private steps: number;
-   private duration: number;
+   // setData() sets the data. setTime() can run before it.
+   private data!: MapSourceData;
+   private steps = 0;
+   private duration = 0;
    private env = {
       colors: [0xff0000, 0x3575c9, 0xffff00],
    };
