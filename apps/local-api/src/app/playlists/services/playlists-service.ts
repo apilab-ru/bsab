@@ -10,10 +10,18 @@ const PLAYLIST_EXT = '.bplist';
 const IMAGE_PREFIX_LIST = ['data:image/png;', 'data:image/avif;'];
 const DEFAULT_PREFIX = 'data:image/png;';
 
+/**
+ * Parsed playlist file and the file stats that it was parsed from.
+ */
+interface CachedPlaylist {
+   mtimeMs: number;
+   size: number;
+   playlist: Playlist;
+}
+
 @Injectable()
 export class PlaylistsService {
-   private lastChange?: Date;
-   private cache: Playlist[];
+   private cache = new Map<string, CachedPlaylist>();
    private path = environment.playlistsPath;
 
    async getById(id: string): Promise<Playlist | null> {
@@ -41,21 +49,39 @@ export class PlaylistsService {
    }
 
    async getList(): Promise<Playlist[]> {
-      const { mtime } = await fs.promises.stat(this.path);
-
-      if (this.cache && mtime === this.lastChange) {
-         return this.cache;
-      }
-
       const files = (await fs.promises.readdir(this.path)).filter((it) =>
          it.includes(PLAYLIST_EXT)
       );
-
-      this.cache = await Promise.all(
-         files.map((file) => this.parserPlaylist(file))
+      const list = await Promise.all(
+         files.map((file) => this.loadCachedPlaylist(file))
       );
 
-      return this.cache;
+      for (const file of this.cache.keys()) {
+         if (!files.includes(file)) {
+            this.cache.delete(file);
+         }
+      }
+
+      return list;
+   }
+
+   /**
+    * Returns the cached playlist when the file did not change since the last parse.
+    * Compares file stats because a write in place does not change the directory mtime.
+    */
+   private async loadCachedPlaylist(file: string): Promise<Playlist> {
+      const { mtimeMs, size } = await fs.promises.stat(this.path + file);
+      const cached = this.cache.get(file);
+
+      if (cached && cached.mtimeMs === mtimeMs && cached.size === size) {
+         return cached.playlist;
+      }
+
+      const playlist = await this.parserPlaylist(file);
+
+      this.cache.set(file, { mtimeMs, size, playlist });
+
+      return playlist;
    }
 
    private prepareImage(image: string): string {
