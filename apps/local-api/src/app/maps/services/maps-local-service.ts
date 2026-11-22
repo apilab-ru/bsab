@@ -105,7 +105,7 @@ export class MapsLocalService {
         fs.promises
           .readFile(environment.installPath + '/' + file)
           .then((data) => JSZip.loadAsync(data))
-          .then(async (zip) => {
+          .then(async (zip: JSZip) => {
             const name = file.replace('.zip', '');
             const dir = environment.levelsPath + '/' + name;
             await fs.promises.mkdir(dir, {
@@ -114,8 +114,7 @@ export class MapsLocalService {
 
             return Promise.all(
               Object.entries(zip.files).map(([fileName, fileData]) => {
-                // @ts-ignore
-                return fileData!
+                return fileData
                   .async('nodebuffer')
                   .then((content) =>
                     fs.promises.writeFile(dir + '/' + fileName, content),
