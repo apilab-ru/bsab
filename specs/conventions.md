@@ -42,5 +42,12 @@ Rules marked **(ESLint)** are enforced by `eslint.config.mjs`. Rules marked **(f
 
 ## Tests
 
-- Write a test only when it verifies meaningful behavior or prevents a regression.
+Write only tests that are helpful and necessary.
+
+- Add a test only for logic that can break: branches, edge cases, data transformations or security checks.
+- Add a test for a bug fix when the bug can come back.
+- Do not test configuration loading, environment variables, framework wiring, constants, simple getters or code without logic.
+- Do not add a test only to increase coverage or to show that the code runs.
 - Do not write tests that copy the implementation or test third-party internals.
+- Keep each test small. Do not add a test that checks the same behavior as another test.
+- When you are not sure that a test is necessary, do not add it. Ask the owner.
