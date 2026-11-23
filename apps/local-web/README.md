@@ -39,7 +39,7 @@ browser must trust its certificate: open `https://localhost:3333/` once and acce
 
 - Lists playlists (`GET /playlists`) with cover, title and song count, plus a link to `/maps` filtered by that playlist.
 - Editor (`playlist-edit`): rename, upload and crop a cover image (`react-image-crop` +
-  `canvasPreview` from `@bsab/api/utils`), reorder or remove songs, save (`PATCH /playlists/:id`), and
+  `canvasPreview` in `playlist-edit/canvas-preview.ts`), reorder or remove songs, save (`PATCH /playlists/:id`), and
   delete (`DELETE /playlists/:id`).
 
 ## Architecture
@@ -77,5 +77,5 @@ src/app
 ## Dependencies
 
 - `@bsab/ui-kit`: `Filter`, `MapListItem`, `MapPlayer`
-- `@bsab/api`: `LocalMap`, `MapCinema`, `Playlist`, `Song`, `MapsResponse`, `canvasPreview`
+- `@bsab/api`: `LocalMap`, `MapCinema`, `Playlist`, `Song`, `MapsResponse`
 - MUI 5, MobX / mobx-react, notistack, react-image-crop, lodash, axios

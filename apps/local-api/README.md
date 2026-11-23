@@ -42,10 +42,14 @@ The browser has to trust the bundled certificate (for example with [mkcert](http
 
 ## Run
 
-```bash
-npx nx serve local-api
-npx nx build local-api --prod   # -> dist/apps/local-api
-```
+| Command                   | Purpose                                                                 |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `npm run local-api`       | Development: builds, starts and restarts the server on each code change |
+| `npm run local-api:start` | Daily use: builds a production bundle once and starts it                |
+
+The bundle `dist/apps/local-api/main.js` does not include packages from `node_modules`. Node.js looks for packages in the parent folders of `main.js`, so the bundle uses the `node_modules` of this repository. You can start it from any working directory with `node <repo>/dist/apps/local-api/main.js`.
+
+Keep the bundle inside the repository. If you copy `dist/apps/local-api` to another folder, it cannot find its packages.
 
 ## Structure
 

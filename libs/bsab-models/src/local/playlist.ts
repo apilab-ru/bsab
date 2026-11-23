@@ -1,12 +1,12 @@
 export interface Playlist {
-  playlistTitle: string;
-  playlistAuthor: string;
-  customData: {
-    AllowDuplicates: boolean;
-  };
-  songs: Song[];
-  image: string;
-  id: string;
+   playlistTitle: string;
+   playlistAuthor: string;
+   customData: {
+      AllowDuplicates: boolean;
+   };
+   songs: Song[];
+   image: string;
+   id: string;
 }
 
 export interface PlaylistData extends Omit<Playlist, 'id'> {
@@ -14,14 +14,14 @@ export interface PlaylistData extends Omit<Playlist, 'id'> {
 }
 
 export interface Song {
-  songName: string;
-  levelAuthorName: string;
-  hash: string;
-  levelid: string;
-  difficulties: SongDifficult[];
+   songName: string;
+   levelAuthorName: string;
+   hash: string;
+   levelid: string;
+   difficulties: SongDifficult[];
 }
 
 export interface SongDifficult {
-  characteristic: string;
-  name: string;
+   characteristic: string;
+   name: string;
 }

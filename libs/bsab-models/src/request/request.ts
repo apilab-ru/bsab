@@ -16,34 +16,34 @@ export enum FilterKey {
 }
 
 export interface FilterRequest {
-  tagsPositive?: number[];
-  tagsNegative?: number[];
-  search?: string;
-  npsFrom?: string;
-  npsTo?: string;
-  dateFrom?: string;
-  showed?: string;
+   tagsPositive?: number[];
+   tagsNegative?: number[];
+   search?: string;
+   npsFrom?: string;
+   npsTo?: string;
+   dateFrom?: string;
+   showed?: string;
 }
 
 export interface Tag {
-  id: number;
-  name: string;
+   id: number;
+   name: string;
 }
 
 export enum OrderField {
-  createdAt = 'createdAt',
-  minNps = 'minNps',
-  maxNps = 'maxNps',
-  bpm = 'bpm',
-  score = 'score',
+   createdAt = 'createdAt',
+   minNps = 'minNps',
+   maxNps = 'maxNps',
+   bpm = 'bpm',
+   score = 'score',
 }
 
 export enum OrderDirection {
-  asc = 'asc',
-  desc = 'desc',
+   asc = 'asc',
+   desc = 'desc',
 }
 
 export enum OrderDirectionDTO {
-  asc = 'ASC',
-  desc = 'DESC',
+   asc = 'ASC',
+   desc = 'DESC',
 }

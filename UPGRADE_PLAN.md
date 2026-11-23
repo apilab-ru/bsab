@@ -232,7 +232,7 @@ recommended package for function components only, switch imports to it.
 ### Step 2.5 — react-image-crop 11
 
 **Action** Check `Crop` / `PixelCrop` / `centerCrop` / `makeAspectCrop` usage in
-`apps/local-web/.../playlist-edit.tsx` and `libs/bsab-models/src/utils/canvas-preview.ts` against the v11 changelog.
+`apps/local-web/.../playlist-edit.tsx` and `apps/local-web/src/app/playlists/components/playlist-edit/canvas-preview.ts` against the v11 changelog.
 **Verify** `VERIFY` passes; playlist cover crop works in `local-web`.
 **Commit** `refactor: react-image-crop 11`
 

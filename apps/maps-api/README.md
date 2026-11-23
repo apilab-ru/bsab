@@ -48,7 +48,7 @@ The server reads its settings from environment variables. `src/app/config/config
 | `PORT`            | No       | HTTP port. Default: `3000`  |
 
 - **Local:** copy `.env.example` to `apps/maps-api/.env` and fill in the values. `nx serve maps-api` loads it with `node --env-file-if-exists`. Git ignores `.env`.
-- **Production:** set the variables in the process environment, for example with `PassengerEnvVar` or `SetEnv` in the server config. Do not put secrets in `src/.htaccess`, because the build copies it to `dist`.
+- **Production:** put the variables in `.env` next to `main.js`. PM2 loads it through `ecosystem.config.cjs`. See [Deployment](#deployment).
 - **Warning:** `nx serve maps-api` starts the cron jobs above, and they write to the database. Do not serve locally with production credentials.
 
 - MySQL with `utf8mb4`. TypeORM `synchronize` is **off**, so the schema has to exist already. Entities: maps, tags, user map views, settings, errors, songs, authors, bands, user songs and artists, users.
@@ -66,7 +66,28 @@ npx nx test maps-api
 
 ## Deployment
 
-Runs under Phusion Passenger. See `src/.htaccess`, which is copied into the build output. `src/postbuild.js` rewrites module paths to a shared `node_modules`. Its `dir` is a hard-coded Windows path, so adjust it before running.
+The server runs the API with PM2 behind Nginx. Nginx proxies `bsab-api.apilab.ru` and `/bsab/` to port 3000.
+
+The build output `dist/apps/maps-api` contains:
+
+| File                   | Purpose                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main.js`              | The bundle. It does not include packages from `node_modules`.                                                                                                     |
+| `package.json`         | Generated. Lists the runtime packages at the versions of the build. `mysql` comes from `apps/maps-api/package.json`, because TypeORM loads the driver at runtime. |
+| `ecosystem.config.cjs` | PM2 config from `apps/maps-api/deploy`. Starts `main.js` with `--env-file=.env`.                                                                                  |
+
+Requirements on the server: Node.js 24 and pnpm 10. pnpm keeps one store for all apps and links packages from it, so apps share disk space but keep their own versions.
+
+First deployment:
+
+1. Build: `npx nx build maps-api --prod`.
+2. Upload the content of `dist/apps/maps-api` to `/var/www/bsab`.
+3. Create `/var/www/bsab/.env` from `.env.example`. Run `chmod 600 /var/www/bsab/.env`. FTP accounts must not read it.
+4. In `/var/www/bsab`, run `pnpm install --prod`.
+5. Replace the old PM2 process: `pm2 delete main && pm2 start /var/www/bsab/ecosystem.config.cjs && pm2 save`.
+6. Delete old `main.js` copies in `/var/www/bsab`. Old bundles contain the credentials in plain text.
+
+Next deployments: upload the build without `.env`, run `pnpm install --prod` when `package.json` changed, then run `pm2 restart bsab-api`.
 
 ## Structure
 

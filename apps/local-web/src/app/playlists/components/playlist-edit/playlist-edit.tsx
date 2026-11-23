@@ -9,7 +9,7 @@ import ReactCrop, {
 } from 'react-image-crop';
 import React from 'react';
 import { TextField } from '@mui/material';
-import { canvasPreview } from '@bsab/api/utils/canvas-preview';
+import { canvasPreview } from './canvas-preview';
 import { type LocalMap } from '@bsab/api/map/map';
 import { MapListItem } from '@bsab/ui-kit/map-list-item';
 

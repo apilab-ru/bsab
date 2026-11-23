@@ -29,7 +29,6 @@ const NODE_CONFIG_FILES = [
   '*.{js,cjs,mjs,ts}',
   '**/jest.config.{js,ts}',
   '**/webpack.config.js',
-  '**/postbuild.js',
   '**/.storybook/*.js',
 ];
 

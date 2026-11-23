@@ -28,22 +28,6 @@ export interface LocalMap {
 }
 
 export interface MapCinema {
-  videoFile?: string;
-  videoID: string;
-  title: string;
-  author: string;
-  duration: number;
-  offset: number;
-  bundledConfig: boolean;
-  bloom: number; // 0.6
-
-  // @ts-ignore
-   [key: string]: any;
-
-  cinema?: MapCinema;
-}
-
-export interface MapCinema {
    videoFile?: string;
    videoID: string;
    title: string;
@@ -53,8 +37,9 @@ export interface MapCinema {
    bundledConfig: boolean;
    bloom: number; // 0.6
 
-   // @ts-ignore
-   [key: string]: any;
+   [key: string]: unknown;
+
+   cinema?: MapCinema;
 }
 
 export interface MapDiffiDetail {
@@ -73,13 +58,13 @@ export enum MapMode {
 }
 
 export const MAP_MODE_CONVERT = {
-  '90Degree': MapMode.degree90,
-  '360Degree': MapMode.degree360,
-  Lawless: MapMode.lawless,
-  Lightshow: MapMode.lightShow,
-  NoArrows: MapMode.noArrows,
-  OneSaber: MapMode.oneSaber,
-  Standard: MapMode.standard,
+   '90Degree': MapMode.degree90,
+   '360Degree': MapMode.degree360,
+   Lawless: MapMode.lawless,
+   Lightshow: MapMode.lightShow,
+   NoArrows: MapMode.noArrows,
+   OneSaber: MapMode.oneSaber,
+   Standard: MapMode.standard,
 };
 
 export interface MapDifficultList {

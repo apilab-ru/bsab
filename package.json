@@ -8,6 +8,8 @@
     "test": "nx test",
     "maps-api": "nx serve maps-api",
     "maps-api:build": "nx build maps-api --prod",
+    "local-api": "nx serve local-api",
+    "local-api:start": "nx build local-api --prod && node dist/apps/local-api/main.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "node tools/scripts/format.mjs --all",

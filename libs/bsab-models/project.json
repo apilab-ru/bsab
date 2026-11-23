@@ -5,10 +5,10 @@
   "projectType": "library",
   "targets": {
     "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["libs/bsab-models/**/*.ts"]
+        "command": "eslint libs/bsab-models",
+        "cwd": "."
       }
     }
   },
