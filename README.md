@@ -47,7 +47,7 @@ git clone <repo-url>
 npm install
 ```
 
-`maps-api` also needs `apps/maps-api/src/app/config/config.ts` (git-ignored, holds DB and API credentials). See [apps/maps-api/README.md](apps/maps-api/README.md).
+`maps-api` reads database and API credentials from `apps/maps-api/.env`, which Git ignores. See [configuration](apps/maps-api/README.md#configuration) and [connecting to production MySQL through SSH](apps/maps-api/README.md#connect-to-production-mysql-through-ssh).
 
 ## Common commands
 
@@ -55,7 +55,7 @@ npm install
 npx nx serve web                  # http://localhost:4200
 npx nx serve local-web            # http://localhost:4212
 npx nx storybook ui-kit           # http://localhost:4400
-npx nx serve maps-api             # http://localhost:3000 (npm run maps-api)
+npx nx serve maps-api             # https://localhost:3000 (npm run maps-api)
 npx nx serve local-api            # https://localhost:3333
 
 npx nx build <project>            # production build to dist/apps/<project>

@@ -68,12 +68,13 @@ async function bootstrap() {
    await app.listen(port);
 
    const method = environment.ssl ? 'https' : 'http';
+   const prefix = environment.prefix.endsWith('/')
+      ? environment.prefix
+      : environment.prefix + '/';
+   const appUrl = `${method}://localhost:${port}${prefix}`;
 
-   Logger.log(
-      `Application is running on: ${method}://localhost:${
-         port + environment.prefix
-      }/swagger`
-   );
+   Logger.log(`Application is running on: ${appUrl}`);
+   Logger.log(`Swagger is available on: ${appUrl}${SWAGGER_PUBLIC_PATH}`);
 }
 
 bootstrap();

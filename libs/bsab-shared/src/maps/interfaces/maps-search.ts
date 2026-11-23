@@ -1,5 +1,6 @@
 import { OrderDirection } from '@bsab/api/request/request';
 
+/** Paging and order parameters of a list request. */
 export interface BaseSearch {
    limit: number;
    offset: number;
@@ -7,7 +8,8 @@ export interface BaseSearch {
    orderDirection?: OrderDirection;
 }
 
-export interface MapsSearch extends BaseSearch {
+/** Filter parameters of a maps request. */
+export interface MapsFilter {
    tagsPositive?: string;
    tagsNegative?: string;
    search?: string;
@@ -24,3 +26,6 @@ export interface MapsSearch extends BaseSearch {
    scoreFrom?: string;
    blRanked?: string;
 }
+
+/** Parameters of a maps list request. */
+export interface MapsSearch extends BaseSearch, MapsFilter {}

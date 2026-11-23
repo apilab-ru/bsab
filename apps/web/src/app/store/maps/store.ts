@@ -24,7 +24,6 @@ export interface SetMapsPayload {
    strategy: 'future' | 'past';
    hasMore?: boolean;
    hasPrevent?: boolean;
-   total?: number;
 }
 
 export interface MapsLoadPayload extends FilterState {
@@ -59,6 +58,10 @@ export const mapsSlice = createSlice({
          });
       },
 
+      setTotal: (state, { payload }: StorePayload<number | null>) => {
+         state.total = payload;
+      },
+
       setOpened: (state, { payload }: { payload: string | null }) => {
          state.openedId = payload;
       },
@@ -75,6 +78,6 @@ export const mapsSlice = createSlice({
    },
 });
 
-export const { load, setList, setOpened, addToShowed, resetShowed } =
+export const { load, setList, setTotal, setOpened, addToShowed, resetShowed } =
    mapsSlice.actions;
 export const mapsReducer = mapsSlice.reducer;

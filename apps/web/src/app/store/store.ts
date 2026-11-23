@@ -2,7 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { filterReducer, type FilterState } from './filter/store';
 import { filterQueryUpdater } from './filter/middleware';
 import { createEpicMiddleware } from 'redux-observable';
-import { mapsLoadEpic } from './maps/epics';
+import { mapsCountEpic, mapsLoadEpic } from './maps/epics';
 import { mapsReducer, type MapsState } from './maps/store';
 import { userReducer, type UserState } from './user/store';
 import thunkMiddleware from 'redux-thunk';
@@ -30,3 +30,6 @@ export const AppStore = configureStore({
 
 // @ts-expect-error -- epic action types do not match the epic middleware types
 epicMiddleware.run(mapsLoadEpic);
+
+// @ts-expect-error -- epic action types do not match the epic middleware types
+epicMiddleware.run(mapsCountEpic);

@@ -6,6 +6,7 @@ import {
    ApiTags,
 } from '@nestjs/swagger';
 import {
+   applyDecorators,
    Body,
    Controller,
    Get,
@@ -18,15 +19,35 @@ import {
 import { MapsService } from '@bsab/shared/maps/services/maps-service';
 import { TagsService } from '@bsab/shared/maps/services/tags-service';
 import { TagEntity } from '@bsab/shared/maps/entites/tag.entity';
-import { MapsSearch } from '@bsab/shared/maps/interfaces/maps-search';
+import {
+   MapsFilter,
+   MapsSearch,
+} from '@bsab/shared/maps/interfaces/maps-search';
 import { BASE_RESPONSE, BaseRequest } from '@bsab/api/request/interface';
 import { MapDetail } from '@bsab/api/map/map-detail';
 import { AuthGuard } from '@nestjs/passport';
 import { OptionalJwtAuthGuard } from '@utils/auth/optional-auth-guard';
 import { User } from '@bsab/api/user/user';
-import { PageResponse } from '@bsab/api/map/page';
+import { CountResponse, PageResponse } from '@bsab/api/map/page';
 import { OrderField } from '@bsab/shared/maps/interfaces/map';
 import { OrderDirection } from '@bsab/api/request/request';
+
+const FILTER_QUERY_NAMES = [
+   'tagsPositive',
+   'tagsNegative',
+   'search',
+   'npsFrom',
+   'npsTo',
+];
+
+/** Documents the maps filter query parameters in Swagger. */
+function ApiMapsFilterQuery(): MethodDecorator {
+   return applyDecorators(
+      ...FILTER_QUERY_NAMES.map((name) =>
+         ApiQuery({ name, type: 'string', required: false })
+      )
+   );
+}
 
 @ApiTags('maps')
 @Controller('maps')
@@ -48,31 +69,7 @@ export class MapsController {
       type: 'number',
       required: false,
    })
-   @ApiQuery({
-      name: 'tagsPositive',
-      type: 'string',
-      required: false,
-   })
-   @ApiQuery({
-      name: 'tagsNegative',
-      type: 'string',
-      required: false,
-   })
-   @ApiQuery({
-      name: 'search',
-      type: 'string',
-      required: false,
-   })
-   @ApiQuery({
-      name: 'npsFrom',
-      type: 'string',
-      required: false,
-   })
-   @ApiQuery({
-      name: 'npsTo',
-      type: 'string',
-      required: false,
-   })
+   @ApiMapsFilterQuery()
    @ApiQuery({
       name: 'orderField',
       type: 'string',
@@ -91,6 +88,19 @@ export class MapsController {
       @Request() { user }: { user: User }
    ): Promise<PageResponse<MapDetail>> {
       return this.mapsService.loadListDetails(query, user?.id);
+   }
+
+   @Get('count')
+   @UseGuards(OptionalJwtAuthGuard)
+   @ApiMapsFilterQuery()
+   @ApiBearerAuth()
+   count(
+      @Query() query: MapsFilter,
+      @Request() { user }: { user: User }
+   ): Promise<CountResponse> {
+      return this.mapsService
+         .loadCount(query, user?.id)
+         .then((total) => ({ total }));
    }
 
    @Get(':id')

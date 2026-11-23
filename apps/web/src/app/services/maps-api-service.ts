@@ -4,7 +4,8 @@ import { environment } from '../../environments/environment';
 import { type MapDetail, type MapDetailRaw } from '@bsab/api/map/map-detail';
 import { MAPS_LIMIT } from './const';
 import axios from 'axios';
-import { type PageResponse } from '@bsab/api/map/page';
+import { type CountResponse, type PageResponse } from '@bsab/api/map/page';
+import { type SearchValue } from '@bsab/ui-kit/filter';
 
 class MapsApiService {
    constructor(private api: string) {}
@@ -14,20 +15,16 @@ class MapsApiService {
       userToken?: string,
       localApi?: string
    ): Promise<PageResponse<MapDetail>> {
-      const request = prepareFilterRequest(filter.values);
-
       const params = this.convertParams({
          limit: MAPS_LIMIT,
          offset: filter.offset || 0,
-         ...request,
+         ...prepareFilterRequest(filter.values),
          orderField: filter.orderField,
          orderDirection: filter.orderDirection,
       });
 
       return fetch(this.api + '/maps/list?' + params, {
-         headers: {
-            ...(userToken ? { Authorization: 'Bearer ' + userToken } : {}),
-         },
+         headers: this.authHeaders(userToken),
       })
          .then((res) => res.json())
          .then((res: PageResponse<MapDetailRaw>) => ({
@@ -51,6 +48,22 @@ class MapsApiService {
                ),
             })),
          }));
+   }
+
+   loadCount(values: SearchValue[], userToken?: string): Promise<number> {
+      const params = this.convertParams(prepareFilterRequest(values));
+
+      return fetch(this.api + '/maps/count?' + params, {
+         headers: this.authHeaders(userToken),
+      })
+         .then((res) => {
+            if (!res.ok) {
+               throw new Error('Count request failed: ' + res.status);
+            }
+
+            return res.json();
+         })
+         .then((res: CountResponse) => res.total);
    }
 
    markAsShowed(id: string, userToken: string): Promise<void> {
@@ -79,6 +92,10 @@ class MapsApiService {
             Authorization: 'Bearer ' + userToken,
          },
       }).then((res) => res.json());
+   }
+
+   private authHeaders(userToken?: string): Record<string, string> {
+      return userToken ? { Authorization: 'Bearer ' + userToken } : {};
    }
 
    private buildFileUrl(

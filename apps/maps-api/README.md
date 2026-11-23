@@ -49,7 +49,7 @@ The server reads its settings from environment variables. `src/app/config/config
 
 - **Local:** copy `.env.example` to `apps/maps-api/.env` and fill in the values. `nx serve maps-api` loads it with `node --env-file-if-exists`. Git ignores `.env`.
 - **Production:** put the variables in `.env` next to `main.js`. PM2 loads it through `ecosystem.config.cjs`. See [Deployment](#deployment).
-- **Warning:** `nx serve maps-api` starts the cron jobs above, and they write to the database. Do not serve locally with production credentials.
+- `nx serve maps-api` starts the cron jobs above. Use the dedicated read-only user when you connect to the production database from a local API.
 
 - MySQL with `utf8mb4`. TypeORM `synchronize` is **off**, so the schema has to exist already. Entities: maps, tags, user map views, settings, errors, songs, authors, bands, user songs and artists, users.
 - `src/environments/environment.ts` (dev): no prefix, no delay between parser requests, HTTPS with `src/assets/cert/*.pem`.
@@ -63,6 +63,45 @@ npx nx serve maps-api          # npm run bsab
 npx nx build maps-api --prod   # npm run bsab:build -> dist/apps/maps-api
 npx nx test maps-api
 ```
+
+### Connect to production MySQL through SSH
+
+Use Node.js 24 and the read-only MySQL account `bsab_mac_ro` to test map reads against production. You need SSH access to the VPS and the password for this database account.
+
+1. Open a terminal and start the tunnel. Leave this terminal open while you use the API.
+
+   ```bash
+   ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
+     -L 127.0.0.1:13306:172.17.0.1:3306 root@92.53.119.95
+   ```
+
+   The tunnel listens on this computer at `127.0.0.1:13306`. It forwards connections to MySQL at `172.17.0.1:3306` on the VPS.
+
+2. Set these values in `apps/maps-api/.env`. If the file is missing, copy `apps/maps-api/.env.example` first. Enter the database password. Keep the existing `DISCSONGS_URL` and `DISCSONGS_TOKEN` values or supply them if they are missing.
+
+   ```dotenv
+   DB_HOST=127.0.0.1
+   DB_PORT=13306
+   DB_DATABASE=bsab
+   DB_USERNAME=bsab_mac_ro
+   DB_PASSWORD=<read-only database password>
+   ```
+
+   Run `chmod 600 apps/maps-api/.env` to restrict access to the file. Git ignores it. This MySQL account has only `SELECT` access to `bsab`. Map reads work, while API operations and cron jobs that write data can report permission errors.
+
+3. From the repository root in a second terminal, start the API on port `3100`.
+
+   ```bash
+   PORT=3100 npm run maps-api -- --watch=false
+   ```
+
+   Open `https://localhost:3100/swagger` or run the command below. The local API uses a self-signed certificate, so this check uses `curl -k`.
+
+   ```bash
+   curl -kf 'https://localhost:3100/maps/list?limit=1&orderField=createdAt&orderDirection=desc'
+   ```
+
+4. When you finish, press `Ctrl+C` in the API terminal, then in the SSH terminal. If the API reports `ECONNREFUSED 127.0.0.1:13306`, reopen the tunnel before starting the API again.
 
 ## Deployment
 

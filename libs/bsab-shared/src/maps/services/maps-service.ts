@@ -8,10 +8,10 @@ import {
    Observable,
    of,
 } from 'rxjs';
-import { Connection, Repository } from 'typeorm';
+import { Connection, Repository, SelectQueryBuilder } from 'typeorm';
 import { MapEntity } from '../entites/mapEntity';
 import { ErrorsService } from '@utils/exceptions/errors-service';
-import { MapsSearch } from '../interfaces/maps-search';
+import { MapsFilter, MapsSearch } from '../interfaces/maps-search';
 import { OrderField } from '../interfaces/map';
 import { MapDetail } from '@bsab/api/map/map-detail';
 import { FindManyOptions } from 'typeorm/find-options/FindManyOptions';
@@ -19,10 +19,54 @@ import { UserMapShowEntity } from '../entites/userMapShowEntity';
 import { PageResponse } from '@bsab/api/map/page';
 import { OrderDirectionDTO } from '@bsab/api/request/request';
 
+const COUNT_CACHE_TTL_MS = 5 * 60 * 1000;
+
+const COUNT_CACHE_LIMIT = 500;
+
+const FILTER_KEYS: (keyof MapsFilter)[] = [
+   'tagsPositive',
+   'tagsNegative',
+   'search',
+   'npsFrom',
+   'npsTo',
+   'dateFrom',
+   'showed',
+   'recommended',
+   'ranked',
+   'bpmFrom',
+   'bpmTo',
+   'durationFrom',
+   'durationTo',
+   'scoreFrom',
+   'blRanked',
+];
+
+/** A cached count query. It keeps the promise, so parallel requests share one query. */
+interface CountCacheEntry {
+   expiresAt: number;
+   total: Promise<number>;
+}
+
+/**
+ * Builds the count cache key from the filter values and the user data that the filter uses.
+ */
+function buildCountKey(query: MapsFilter, userId?: number): string {
+   const filters = FILTER_KEYS.map((key) => query[key] ?? null);
+   const isUserFilter =
+      query.showed !== undefined || query.recommended !== undefined;
+
+   return JSON.stringify({
+      filters,
+      isAnonymous: !userId,
+      userId: isUserFilter ? userId ?? null : null,
+   });
+}
+
 @Injectable()
 export class MapsService {
    private repository: Repository<MapEntity>;
    private shownRepo: Repository<UserMapShowEntity>;
+   private countCache = new Map<string, CountCacheEntry>();
 
    constructor(connection: Connection, private errorsService: ErrorsService) {
       this.repository = connection.getRepository(MapEntity);
@@ -100,13 +144,63 @@ export class MapsService {
       maxLimit = 100,
       userId?: number
    ): Promise<PageResponse<MapEntity>> {
-      const queryRunner = this.repository.createQueryBuilder('maps');
+      const queryRunner = this.buildFilterQuery(query, userId);
       const limit = Math.min(query.limit || 10, maxLimit);
       const offset = query.offset || 0;
 
       queryRunner.limit(limit);
       queryRunner.offset(offset);
-      queryRunner.orderBy('id');
+
+      const orderFiled = OrderField[query.orderField] || OrderField.createdAt;
+      const orderDirection =
+         OrderDirectionDTO[query.orderDirection] || OrderDirectionDTO.desc;
+
+      queryRunner.orderBy(orderFiled, orderDirection);
+
+      const list = await queryRunner.getMany();
+
+      return {
+         list,
+         offset,
+         limit,
+      };
+   }
+
+   loadCount(query: MapsFilter, userId?: number): Promise<number> {
+      const key = buildCountKey(query, userId);
+      const now = Date.now();
+      const cached = this.countCache.get(key);
+
+      if (cached && cached.expiresAt > now) {
+         return cached.total;
+      }
+
+      this.countCache.delete(key);
+
+      if (this.countCache.size >= COUNT_CACHE_LIMIT) {
+         const oldestKey = this.countCache.keys().next().value;
+
+         this.countCache.delete(oldestKey);
+      }
+
+      const total = this.buildFilterQuery(query, userId).getCount();
+
+      this.countCache.set(key, { expiresAt: now + COUNT_CACHE_TTL_MS, total });
+
+      total.catch(() => {
+         if (this.countCache.get(key)?.total === total) {
+            this.countCache.delete(key);
+         }
+      });
+
+      return total;
+   }
+
+   private buildFilterQuery(
+      query: MapsFilter,
+      userId?: number
+   ): SelectQueryBuilder<MapEntity> {
+      const queryRunner = this.repository.createQueryBuilder('maps');
 
       if (!userId) {
          queryRunner.andWhere('maps.originalCoverURL IS NOT NULL');
@@ -248,21 +342,7 @@ export class MapsService {
          queryRunner.andWhere('blRankedDate is not NULL');
       }
 
-      const orderFiled = OrderField[query.orderField] || OrderField.createdAt;
-      const orderDirection =
-         OrderDirectionDTO[query.orderDirection] || OrderDirectionDTO.desc;
-
-      queryRunner.orderBy(orderFiled, orderDirection);
-
-      const list = await queryRunner.getMany();
-      const total = await queryRunner.getCount();
-
-      return {
-         list,
-         total,
-         offset,
-         limit,
-      };
+      return queryRunner;
    }
 
    private mapConvert(item: MapEntity): MapDetail {
