@@ -34,17 +34,22 @@ Swagger UI: `https://localhost:3000/swagger` (dev, HTTPS with the bundled self-s
 
 ## Configuration
 
-Create the git-ignored **`src/app/config/config.ts`**, typed by `config.d.ts`:
+The server reads its settings from environment variables. `src/app/config/config.ts` loads them and stops at startup with the name of the first missing variable.
 
-```ts
-// apps/maps-api/src/app/config/config.ts
-import { Config } from './config.d';
+| Variable          | Required | Purpose                     |
+| ----------------- | -------- | --------------------------- |
+| `DB_HOST`         | Yes      | MySQL host                  |
+| `DB_PORT`         | No       | MySQL port. Default: `3306` |
+| `DB_USERNAME`     | Yes      | MySQL user                  |
+| `DB_PASSWORD`     | Yes      | MySQL password              |
+| `DB_DATABASE`     | Yes      | MySQL database              |
+| `DISCSONGS_URL`   | Yes      | Discogs API URL             |
+| `DISCSONGS_TOKEN` | Yes      | Discogs API token           |
+| `PORT`            | No       | HTTP port. Default: `3000`  |
 
-export const config: Config = {
-  db: { host: 'localhost', username: 'root', password: '', database: 'bsab' },
-  discsongs: { url: 'https://api.discogs.com', token: '<discogs token>' },
-};
-```
+- **Local:** copy `.env.example` to `apps/maps-api/.env` and fill in the values. `nx serve maps-api` loads it with `node --env-file-if-exists`. Git ignores `.env`.
+- **Production:** set the variables in the process environment, for example with `PassengerEnvVar` or `SetEnv` in the server config. Do not put secrets in `src/.htaccess`, because the build copies it to `dist`.
+- **Warning:** `nx serve maps-api` starts the cron jobs above, and they write to the database. Do not serve locally with production credentials.
 
 - MySQL with `utf8mb4`. TypeORM `synchronize` is **off**, so the schema has to exist already. Entities: maps, tags, user map views, settings, errors, songs, authors, bands, user songs and artists, users.
 - `src/environments/environment.ts` (dev): no prefix, no delay between parser requests, HTTPS with `src/assets/cert/*.pem`.
@@ -70,7 +75,7 @@ src/app/
   maps/     map list/detail/tags controller (services live in @bsab/shared/maps)
   parser/   BeatSaver, BeatLeader and Discogs clients, song/author entities, cron jobs
   users/    login/registration, user songs/artists import
-  config/   DB config (+ git-ignored config.ts)
+  config/   config from environment variables, DB config
 ```
 
 Related libraries: `libs/bsab-shared` (entities, services, auth) and `libs/bsab-models` (shared interfaces).

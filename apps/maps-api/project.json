@@ -34,7 +34,8 @@
     "serve": {
       "executor": "@nrwl/node:node",
       "options": {
-        "buildTarget": "maps-api:build"
+        "buildTarget": "maps-api:build",
+        "runtimeArgs": ["--env-file-if-exists=apps/maps-api/.env"]
       }
     },
     "lint": {

@@ -10,7 +10,6 @@ import { PARSER_ENTITIES } from '../parser/entites';
 
 export const DB_CONFIG: ConnectionOptions = {
    type: 'mysql',
-   port: 3306,
    ...config.db,
    entities: [
       MapEntity,
