@@ -27,7 +27,6 @@ import { type RootState } from '../store';
  */
 function selectUserData(state: StateObservable<RootState>) {
    return state.pipe(
-      // @ts-expect-error -- state$ is not typed with RootState
       map((data) => data.user),
       filter((user) => user.user !== undefined)
    );
@@ -46,7 +45,6 @@ export function mapsLoadEpic(
       filter(({ type }) => type === 'maps/load'),
       debounceTime(100),
       map(({ payload }) => payload),
-      // @ts-expect-error -- withLatestFrom type does not match the untyped epic stream
       withLatestFrom(userData$),
       switchMap(([payload, userData]) => {
          return mapsApiService
@@ -96,7 +94,6 @@ export function mapsCountEpic(
    return action$.pipe(
       filter(({ type }) => type === 'maps/load'),
       debounceTime(100),
-      // @ts-expect-error -- withLatestFrom type does not match the untyped epic stream
       withLatestFrom(userData$),
       map(([{ payload }, userData]) => ({
          values: payload.values,
