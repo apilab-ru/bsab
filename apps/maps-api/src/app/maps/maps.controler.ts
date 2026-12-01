@@ -103,6 +103,12 @@ export class MapsController {
          .then((total) => ({ total }));
    }
 
+   @Get('tags')
+   tags(): Promise<TagEntity[]> {
+      return this.tagsService.loadTags();
+   }
+
+   // Keep after the static GET routes. Otherwise ':id' matches them first.
    @Get(':id')
    @ApiParam({
       name: 'id',
@@ -110,11 +116,6 @@ export class MapsController {
    })
    getById(@Param('id') id: string): Promise<MapDetail> {
       return this.mapsService.loadById(id);
-   }
-
-   @Get('tags')
-   tags(): Promise<TagEntity[]> {
-      return this.tagsService.loadTags();
    }
 
    @Post('showed')
