@@ -1,4 +1,15 @@
-# Add files here to ignore them from prettier formatting
-
+# Build output and generated files
 /dist
 /coverage
+/tmp
+/out-tsc
+/.nx
+**/*.min.*
+
+# Lockfiles
+package-lock.json
+
+# Local environment files
+.env
+.env.*
+/.idea

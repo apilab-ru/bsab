@@ -1,21 +1,20 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { filterReducer, FilterState } from "./filter/store";
-import { filterQueryUpdater } from "./filter/middleware";
+import { filterReducer, type FilterState } from './filter/store';
+import { filterQueryUpdater } from './filter/middleware';
 import { createEpicMiddleware } from 'redux-observable';
-import { mapsLoadEpic } from "./maps/epics";
-import { mapsReducer, MapsState } from "./maps/store";
-import { userReducer, UserState } from "./user/store";
-import thunkMiddleware from 'redux-thunk'
+import { mapsCountEpic, mapsLoadEpic } from './maps/epics';
+import { mapsReducer, type MapsState } from './maps/store';
+import { userReducer, type UserState } from './user/store';
+import thunkMiddleware from 'redux-thunk';
 
 const epicMiddleware = createEpicMiddleware();
 
 declare module 'react-redux' {
-   interface DefaultRootState extends RootState {
-   }
+   interface DefaultRootState extends RootState {}
 }
 
 export interface RootState {
-   filter: FilterState
+   filter: FilterState;
    maps: MapsState;
    user: UserState;
 }
@@ -26,13 +25,11 @@ export const AppStore = configureStore({
       maps: mapsReducer,
       user: userReducer,
    },
-   middleware: [
-      thunkMiddleware,
-      filterQueryUpdater,
-      epicMiddleware
-   ],
-})
+   middleware: [thunkMiddleware, filterQueryUpdater, epicMiddleware],
+});
 
-
-// @ts-ignore
+// @ts-expect-error -- epic action types do not match the epic middleware types
 epicMiddleware.run(mapsLoadEpic);
+
+// @ts-expect-error -- epic action types do not match the epic middleware types
+epicMiddleware.run(mapsCountEpic);

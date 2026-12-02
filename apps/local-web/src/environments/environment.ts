@@ -2,6 +2,6 @@
 // When building for production, this file is replaced with `environment.prod.ts`.
 
 export const environment = {
-  production: false,
-  api: 'https://localhost:3333/',
+   production: false,
+   api: 'https://localhost:3333/',
 };

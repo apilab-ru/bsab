@@ -1,4 +1,4 @@
-import { FilterItem, FilterItemType } from "@bsab/ui-kit/filter";
+import { type FilterItem, FilterItemType } from '@bsab/ui-kit/filter';
 
 export enum LocalFilterKey {
    search = 'search',
@@ -10,7 +10,7 @@ export enum LocalFilterKey {
    bpmFrom = 'bpmFrom',
    bpmTo = 'bpmTo',
    durationFrom = 'durationFrom',
-   durationTo = 'durationTo'
+   durationTo = 'durationTo',
 }
 
 export const LOCAL_FILTER_ITEMS: FilterItem[] = [
@@ -38,48 +38,48 @@ export const LOCAL_FILTER_ITEMS: FilterItem[] = [
       key: 'npsFrom',
       type: FilterItemType.write,
       filterFunc: () => true,
-      unique: true
+      unique: true,
    },
    {
       name: 'NPS To',
       key: 'npsTo',
       type: FilterItemType.write,
       filterFunc: () => true,
-      unique: true
+      unique: true,
    },
    {
       name: 'Playlist',
       key: 'playlist',
       type: FilterItemType.write,
       filterFunc: () => false,
-      unique: true
+      unique: true,
    },
    {
       name: 'BPM From',
       key: 'bpmFrom',
       type: FilterItemType.write,
       filterFunc: () => true,
-      unique: true
+      unique: true,
    },
    {
       name: 'BPM To',
       key: 'bpmTo',
       type: FilterItemType.write,
       filterFunc: () => true,
-      unique: true
+      unique: true,
    },
    {
       name: 'Duration from',
       key: 'durationFrom',
       type: FilterItemType.write,
       filterFunc: () => true,
-      unique: true
+      unique: true,
    },
    {
       name: 'Duration to',
       key: 'durationTo',
       type: FilterItemType.write,
       filterFunc: () => true,
-      unique: true
-   }
+      unique: true,
+   },
 ];

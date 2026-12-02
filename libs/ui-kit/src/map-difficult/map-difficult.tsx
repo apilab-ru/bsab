@@ -1,6 +1,5 @@
 import './map-difficult.scss';
-import { MapDiffiDetail } from '@bsab/api/map/map';
-import React from 'react';
+import { type MapDiffiDetail } from '@bsab/api/map/map';
 
 export interface MapDifficultProps {
   details: MapDiffiDetail[];
@@ -8,11 +7,11 @@ export interface MapDifficultProps {
 }
 
 const DIFFICULT_MAP: Record<string, string> = {
-  'easy': 'Easy',
-  'expert': 'Expert',
-  'expertPlus': 'Expert+',
-  'hard': 'Hard',
-  'normal': 'Normal',
+  easy: 'Easy',
+  expert: 'Expert',
+  expertPlus: 'Expert+',
+  hard: 'Hard',
+  normal: 'Normal',
 };
 
 export function MapDifficult({ details, className }: MapDifficultProps) {
@@ -20,25 +19,27 @@ export function MapDifficult({ details, className }: MapDifficultProps) {
 
   if (!details) {
     console.trace('details');
-    return (<></>);
+
+    return null;
   }
 
   const uniqList = details.filter(
-    (it, index) => index === details.findIndex(orig => orig.difficulty === it.difficulty)
+    (it, index) =>
+      index === details.findIndex((orig) => orig.difficulty === it.difficulty)
   );
 
   return (
-    <div className={"difficultRoot " + className}>
-    { uniqList.map(dif =>
+    <div className={'difficultRoot ' + className}>
+      {uniqList.map((dif) => (
         <span
-          className={ 'difficult -' + dif.difficulty }
-          key={ dif.difficulty }
-          title={ JSON.stringify(dif) }
+          className={'difficult -' + dif.difficulty}
+          key={dif.difficulty}
+          title={JSON.stringify(dif)}
         >
-              <b>{ round(dif.nps) }</b>
-          { DIFFICULT_MAP[dif.difficulty] }
-            </span>
-      ) }
+          <b>{round(dif.nps)}</b>
+          {DIFFICULT_MAP[dif.difficulty]}
+        </span>
+      ))}
     </div>
   );
 }

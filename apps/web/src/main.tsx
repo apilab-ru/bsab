@@ -1,9 +1,9 @@
-import React, { StrictMode } from 'react';
+import { StrictMode } from 'react';
 import * as ReactDOM from 'react-dom/client';
 
 import App from './app/app';
-import { AppStore } from "./app/store/store";
-import { Provider } from "react-redux";
+import { AppStore } from './app/store/store';
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
 
 const root = ReactDOM.createRoot(

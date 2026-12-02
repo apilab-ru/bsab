@@ -1,5 +1,5 @@
 export enum DataStatus {
-  empty,
-  loading,
-  done,
+   empty,
+   loading,
+   done,
 }

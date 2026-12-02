@@ -1,7 +1,7 @@
 import styles from './header.module.scss';
-import { Link } from "react-router-dom";
-import { Button } from "@mui/material";
-import { FC, ReactNode } from "react";
+import { Link } from 'react-router-dom';
+import { Button } from '@mui/material';
+import { type FC, type ReactNode } from 'react';
 
 interface HeaderProps {
   children?: ReactNode;
@@ -19,13 +19,11 @@ const Header: FC<HeaderProps> = ({ children }) => {
         </Link>
       </div>
 
-      <div className={styles.content}>
-        {children}
-      </div>
+      <div className={styles.content}>{children}</div>
 
-      <div className={styles.navigation}/>
+      <div className={styles.navigation} />
     </div>
   );
-}
+};
 
 export default Header;

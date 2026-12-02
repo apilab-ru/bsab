@@ -1,10 +1,15 @@
-import React, { FormEvent } from 'react';
+import React, { type FormEvent } from 'react';
 import './filter.scss';
 import FilterDropdown from '../filter-dropdown/filter-dropdown';
-import { FilterItem, FilterItemType, FilterItemValue, SearchValue } from '../../models/filter';
+import {
+  type FilterItem,
+  FilterItemType,
+  type FilterItemValue,
+  type SearchValue,
+} from '../../models/filter';
 import Popover from '@mui/material/Popover';
 import FilterChip from '../filter-chip/filter-chip';
-import { FilterKey } from '@bsab/api/request/request';
+import { type FilterKey } from '@bsab/api/request/request';
 
 export interface FilterProps {
   values: SearchValue[];
@@ -25,7 +30,7 @@ const initialState = {
   filterItems: [] as FilterItem[],
   currentItemValues: null as FilterItemValue[] | null,
   values: [] as SearchValue[],
-  focusValue: null as string | null
+  focusValue: null as string | null,
 };
 
 export class Filter extends React.Component<FilterProps> {
@@ -38,11 +43,14 @@ export class Filter extends React.Component<FilterProps> {
     this.state.values = props.values;
   }
 
-  static getDerivedStateFromProps(props: FilterProps, state: typeof initialState): typeof initialState | null {
+  static getDerivedStateFromProps(
+    props: FilterProps,
+    state: typeof initialState
+  ): typeof initialState | null {
     if (props.values !== state.values) {
       return {
         ...state,
-        values: props.values
+        values: props.values,
       };
     }
 
@@ -55,12 +63,12 @@ export class Filter extends React.Component<FilterProps> {
     this.setState({
       isShowDropdown: true,
       filterItems,
-      focusGroup: this.calcSelected(filterItems)
+      focusGroup: this.calcSelected(filterItems),
     });
   };
 
   getFilterItem(key: string): FilterItem {
-    return this.props.filterItems.find(it => it.key === key)!;
+    return this.props.filterItems.find((it) => it.key === key)!;
   }
 
   close = () => {
@@ -106,13 +114,15 @@ export class Filter extends React.Component<FilterProps> {
   handleChangeSearch = (event: FormEvent<HTMLInputElement>) => {
     const filterText = event.currentTarget.value;
     const filterItems = this.getItems();
-    const focusGroup = filterItems.find(it => it.key === this.state.focusGroup)
+    const focusGroup = filterItems.find(
+      (it) => it.key === this.state.focusGroup
+    )
       ? this.state.focusGroup
       : this.calcSelected(filterItems);
     this.setState({
       filterText,
       filterItems,
-      focusGroup
+      focusGroup,
     });
   };
 
@@ -144,8 +154,9 @@ export class Filter extends React.Component<FilterProps> {
 
     if (!value) {
       this.setState({
-        filterText: value
+        filterText: value,
       });
+
       return;
     }
 
@@ -153,18 +164,21 @@ export class Filter extends React.Component<FilterProps> {
       this.props.onAddValue({
         key: group,
         value,
-        ...(isNot ? { not: true } : {})
+        ...(isNot ? { not: true } : {}),
       });
     }
 
     this.setState({
       filterText: '',
-      group: null
+      group: null,
     });
     this.close();
   }
 
-  private handleSelectGroup(group: FilterKey | null, isNegative?: boolean): void {
+  private handleSelectGroup(
+    group: FilterKey | null,
+    isNegative?: boolean
+  ): void {
     if (!group) {
       return this.setState({ group });
     }
@@ -178,10 +192,11 @@ export class Filter extends React.Component<FilterProps> {
     if (item.type === FilterItemType.list) {
       const currentItemValues = this.filterValues(group, item.values);
       const focusValue = currentItemValues ? currentItemValues[0].key : null;
+
       return this.setState({
         group,
         currentItemValues,
-        focusValue
+        focusValue,
       });
     }
 
@@ -195,24 +210,33 @@ export class Filter extends React.Component<FilterProps> {
     }
   }
 
-  private filterValues(group: string, values: FilterItemValue[]): FilterItemValue[] {
+  private filterValues(
+    group: string,
+    values: FilterItemValue[]
+  ): FilterItemValue[] {
     const current = this.state.values
-      .filter(it => it.key === group)
-      .map(it => it.value);
-    return values.filter(it => !current.includes(it.key));
+      .filter((it) => it.key === group)
+      .map((it) => it.value);
+
+    return values.filter((it) => !current.includes(it.key));
   }
 
   private getItems(): FilterItem[] {
     const filterText = this.state.filterText;
-    const values = this.state.values.map(it => it.key);
+    const values = this.state.values.map((it) => it.key);
 
     return this.props.filterItems
-      .filter(item => this.props.userExist || !item.userRequired)
-      .filter(item => !item.unique || !values.includes(item.key))
-      .filter(item => item.type !== FilterItemType.list || this.filterValues(item.key, item.values).length > 0)
-      .filter(item => item.filterFunc
-        ? item.filterFunc(filterText)
-        : item.key.includes(filterText)
+      .filter((item) => this.props.userExist || !item.userRequired)
+      .filter((item) => !item.unique || !values.includes(item.key))
+      .filter(
+        (item) =>
+          item.type !== FilterItemType.list ||
+          this.filterValues(item.key, item.values).length > 0
+      )
+      .filter((item) =>
+        item.filterFunc
+          ? item.filterFunc(filterText)
+          : item.key.includes(filterText)
       );
   }
 
@@ -222,7 +246,7 @@ export class Filter extends React.Component<FilterProps> {
         this.state.filterItems,
         this.state.focusGroup,
         offset
-      )
+      ),
     });
   }
 
@@ -232,20 +256,26 @@ export class Filter extends React.Component<FilterProps> {
         this.state.currentItemValues,
         this.state.focusValue,
         offset
-      )
+      ),
     });
   }
 
-  private calcFocus(items: FilterItemValue[] | null, current: string | null, offset: number): string | null {
+  private calcFocus(
+    items: FilterItemValue[] | null,
+    current: string | null,
+    offset: number
+  ): string | null {
     if (!items) {
       return null;
     }
 
     const maxIndex = items.length - 1;
-    let index = items.findIndex(it => it.key === current);
+    let index = items.findIndex((it) => it.key === current);
+
     if (index === -1) {
       index = 0;
     }
+
     index += offset;
 
     if (index < 0) {
@@ -263,7 +293,7 @@ export class Filter extends React.Component<FilterProps> {
     let selected;
 
     if (!selected) {
-      selected = items.find(it => it.default)?.key;
+      selected = items.find((it) => it.default)?.key;
     }
 
     if (!selected) {
@@ -278,16 +308,17 @@ export class Filter extends React.Component<FilterProps> {
       <div className={'Filter ' + this.props.className}>
         <div className="params-box">
           <div className="chips">
-            {this.state.values.map((item, index) =>
+            {this.state.values.map((item, index) => (
               <FilterChip
-                className={'chipItem'}
+                className="chipItem"
+                // eslint-disable-next-line react/no-array-index-key -- a filter key can repeat and values have no ID
                 key={index}
                 item={item}
                 detail={this.getFilterItem(item.key)}
                 onDelete={() => this.handleDeleteGroup(index)}
                 onEdit={() => this.handleEditGroup(index)}
               />
-            )}
+            ))}
           </div>
 
           <input
@@ -307,7 +338,7 @@ export class Filter extends React.Component<FilterProps> {
             onClose={this.close}
             anchorOrigin={{
               vertical: 'bottom',
-              horizontal: 'left'
+              horizontal: 'left',
             }}
             disableAutoFocus={true}
             disableEnforceFocus={true}
@@ -317,7 +348,6 @@ export class Filter extends React.Component<FilterProps> {
               group={this.state.group}
               focusGroup={this.state.focusGroup}
               onChangeGroup={this.onChangeGroup}
-
               values={this.state.currentItemValues}
               value={this.state.filterText}
               focusValue={this.state.focusValue}

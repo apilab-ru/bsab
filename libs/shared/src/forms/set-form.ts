@@ -9,5 +9,5 @@ export function setForm<T extends object>(form: HTMLFormElement, data: T) {
       if (input) {
          input.value = value;
       }
-   })
+   });
 }

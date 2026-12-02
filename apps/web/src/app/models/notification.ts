@@ -1,5 +1,5 @@
 export interface NotificationParam {
-   type: "success" | "info" | "warning" | "error";
+   type: 'success' | 'info' | 'warning' | 'error';
    message: string;
    autoHideDuration?: number;
 }

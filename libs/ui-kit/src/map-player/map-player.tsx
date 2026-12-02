@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 import { Dialog } from '@mui/material';
 import './map-player.scss';
 
@@ -18,8 +18,12 @@ interface MapPlayerProps {
 // v3 map 28579, 27d5b
 // off editor 27a13
 
-export const MapPlayer: FC<MapPlayerProps> = ({ isOpened, handleClose, sourceUrl, children }) => {
-
+export const MapPlayer: FC<MapPlayerProps> = ({
+  isOpened,
+  handleClose,
+  sourceUrl,
+  children,
+}) => {
   const getLink = (openedId: string | null | undefined) => {
     if (!openedId) {
       return '';
@@ -30,14 +34,18 @@ export const MapPlayer: FC<MapPlayerProps> = ({ isOpened, handleClose, sourceUrl
     }
 
     return player + sourceUrl;
-  }
+  };
 
   return (
-    <Dialog onClose={ handleClose } open={ isOpened } maxWidth={false}>
+    <Dialog onClose={handleClose} open={isOpened} maxWidth={false}>
       <div className="mapPlayerContent">
-        <iframe className="mapPlayerFrame" src={ getLink(sourceUrl) }/>
+        <iframe
+          className="mapPlayerFrame"
+          title="Map preview"
+          src={getLink(sourceUrl)}
+        />
         {children}
       </div>
     </Dialog>
   );
-}
+};

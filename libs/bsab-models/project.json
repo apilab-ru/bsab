@@ -1,0 +1,16 @@
+{
+  "name": "bsab-models",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/bsab-models/src",
+  "projectType": "library",
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint libs/bsab-models",
+        "cwd": "."
+      }
+    }
+  },
+  "tags": []
+}

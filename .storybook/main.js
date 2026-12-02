@@ -8,9 +8,9 @@ module.exports = {
   //   // Return the altered config
   //   return config;
   // },
-  framework: "@storybook/react",
+  framework: '@storybook/react',
   core: {
-    builder: "@storybook/builder-webpack5",
+    builder: '@storybook/builder-webpack5',
   },
   features: {
     interactionsDebugger: true,

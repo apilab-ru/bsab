@@ -1,21 +1,20 @@
-import React from 'react';
 import './app.scss';
 import { Route, Routes } from 'react-router-dom';
 import Profile from './modules/user/profile/profile';
 import MapsRoot from './modules/maps/maps-root/maps-root';
-import Footer from "./modules/layout/footer/footer";
-import { useAppDispatch } from "./store";
-import { userLoad } from "./store/user/middlewares";
-import { SnackbarOrigin, SnackbarProvider } from "notistack";
+import Footer from './modules/layout/footer/footer';
+import { useAppDispatch } from './store';
+import { userLoad } from './store/user/middlewares';
+import { type SnackbarOrigin, SnackbarProvider } from 'notistack';
 
 function App() {
   const dispatch = useAppDispatch();
-  dispatch(userLoad())
+  dispatch(userLoad());
 
   const position: SnackbarOrigin = {
-    vertical: "bottom",
-    horizontal: "left"
-  }
+    vertical: 'bottom',
+    horizontal: 'left',
+  };
 
   return (
     <SnackbarProvider
@@ -25,12 +24,12 @@ function App() {
     >
       <div className="app">
         <Routes>
-          <Route path="/" element={<MapsRoot/>}/>
+          <Route path="/" element={<MapsRoot />} />
 
-          <Route path="/profile" element={<Profile/>}/>
+          <Route path="/profile" element={<Profile />} />
         </Routes>
 
-        <Footer/>
+        <Footer />
       </div>
     </SnackbarProvider>
   );

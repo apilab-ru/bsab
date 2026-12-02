@@ -1,5 +1,5 @@
-import { MapDiffiDetail } from '@bsab/api/map/map';
-import { MapStat } from '@bsab/api/map/map-detail';
+import { type MapDiffiDetail } from '@bsab/api/map/map';
+import { type MapStat } from '@bsab/api/map/map-detail';
 
 export interface IMapItem {
    songName: string;

@@ -1,8 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { OrderDirection, OrderField } from '@bsab/api/request/request';
-import { StorePayload } from '@shared/store/payload';
-import { SearchValue } from "@bsab/ui-kit/filter";
+import { type StorePayload } from '@shared/store/payload';
+import { type SearchValue } from '@bsab/ui-kit/filter';
 
 // https://redux-toolkit.js.org/usage/usage-guide
 
@@ -30,27 +30,31 @@ export const filterSlice = createSlice({
          state.offset = 0;
       },
 
-      filterSetFromLocation: (state, { payload }: StorePayload<Partial<FilterState>>) => {
+      filterSetFromLocation: (
+         state,
+         { payload }: StorePayload<Partial<FilterState>>
+      ) => {
          state.baseOffset = payload.offset || 0;
 
          Object.entries(payload).forEach(([key, value]) => {
-            // @ts-ignore
+            // @ts-expect-error -- dynamic key assignment on the store state
             state[key] = value;
          });
       },
 
       filterSet: (state, { payload }: StorePayload<Partial<FilterState>>) => {
          Object.entries(payload).forEach(([key, value]) => {
-            // @ts-ignore
+            // @ts-expect-error -- dynamic key assignment on the store state
             state[key] = value;
          });
       },
 
       setOffset: (state, { payload }: StorePayload<number>) => {
          state.offset = payload;
-      }
-   }
+      },
+   },
 });
 
-export const { add, remove, filterSet, setOffset, filterSetFromLocation } = filterSlice.actions;
+export const { add, remove, filterSet, setOffset, filterSetFromLocation } =
+   filterSlice.actions;
 export const filterReducer = filterSlice.reducer;

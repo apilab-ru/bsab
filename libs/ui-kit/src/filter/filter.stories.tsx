@@ -1,7 +1,6 @@
-import { Story } from "@storybook/react";
-import { Filter, FilterProps, SearchValue } from "./index";
-import { FilterItem, FilterItemType } from "./models/filter";
-import { FilterKey } from "../../../bsab-models/src/request/request";
+import { type Story } from '@storybook/react';
+import { Filter, type FilterProps, type SearchValue } from './index';
+import { type FilterItem, FilterItemType } from './models/filter';
 
 export default {
   component: Filter,
@@ -12,7 +11,7 @@ const Template: Story<FilterProps> = (args) => <Filter {...args} />;
 
 export const Primary = Template.bind({});
 
-let values: SearchValue[] = [];
+const values: SearchValue[] = [];
 
 const filterItems: FilterItem[] = [
   {
@@ -27,7 +26,7 @@ const filterItems: FilterItem[] = [
     key: 'cinema',
     type: FilterItemType.boolean,
     unique: true,
-  }
+  },
 ];
 
 Primary.args = {
@@ -36,5 +35,5 @@ Primary.args = {
   onAddValue: (item) => values.push(item),
   onDeleteValue: (index) => {
     values.splice(index, 1);
-  }
+  },
 };
