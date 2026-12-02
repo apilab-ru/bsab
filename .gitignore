@@ -42,3 +42,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Locally generated development TLS certificates
+**/assets/cert/localhost*.pem

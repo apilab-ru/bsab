@@ -65,7 +65,7 @@ async function bootstrap() {
       {}
    );
 
-   await app.listen(port);
+   await app.listen(port, environment.production ? '127.0.0.1' : undefined);
 
    const method = environment.ssl ? 'https' : 'http';
    const prefix = environment.prefix.endsWith('/')

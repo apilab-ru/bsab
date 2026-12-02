@@ -1,0 +1,126 @@
+name: Deploy BSAB apps
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: bsab-production
+  cancel-in-progress: false
+
+env:
+  NX_DAEMON: 'false'
+  NX_ISOLATE_PLUGINS: 'false'
+  NODE_VERSION: 24.14.0
+
+jobs:
+  affected:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.select.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: nrwl/nx-set-shas@v5
+        if: github.event_name == 'push'
+        with:
+          main-branch-name: master
+          workflow-id: deploy-apps.yml
+          fallback-sha: 1740e2581422914bf1cc2d4c4b698f8b36ae8703
+      - name: Select affected deployment targets
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            projects='["maps-api","web"]'
+          else
+            projects=$(npx nx print-affected --base="$NX_BASE" --head="$NX_HEAD" --select=projects |
+              jq -Rc 'split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. == "maps-api" or . == "web"))')
+          fi
+          projects=$(printf '%s' "$projects" | jq -ces 'add // []')
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+          echo "Deployment targets: $projects"
+
+  build:
+    needs: affected
+    if: needs.affected.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.affected.outputs.projects) }}
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build and package production release
+        run: |
+          npx nx build "$PROJECT" --configuration=production
+          output="dist/apps/$PROJECT"
+          if [ "$PROJECT" = maps-api ]; then
+            test -s "$output/main.js"
+            npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+            mv node_modules "$output/"
+            tar --exclude='./assets/cert' -czf "$RUNNER_TEMP/release.tar.gz" -C "$output" .
+          else
+            test -s "$output/index.html"
+            tar -czf "$RUNNER_TEMP/release.tar.gz" -C "$output" .
+          fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.project }}-release
+          path: ${{ runner.temp }}/release.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    needs: [affected, build]
+    if: needs.affected.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.affected.outputs.projects) }}
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: ${{ matrix.project }}-release
+      - name: Upload and activate the release on the VPS
+        env:
+          DEPLOY_KEY: ${{ secrets.BSAB_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ vars.BSAB_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          test -n "$DEPLOY_KEY"
+          test -n "$KNOWN_HOSTS"
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/bsab-key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/bsab-known-hosts"
+          checksum=$(sha256sum release.tar.gz | cut -d ' ' -f 1)
+          {
+            printf '%s %s %s\n' "$PROJECT" "$GITHUB_SHA" "$checksum"
+            cat release.tar.gz
+          } | ssh -T -i "$RUNNER_TEMP/bsab-key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$RUNNER_TEMP/bsab-known-hosts" bsab-actions@92.53.119.95
