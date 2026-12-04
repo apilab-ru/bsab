@@ -2,6 +2,8 @@
 
 NestJS backend for **BSAB**, a Beat Saber map browser. It builds a MySQL catalogue of maps by parsing [BeatSaver](https://beatsaver.com), adds song metadata and genre tags from [Discogs](https://www.discogs.com/developers) and ranked data from [BeatLeader](https://api.beatleader.xyz/swagger/index.html), and serves a filterable map list to the BSAB frontend.
 
+Stack: NestJS 9, TypeORM, MySQL. `tsc` compiles the app.
+
 ## Features
 
 - **Map catalogue** with paging, full-text search, positive and negative tag filters, NPS range and sorting.

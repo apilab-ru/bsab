@@ -2,6 +2,8 @@
 
 A local NestJS companion server for **BSAB**. It runs on the same PC as Beat Saber and gives the BSAB web client access to the game's local files: installed custom levels, playlists and map sources. It does not use a database. All state lives on disk.
 
+Stack: NestJS 9 over HTTPS, port 3333. `tsc` compiles the app.
+
 ## Features
 
 - **Installed maps**: reads `Beat Saber_Data/CustomLevels`, parses each map's `info.dat`, and caches the result in a per-map cache file.

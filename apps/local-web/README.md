@@ -3,6 +3,8 @@
 UI for managing your **local** Beat Saber library through a local API server. You can browse the
 installed custom maps, build and edit `.bplist` playlists, and attach **Cinema** mod videos to maps.
 
+Stack: React 18, MobX, MUI 5. Babel compiles the app. Styles are SCSS, mostly CSS modules (`*.module.scss`).
+
 ## Run
 
 ```bash
@@ -11,9 +13,8 @@ npx nx build local-web    # production build to dist/apps/local-web
 npx nx test local-web
 ```
 
-You need the local API running at **`https://localhost:3333/`** (`src/environments/environment*.ts`).
-It used to be the `local-api` project in this workspace and has been removed from the repo. The
-browser must trust its certificate: open `https://localhost:3333/` once and accept it.
+You need [`local-api`](../local-api/README.md) running at **`https://localhost:3333/`** (`src/environments/environment*.ts`).
+The browser must trust its certificate: open `https://localhost:3333/` once and accept it.
 
 ## Routes
 

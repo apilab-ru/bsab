@@ -7,6 +7,8 @@ recommendations.
 App https://bsab.apilab.ru/
 Api https://api.apilab.ru/bsab/swagger#/ (https://github.com/apilab-ru/bsab)
 
+Stack: React 18, Redux Toolkit, redux-observable, MUI 5. Babel compiles the app. Styles are SCSS, mostly CSS modules (`*.module.scss`).
+
 ## Run
 
 ```bash
