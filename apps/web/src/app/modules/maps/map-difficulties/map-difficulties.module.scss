@@ -6,19 +6,19 @@
 
 .difficulty {
   box-sizing: border-box;
-  height: 20px;
+  height: var(--size-difficulty, 20px);
   padding: 0 7px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 12px;
   color: #fff;
-  font-size: 12px;
+  font-size: var(--font-difficulty, 12px);
   font-weight: 600;
-  line-height: 18px;
+  line-height: calc(var(--size-difficulty, 20px) - 2px);
   white-space: nowrap;
 
   @media (max-width: 600px) {
     padding: 0 6px;
-    font-size: 11px;
+    font-size: var(--font-difficulty, 11px);
   }
 
   &[data-difficulty='easy'] {

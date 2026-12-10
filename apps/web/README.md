@@ -60,7 +60,7 @@ src/app
 ├── models/                 search/filter definitions, notification, theme and user-config types
 ├── modules/
 │   ├── layout/             header (title, filter slot, theme toggle, login/profile), MUI theme and footer (loader, snackbars)
-│   ├── maps/               maps-root → maps → maps-page → maps-toolbar / maps-list → map-card; map-details / order-control / tags
+│   ├── maps/               maps-root → maps → maps-page → maps-toolbar / maps-list → map-card; map-dialog → map-description; order-control / tags
 │   └── user/               auth dialog (login + registration), profile page
 ├── services/               API clients (maps, users, local API) and filter → URL helper
 ├── store/                  Redux Toolkit store (main state)

@@ -39,23 +39,30 @@ The mockups are the visual reference:
 - [Dark theme](../apps/web/specs/screens/map-browser-dark.png)
 - [Light theme](../apps/web/specs/screens/map-browser-light.png)
 - [Mobile](../apps/web/specs/screens/map-browser-mobile.png)
+- [Map dialog](../apps/web/specs/screens/map-dialog-dark.png)
+- [Map dialog on mobile](../apps/web/specs/screens/map-dialog-mobile.png)
 
 ### Requirements
 
-| ID     | Requirement                                                                                                           |
-| ------ | --------------------------------------------------------------------------------------------------------------------- |
-| WEB-1  | The application has a light theme and a dark theme. All pages and dialogs use the selected theme.                     |
-| WEB-2  | When the user did not select a theme, the application uses the theme of the operating system.                         |
-| WEB-3  | The theme button in the header changes the theme. The browser keeps the selection after a reload.                     |
-| WEB-4  | The toolbar above the list shows the number of matching maps and the number of viewed maps.                           |
-| WEB-5  | A click on a map card opens the player. A click on a tag, the download button or the preview button does not open it. |
-| WEB-6  | The preview button on the cover plays the song preview. A second click stops it. Only one preview plays at a time.    |
-| WEB-7  | The preview stops when the user opens the player, leaves the page or loads a list that does not contain the map.      |
-| WEB-8  | A card shows the tags that fit on one line. The card shows the number of hidden tags.                                 |
-| WEB-9  | The list shows placeholder cards while maps load. When no map matches the filter, the list shows a message.           |
-| WEB-10 | On a screen of 600 px or less, the list has one column and the toolbar contains the sort control.                     |
-| WEB-11 | On a screen of 600 px or less, the active filters stay on one line. The user scrolls them horizontally.               |
-| WEB-12 | On a screen of 900 px or less, the map details are below the player and the dialog has a close button.                |
+| ID     | Requirement                                                                                                                                           |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WEB-1  | The application has a light theme and a dark theme. All pages and dialogs use the selected theme.                                                     |
+| WEB-2  | When the user did not select a theme, the application uses the theme of the operating system.                                                         |
+| WEB-3  | The theme button in the header changes the theme. The browser keeps the selection after a reload.                                                     |
+| WEB-4  | The toolbar above the list shows the number of matching maps and the number of viewed maps.                                                           |
+| WEB-5  | A click on a map card opens the player. A click on a tag, the download button or the preview button does not open it.                                 |
+| WEB-6  | The preview button on the cover plays the song preview. A second click stops it. Only one preview plays at a time.                                    |
+| WEB-7  | The preview stops when the user opens the player, leaves the page or loads a list that does not contain the map.                                      |
+| WEB-8  | A card shows the tags that fit on one line. The card shows the number of hidden tags.                                                                 |
+| WEB-9  | The list shows placeholder cards while maps load. When no map matches the filter, the list shows a message.                                           |
+| WEB-10 | On a screen of 600 px or less, the list has one column and the toolbar contains the sort control.                                                     |
+| WEB-11 | On a screen of 600 px or less, the active filters stay on one line. The user scrolls them horizontally.                                               |
+| WEB-12 | A click on a map card opens the map dialog. The dialog has a top bar, the 3D player, a bar with the difficulties and a side panel.                    |
+| WEB-13 | The dialog copies the `!bsr` request of the map. It can add the map to the playlist, download it and install it in the game.                          |
+| WEB-14 | The side panel shows all the tags, the map description and the actions. Long content scrolls and the actions stay visible.                            |
+| WEB-15 | On a screen of 900 px or less, the dialog fills the screen and shows the map data below the player. The user can share the BeatSaver link of the map. |
+| WEB-16 | On a phone in landscape orientation, the player fills the dialog. The rotation does not reload the player.                                            |
+| WEB-17 | The dialog shows the mapper name only when the API gives it.                                                                                          |
 
 Not in scope: the new filter controls and the favorites from the mockups. The filter keeps its current controls and behavior.
 

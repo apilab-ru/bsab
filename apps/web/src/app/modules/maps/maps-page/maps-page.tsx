@@ -6,8 +6,7 @@ import MapsToolbar from '../maps-toolbar/maps-toolbar';
 import { useAudioPreview } from './use-audio-preview';
 import { type RootState } from '../../../store/store';
 import { type MapsState, setOpened } from '../../../store/maps/store';
-import { MapPlayer } from '@bsab/ui-kit/map-player';
-import MapDetails from '../map-details/map-details';
+import MapDialog from '../map-dialog/map-dialog';
 import { type FilterState, setOffset } from '../../../store/filter/store';
 import { mapMarkShowed } from '../../../store/maps/middlewares';
 import { addNotification } from '../../../store/user/store';
@@ -68,13 +67,7 @@ const MapsPage: FC<MapsPageProps> = ({ orderControl }) => {
         changeOffset={changeOffset}
       />
 
-      <MapPlayer
-        isOpened={!!openedId}
-        handleClose={closeMap}
-        sourceUrl={openedItem?.id || null}
-      >
-        {!openedItem ? '' : <MapDetails item={openedItem} />}
-      </MapPlayer>
+      {openedItem && <MapDialog item={openedItem} onClose={closeMap} />}
     </div>
   );
 };

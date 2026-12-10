@@ -1,0 +1,407 @@
+// Keep these queries the same as COMPACT_QUERY in map-dialog.tsx.
+$compact: '(max-width: 900px), (max-height: 500px) and (orientation: landscape)';
+$phone-landscape: '(max-height: 500px) and (orientation: landscape)';
+
+.paper {
+  --size-tag: 26px;
+  --font-tag: 14px;
+  --size-difficulty: 24px;
+  --font-difficulty: 14px;
+
+  display: grid !important;
+  grid-template-rows: 56px minmax(0, 1fr) minmax(43px, auto);
+  grid-template-columns: minmax(0, 1fr) 300px;
+
+  // The dialog fills the window, so that the player is as large as possible.
+  width: calc(100vw - 16px);
+  height: calc(100vh - 16px);
+  max-width: none !important;
+  max-height: none !important;
+  margin: 8px !important;
+  border: 1px solid var(--color-input-border);
+  border-radius: 14px !important;
+  color: var(--color-text);
+
+  @media #{$compact} {
+    --size-tag: 24px;
+    --size-difficulty: 22px;
+    --font-difficulty: 13px;
+
+    display: flex !important;
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    border: 0;
+    border-radius: 0 !important;
+  }
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--color-border);
+
+  @media #{$compact} {
+    gap: 8px;
+    height: 57px;
+    padding: 0 8px;
+  }
+
+  @media #{$phone-landscape} {
+    position: absolute;
+    // The player has its own buttons in the corners.
+    top: 8px;
+    left: 50%;
+    z-index: 1;
+    height: auto;
+    padding: 0;
+    border: 0;
+    transform: translateX(-50%);
+  }
+}
+
+.cover {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 80px;
+
+  @media #{$compact} {
+    flex: 1;
+  }
+
+  @media #{$phone-landscape} {
+    display: none;
+  }
+}
+
+.title,
+.authors {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.authors {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.artist {
+  color: var(--color-link);
+}
+
+.facts {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+
+  @media #{$compact} {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.bpm {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.request {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  background: var(--color-inset);
+  color: var(--color-text);
+  font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary-light);
+  }
+}
+
+.iconButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-hover);
+  }
+}
+
+.close {
+  margin-left: auto;
+}
+
+// In landscape orientation this is the only control above the player.
+.back {
+  @media #{$phone-landscape} {
+    border-radius: 50%;
+    background: #0d0f1dd9;
+    color: #fff;
+  }
+}
+
+.share {
+  @media #{$phone-landscape} {
+    display: none;
+  }
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  background: #0d0f1d;
+
+  @media #{$compact} {
+    flex-shrink: 0;
+    max-height: 60vh;
+    aspect-ratio: 16 / 9;
+  }
+
+  @media #{$phone-landscape} {
+    flex: 1;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+}
+
+.player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 9px 14px;
+  border-top: 1px solid var(--color-border);
+
+  // The difficulties use a second line when the bar is too narrow.
+  .facts {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .fact:last-of-type {
+    padding-right: 14px;
+    border-right: 1px solid var(--color-input-border);
+  }
+}
+
+.panel {
+  position: relative;
+  grid-row: 2 / -1;
+  grid-column: 2;
+  border-left: 1px solid var(--color-border);
+
+  // Long content scrolls in the panel and does not change the height of the dialog.
+  &Content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 16px;
+  }
+
+  &Scroll {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+  }
+}
+
+.section {
+  padding: 16px 0;
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+
+  &Title {
+    margin: 0 0 8px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    line-height: 15px;
+    text-transform: uppercase;
+  }
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+  min-height: 0;
+  padding: 0 16px 16px;
+
+  @media #{$phone-landscape} {
+    display: none;
+  }
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 4px 16px;
+  background: var(--color-inset);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+
+  // Only a phone shows the player on the full screen after the rotation.
+  @media (min-width: 601px), (orientation: landscape) {
+    display: none;
+  }
+}
+
+.description {
+  padding: 14px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 10px;
+  background: var(--color-popover);
+
+  &Title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.footer {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+
+  @media #{$phone-landscape} {
+    display: none;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+
+  @media #{$compact} {
+    flex-wrap: nowrap;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.action {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-hover);
+  }
+
+  @media #{$compact} {
+    flex: none;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 10px;
+  }
+}
+
+.playlist {
+  order: 1;
+}
+
+.install {
+  flex: 1 0 100%;
+  order: -1;
+  height: 46px;
+  border-color: var(--color-action-border);
+  background: var(--color-action);
+  color: #fff;
+  font-size: 16px;
+
+  &:hover {
+    background: var(--color-action-border);
+  }
+
+  @media #{$compact} {
+    flex: 1;
+    order: 2;
+    height: 48px;
+  }
+}

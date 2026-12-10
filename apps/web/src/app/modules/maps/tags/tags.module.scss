@@ -14,15 +14,15 @@
 .more {
   box-sizing: border-box;
   flex-shrink: 0;
-  height: 20px;
+  height: var(--size-tag, 20px);
   padding: 0 8px;
   border: 1px solid var(--color-tag-border);
-  border-radius: 10px;
+  border-radius: 13px;
   background: var(--color-tag);
   color: var(--color-text-secondary);
-  font-size: 12px;
+  font-size: var(--font-tag, 12px);
   font-weight: 500;
-  line-height: 18px;
+  line-height: calc(var(--size-tag, 20px) - 2px);
   text-decoration: none;
   white-space: nowrap;
 }
