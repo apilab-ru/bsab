@@ -1,7 +1,24 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import axios from 'axios';
+import { AuthError } from '../../models/auth-error';
 import { usersApiService } from '../../services/users-api.service';
 import { addNotification, setConfig, setUser } from './store';
 import { type UserAuthParams, type UserRegParams } from '@bsab/api/user/user';
+
+const AUTH_ERRORS: Record<string, AuthError> = {
+   notFound: AuthError.wrongCredentials,
+   userAlreadyExisted: AuthError.emailExists,
+   notFillData: AuthError.emptyFields,
+};
+
+/**
+ * Turns the error code of the server into a message for the user.
+ */
+function createAuthError(error: unknown): Error {
+   const code = axios.isAxiosError(error) ? error.response?.data?.error : null;
+
+   return new Error(AUTH_ERRORS[code] || AuthError.unavailable);
+}
 
 export const userLoad = createAsyncThunk('user/load', (_, thunkApi) => {
    const user = usersApiService.load();
@@ -14,7 +31,11 @@ export const userLoad = createAsyncThunk('user/load', (_, thunkApi) => {
 export const userRegistration = createAsyncThunk<void, UserRegParams>(
    'user/reg',
    async (param, thunkApi) => {
-      const user = await usersApiService.registration(param);
+      // The response can contain more fields. Keep only the fields of the user.
+      const { id, token, name, email } = await usersApiService
+         .registration(param)
+         .catch((error) => Promise.reject(createAuthError(error)));
+      const user = { id, token, name, email };
 
       thunkApi.dispatch(
          addNotification({
@@ -23,6 +44,7 @@ export const userRegistration = createAsyncThunk<void, UserRegParams>(
          })
       );
 
+      usersApiService.setUser(user);
       thunkApi.dispatch(setUser(user));
    }
 );
@@ -43,8 +65,6 @@ export const userLogin = createAsyncThunk<void, UserAuthParams>(
             usersApiService.setUser(user);
             thunkApi.dispatch(setUser(user));
          })
-         .catch(() => {
-            return Promise.reject('User not found');
-         });
+         .catch((error) => Promise.reject(createAuthError(error)));
    }
 );

@@ -28,6 +28,23 @@ The `maps-api` server gives a page of maps and the number of maps that match a f
 - Send `GET /maps/count` two times with the same filter. Make sure that the second response comes from the cache.
 - Open the `web` application. Scroll the list. Make sure that the browser does not send a new `GET /maps/count` request.
 
+## Users
+
+### Purpose
+
+The `maps-api` server creates accounts and logs users in.
+
+### Requirements
+
+| ID     | Requirement                                                                                                                             |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| USER-1 | `POST /users/login` and `POST /users/registration` return only `id`, `name`, `email` and `token`. They do not return the password hash. |
+| USER-2 | `POST /users/registration` saves only `name`, `email` and `password` from the request. It ignores other fields.                         |
+
+### Verification
+
+- Run `npx nx test maps-api`.
+
 ## Web appearance
 
 ### Purpose
@@ -41,6 +58,7 @@ The mockups are the visual reference:
 - [Mobile](../apps/web/specs/screens/map-browser-mobile.png)
 - [Map dialog](../apps/web/specs/screens/map-dialog-dark.png)
 - [Map dialog on mobile](../apps/web/specs/screens/map-dialog-mobile.png)
+- [Login dialog](../apps/web/specs/screens/login-dialog-dark.png)
 
 ### Requirements
 
@@ -63,6 +81,9 @@ The mockups are the visual reference:
 | WEB-15 | On a screen of 900 px or less, the dialog fills the screen and shows the map data below the player. The user can share the BeatSaver link of the map. |
 | WEB-16 | On a phone in landscape orientation, the player fills the dialog. The rotation does not reload the player.                                            |
 | WEB-17 | The dialog shows the mapper name only when the API gives it.                                                                                          |
+| WEB-18 | The login dialog has two modes: log in and create an account. The password is hidden. A button shows it.                                              |
+| WEB-19 | When the request fails, the login dialog shows the reason and keeps the entered values. It marks only the fields that cause the error.                |
+| WEB-20 | The user stays logged in after a reload. This applies after a login and after a registration.                                                         |
 
 Not in scope: the new filter controls and the favorites from the mockups. The filter keeps its current controls and behavior.
 
