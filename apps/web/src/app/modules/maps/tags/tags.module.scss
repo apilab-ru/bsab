@@ -10,8 +10,7 @@
   }
 }
 
-.tag,
-.more {
+.tag {
   box-sizing: border-box;
   flex-shrink: 0;
   height: var(--size-tag, 20px);
@@ -25,9 +24,7 @@
   line-height: calc(var(--size-tag, 20px) - 2px);
   text-decoration: none;
   white-space: nowrap;
-}
 
-.tag {
   &:hover {
     border-color: var(--color-primary-light);
   }
@@ -37,8 +34,4 @@
     position: absolute;
     visibility: hidden;
   }
-}
-
-.more {
-  color: var(--color-link);
 }

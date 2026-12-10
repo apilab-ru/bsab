@@ -7,6 +7,7 @@ import { FilterKey, type Tag } from '@bsab/api/request/request';
 import { filterService } from '../../../services/filter.service';
 import cloneDeep from 'lodash/cloneDeep';
 import { TAGS } from '@bsab/ui-kit/filter/models/tags';
+import HiddenTags from '../hidden-tags/hidden-tags';
 
 export interface TagsProps {
   tags: number[];
@@ -82,33 +83,31 @@ export function Tags({
     return filterService.buildQuery(state);
   };
 
+  const renderTag = (tag: Tag, isHidden = false) => (
+    <a
+      key={tag.id}
+      className={styles.tag}
+      data-hidden={isHidden}
+      href={getLink(tag.id)}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {tag.name}
+    </a>
+  );
+
   return (
     <div
       className={styles.tags}
       data-single-line={isSingleLine}
       ref={containerRef}
     >
-      {tagsMeta.map((tag, index) => (
-        <a
-          key={tag.id}
-          className={styles.tag}
-          data-hidden={index >= visibleCount}
-          href={getLink(tag.id)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {tag.name}
-        </a>
-      ))}
+      {tagsMeta.map((tag, index) => renderTag(tag, index >= visibleCount))}
 
       {!!hiddenTags.length && (
-        <span
-          className={styles.more}
-          title={hiddenTags.map((tag) => tag.name).join(', ')}
-        >
-          +{hiddenTags.length}
-          {!isShortLabel && ' more'}
-        </span>
+        <HiddenTags count={hiddenTags.length} isShortLabel={isShortLabel}>
+          {hiddenTags.map((tag) => renderTag(tag))}
+        </HiddenTags>
       )}
     </div>
   );

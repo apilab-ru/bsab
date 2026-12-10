@@ -62,28 +62,28 @@ The mockups are the visual reference:
 
 ### Requirements
 
-| ID     | Requirement                                                                                                                                           |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| WEB-1  | The application has a light theme and a dark theme. All pages and dialogs use the selected theme.                                                     |
-| WEB-2  | When the user did not select a theme, the application uses the theme of the operating system.                                                         |
-| WEB-3  | The theme button in the header changes the theme. The browser keeps the selection after a reload.                                                     |
-| WEB-4  | The toolbar above the list shows the number of matching maps and the number of viewed maps.                                                           |
-| WEB-5  | A click on a map card opens the player. A click on a tag, the download button or the preview button does not open it.                                 |
-| WEB-6  | The preview button on the cover plays the song preview. A second click stops it. Only one preview plays at a time.                                    |
-| WEB-7  | The preview stops when the user opens the player, leaves the page or loads a list that does not contain the map.                                      |
-| WEB-8  | A card shows the tags that fit on one line. The card shows the number of hidden tags.                                                                 |
-| WEB-9  | The list shows placeholder cards while maps load. When no map matches the filter, the list shows a message.                                           |
-| WEB-10 | On a screen of 600 px or less, the list has one column and the toolbar contains the sort control.                                                     |
-| WEB-11 | On a screen of 600 px or less, the active filters stay on one line. The user scrolls them horizontally.                                               |
-| WEB-12 | A click on a map card opens the map dialog. The dialog has a top bar, the 3D player, a bar with the difficulties and a side panel.                    |
-| WEB-13 | The dialog copies the `!bsr` request of the map. It can add the map to the playlist, download it and install it in the game.                          |
-| WEB-14 | The side panel shows all the tags, the map description and the actions. Long content scrolls and the actions stay visible.                            |
-| WEB-15 | On a screen of 900 px or less, the dialog fills the screen and shows the map data below the player. The user can share the BeatSaver link of the map. |
-| WEB-16 | On a phone in landscape orientation, the player fills the dialog. The rotation does not reload the player.                                            |
-| WEB-17 | The dialog shows the mapper name only when the API gives it.                                                                                          |
-| WEB-18 | The login dialog has two modes: log in and create an account. The password is hidden. A button shows it.                                              |
-| WEB-19 | When the request fails, the login dialog shows the reason and keeps the entered values. It marks only the fields that cause the error.                |
-| WEB-20 | The user stays logged in after a reload. This applies after a login and after a registration.                                                         |
+| ID     | Requirement                                                                                                                                                      |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WEB-1  | The application has a light theme and a dark theme. All pages and dialogs use the selected theme.                                                                |
+| WEB-2  | When the user did not select a theme, the application uses the theme of the operating system.                                                                    |
+| WEB-3  | The theme button in the header changes the theme. The browser keeps the selection after a reload.                                                                |
+| WEB-4  | The toolbar above the list shows the number of matching maps and the number of viewed maps.                                                                      |
+| WEB-5  | A click on a map card opens the player. A click on a tag, the download button or the preview button does not open it.                                            |
+| WEB-6  | The preview button on the cover plays the song preview. A second click stops it. Only one preview plays at a time.                                               |
+| WEB-7  | The preview stops when the user opens the player, leaves the page or loads a list that does not contain the map.                                                 |
+| WEB-8  | A card shows the tags that fit on one line and the number of hidden tags. A hover, a focus or a tap on the number opens a tooltip with links to the hidden tags. |
+| WEB-9  | The list shows placeholder cards while maps load. When no map matches the filter, the list shows a message.                                                      |
+| WEB-10 | On a screen of 600 px or less, the list has one column and the toolbar contains the sort control.                                                                |
+| WEB-11 | On a screen of 600 px or less, the active filters stay on one line. The user scrolls them horizontally.                                                          |
+| WEB-12 | A click on a map card opens the map dialog. The dialog has a top bar, the 3D player, a bar with the difficulties and a side panel.                               |
+| WEB-13 | The dialog copies the `!bsr` request of the map. It can add the map to the playlist, download it and install it in the game.                                     |
+| WEB-14 | The side panel shows all the tags, the map description and the actions. Long content scrolls and the actions stay visible.                                       |
+| WEB-15 | On a screen of 900 px or less, the dialog fills the screen and shows the map data below the player. The user can share the BeatSaver link of the map.            |
+| WEB-16 | On a phone in landscape orientation, the player fills the dialog. The rotation does not reload the player.                                                       |
+| WEB-17 | The dialog shows the mapper name only when the API gives it.                                                                                                     |
+| WEB-18 | The login dialog has two modes: log in and create an account. The password is hidden. A button shows it.                                                         |
+| WEB-19 | When the request fails, the login dialog shows the reason and keeps the entered values. It marks only the fields that cause the error.                           |
+| WEB-20 | The user stays logged in after a reload. This applies after a login and after a registration.                                                                    |
 
 Not in scope: the new filter controls and the favorites from the mockups. The filter keeps its current controls and behavior.
 
