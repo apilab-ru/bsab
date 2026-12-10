@@ -1,6 +1,8 @@
 .mapsList {
   flex: 1;
   overflow: auto;
+  padding-top: var(--size-toolbar);
+  scroll-padding-top: var(--size-toolbar);
 
   &::-webkit-scrollbar {
     display: none;

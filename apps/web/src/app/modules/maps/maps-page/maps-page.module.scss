@@ -1,6 +1,13 @@
 .page {
+  --size-toolbar: 48px;
+
+  position: relative;
   overflow: hidden;
   width: 100%;
   display: flex;
   flex-direction: column;
+
+  @media (max-width: 600px) {
+    --size-toolbar: 60px;
+  }
 }

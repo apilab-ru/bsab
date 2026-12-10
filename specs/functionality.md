@@ -67,7 +67,7 @@ The mockups are the visual reference:
 | WEB-1  | The application has a light theme and a dark theme. All pages and dialogs use the selected theme.                                                                |
 | WEB-2  | When the user did not select a theme, the application uses the theme of the operating system.                                                                    |
 | WEB-3  | The theme button in the header changes the theme. The browser keeps the selection after a reload.                                                                |
-| WEB-4  | The toolbar above the list shows the number of matching maps and the number of viewed maps.                                                                      |
+| WEB-4  | The toolbar above the list shows the number of matching maps and the number of viewed maps. The toolbar is transparent and the cards scroll under it.            |
 | WEB-5  | A click on a map card opens the player. A click on a tag, the download button or the preview button does not open it.                                            |
 | WEB-6  | The preview button on the cover plays the song preview. A second click stops it. Only one preview plays at a time.                                               |
 | WEB-7  | The preview stops when the user opens the player, leaves the page or loads a list that does not contain the map.                                                 |

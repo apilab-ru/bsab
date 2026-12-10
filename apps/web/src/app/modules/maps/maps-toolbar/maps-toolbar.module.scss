@@ -1,33 +1,61 @@
+// The toolbar lies over the list, so that the cards scroll under it.
 .toolbar {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
   display: flex;
   align-items: center;
   width: var(--size-content);
-  min-height: 48px;
+  height: var(--size-toolbar);
   margin: 0 auto;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 
   @media (max-width: 600px) {
-    gap: 10px;
-    min-height: 60px;
+    gap: 6px;
+  }
+}
+
+.viewed,
+.total {
+  padding: 4px 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 10px;
+  background: var(--color-popover);
+  box-shadow: 0 2px 8px #00000040;
+  line-height: 20px;
+  white-space: nowrap;
+
+  @media (max-width: 600px) {
+    padding: 4px 7px;
   }
 }
 
 .viewed {
+  overflow: hidden;
   color: var(--color-text-secondary);
   font-size: 14px;
+  text-overflow: ellipsis;
 
   @media (max-width: 600px) {
     margin-left: auto;
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 
 .total {
+  flex-shrink: 0;
   margin-left: auto;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
 
   @media (max-width: 600px) {
     margin-left: 0;
-    font-size: 14px;
+    font-size: 13px;
   }
 }
