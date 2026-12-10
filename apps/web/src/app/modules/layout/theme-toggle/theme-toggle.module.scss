@@ -1,0 +1,10 @@
+.toggle {
+  background: var(--color-hover) !important;
+  color: var(--color-text-secondary) !important;
+
+  @media (max-width: 600px) {
+    width: 40px;
+    height: 40px;
+    background: none !important;
+  }
+}

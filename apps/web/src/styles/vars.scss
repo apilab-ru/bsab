@@ -1,3 +1,8 @@
 @mixin vars() {
-  --size-content: min(calc(100vw - 200px), 1296px);
+  --size-gutter: 32px;
+  --size-content: min(calc(100vw - 2 * var(--size-gutter)), 1176px);
+
+  @media (max-width: 600px) {
+    --size-gutter: 12px;
+  }
 }

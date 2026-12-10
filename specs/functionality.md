@@ -20,10 +20,48 @@ The `maps-api` server gives a page of maps and the number of maps that match a f
 | MAPS-6 | When two requests ask for the same total at the same time, the server sends one database query.                                       |
 | MAPS-7 | When the count query fails, the server does not keep the failed result.                                                               |
 | MAPS-8 | The `web` application requests the total only when the filter values or the user change. Pagination does not request it.              |
-| MAPS-9 | The `web` application shows the list before the total is available. The footer hides the total until it is available.                 |
+| MAPS-9 | The `web` application shows the list before the total is available. The maps toolbar hides the total until it is available.           |
 
 ### Verification
 
 - Send `GET /maps/list`. Make sure that the response has no `total` field.
 - Send `GET /maps/count` two times with the same filter. Make sure that the second response comes from the cache.
 - Open the `web` application. Scroll the list. Make sure that the browser does not send a new `GET /maps/count` request.
+
+## Web appearance
+
+### Purpose
+
+The `web` application shows the maps in a card list. The user can select a light theme or a dark theme.
+
+The mockups are the visual reference:
+
+- [Dark theme](../apps/web/specs/screens/map-browser-dark.png)
+- [Light theme](../apps/web/specs/screens/map-browser-light.png)
+- [Mobile](../apps/web/specs/screens/map-browser-mobile.png)
+
+### Requirements
+
+| ID     | Requirement                                                                                                           |
+| ------ | --------------------------------------------------------------------------------------------------------------------- |
+| WEB-1  | The application has a light theme and a dark theme. All pages and dialogs use the selected theme.                     |
+| WEB-2  | When the user did not select a theme, the application uses the theme of the operating system.                         |
+| WEB-3  | The theme button in the header changes the theme. The browser keeps the selection after a reload.                     |
+| WEB-4  | The toolbar above the list shows the number of matching maps and the number of viewed maps.                           |
+| WEB-5  | A click on a map card opens the player. A click on a tag, the download button or the preview button does not open it. |
+| WEB-6  | The preview button on the cover plays the song preview. A second click stops it. Only one preview plays at a time.    |
+| WEB-7  | The preview stops when the user opens the player, leaves the page or loads a list that does not contain the map.      |
+| WEB-8  | A card shows the tags that fit on one line. The card shows the number of hidden tags.                                 |
+| WEB-9  | The list shows placeholder cards while maps load. When no map matches the filter, the list shows a message.           |
+| WEB-10 | On a screen of 600 px or less, the list has one column and the toolbar contains the sort control.                     |
+| WEB-11 | On a screen of 600 px or less, the active filters stay on one line. The user scrolls them horizontally.               |
+| WEB-12 | On a screen of 900 px or less, the map details are below the player and the dialog has a close button.                |
+
+Not in scope: the new filter controls and the favorites from the mockups. The filter keeps its current controls and behavior.
+
+### Verification
+
+- Select each theme. Make sure that the list, the profile page, the login dialog and the player dialog use it.
+- Reload the page. Make sure that the theme does not change.
+- Play the preview of one map and then of a different map. Make sure that the first preview stops.
+- Open the list and the player on a screen that is 390 px wide. Make sure that the page does not scroll horizontally.

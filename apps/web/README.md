@@ -2,7 +2,7 @@
 
 A public catalogue of **Beat Saber** custom maps. You can search and filter maps, preview them in an
 embedded player, then install or download them. Logged-in users also get "showed" tracking and
-recommendations.
+recommendations. The app has a light theme and a dark theme.
 
 App https://bsab.apilab.ru/
 Api https://api.apilab.ru/bsab/swagger#/ (https://github.com/apilab-ru/bsab)
@@ -57,10 +57,10 @@ The map list state is stored in the URL, so links can be shared:
 src/app
 ├── app.tsx                 routes + notistack SnackbarProvider
 ├── helpers/url.ts          query-string builder
-├── models/                 search/filter definitions, notification and user-config types
+├── models/                 search/filter definitions, notification, theme and user-config types
 ├── modules/
-│   ├── layout/             header (title, filter slot, login/profile) and footer (loader, counters, snackbars)
-│   ├── maps/               maps-root → maps → maps-page → maps-list / map-details / order-control / tags
+│   ├── layout/             header (title, filter slot, theme toggle, login/profile), MUI theme and footer (loader, snackbars)
+│   ├── maps/               maps-root → maps → maps-page → maps-toolbar / maps-list → map-card; map-details / order-control / tags
 │   └── user/               auth dialog (login + registration), profile page
 ├── services/               API clients (maps, users, local API) and filter → URL helper
 ├── store/                  Redux Toolkit store (main state)
@@ -74,6 +74,15 @@ src/app
 | `filter` | `values`, `orderField`, `orderDirection`, `offset`, `baseOffset` | The `filterQueryUpdater` middleware (`store/filter/middleware.ts`) pushes every filter change to the URL and dispatches `maps/load`. It also loads the next page when the scroll offset gets near the end of the list. |
 | `maps`   | `list`, `isLoading`, `openedId`, `showed`, `total`, `hasMore`    | `mapsLoadEpic` (`store/maps/epics.ts`) debounces `maps/load` by 100 ms, waits until the user is resolved, then calls the API with the user's token and `localApi`.                                                     |
 | `user`   | `user`, `config`, `loading`, `error`, `notifications`            | Thunks in `store/user/middlewares.ts`: `userLoad` (from `localStorage`), `userLogin`, `userRegistration`. `notifications` are shown as snackbars by the footer.                                                        |
+| `theme`  | `mode`                                                           | `setTheme` sets `data-theme` on `<html>` and saves the theme in `localStorage` (`bsabTheme`).                                                                                                                          |
+
+### Themes
+
+- `src/styles/theme.scss` holds the color tokens of the two themes. Components use only these CSS variables.
+- The inline script in `index.html` selects the theme before the first paint: the saved theme or the system theme.
+- `modules/layout/app-theme` gives the same colors to MUI. Change the two files together.
+- The mockups are in [specs/screens](specs/screens).
+- `src/public` holds the icons and the web manifest. The build copies them to the site root.
 
 Opening a map dispatches `mapMarkShowed`. This adds the map to `showed` locally and, if the user is
 logged in, calls `POST /maps/showed`.
@@ -99,7 +108,7 @@ Showed\*, Ranked, Recommended\*, BPM from/to, Duration from/to, Score from and B
 
 ## Dependencies
 
-- `@bsab/ui-kit`: `Filter`, `MapListItem`, `MapPlayer` (iframe viewer), `MapDifficult`, `ProgressLoader`, `Input`, tag list
+- `@bsab/ui-kit`: `Filter`, `MapPlayer` (iframe viewer), difficulty names, `ProgressLoader`, `Input`, tag list
 - `@bsab/api`: `MapDetail`, `PageResponse`, `FilterKey`, `OrderField`, `User`, …
 - `@shared`: `buildForm`, `StorePayload`, `makeCheckAction`, `hashCodeNumber`
 - MUI 5, notistack, date-fns, lodash, axios, rxjs, mobx

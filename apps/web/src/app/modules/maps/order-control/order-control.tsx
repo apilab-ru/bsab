@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 import './order-control.scss';
-import { MenuItem, Select } from '@mui/material';
+import { IconButton, MenuItem, Select } from '@mui/material';
 import { OrderDirection, type OrderField } from '@bsab/api/request/request';
 import { ORDER_FIELDS } from '../../../models/search';
 import SortIcon from '@mui/icons-material/Sort';
@@ -29,12 +29,14 @@ const OrderControl: FC<OrderControlProps> = ({
   };
 
   return (
-    <div className={'OrderControl ' + className}>
+    <div className={'OrderControl ' + (className || '')}>
+      <span className="orderLabel" id="order-field">
+        Sort by:
+      </span>
       <Select
         labelId="order-field"
         id="order-field-select"
         value={props.orderField}
-        label="Order Field"
         onChange={(event) => updateOrder(event.target.value)}
       >
         {ORDER_FIELDS.map((item) => (
@@ -43,13 +45,17 @@ const OrderControl: FC<OrderControlProps> = ({
           </MenuItem>
         ))}
       </Select>
-      <SortIcon
-        className={
-          'orderDirection' +
-          (orderDirection === OrderDirection.asc ? ' -asc' : '')
+      <IconButton
+        className="orderDirection"
+        aria-label="Change sort direction"
+        title={
+          orderDirection === OrderDirection.asc ? 'Ascending' : 'Descending'
         }
-        onClick={() => toggleDirection()}
-      />
+        data-direction={orderDirection}
+        onClick={toggleDirection}
+      >
+        <SortIcon />
+      </IconButton>
     </div>
   );
 };

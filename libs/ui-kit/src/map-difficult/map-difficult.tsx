@@ -6,13 +6,25 @@ export interface MapDifficultProps {
   className?: string;
 }
 
-const DIFFICULT_MAP: Record<string, string> = {
+export const DIFFICULT_MAP: Record<string, string> = {
   easy: 'Easy',
   expert: 'Expert',
   expertPlus: 'Expert+',
   hard: 'Hard',
   normal: 'Normal',
 };
+
+/**
+ * Keeps the first item of each difficulty.
+ */
+export function getUniqDifficulties(
+  details: MapDiffiDetail[]
+): MapDiffiDetail[] {
+  return details.filter(
+    (it, index) =>
+      index === details.findIndex((orig) => orig.difficulty === it.difficulty)
+  );
+}
 
 export function MapDifficult({ details, className }: MapDifficultProps) {
   const round = (nps: number) => Math.round(nps * 100) / 100;
@@ -23,10 +35,7 @@ export function MapDifficult({ details, className }: MapDifficultProps) {
     return null;
   }
 
-  const uniqList = details.filter(
-    (it, index) =>
-      index === details.findIndex((orig) => orig.difficulty === it.difficulty)
-  );
+  const uniqList = getUniqDifficulties(details);
 
   return (
     <div className={'difficultRoot ' + className}>

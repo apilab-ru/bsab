@@ -17,7 +17,11 @@
         "polyfills": "apps/web/src/polyfills.ts",
         "tsConfig": "apps/web/tsconfig.app.json",
         "assets": [
-          "apps/web/src/favicon.ico",
+          {
+            "glob": "**/*",
+            "input": "apps/web/src/public",
+            "output": "/"
+          },
           "apps/web/src/assets",
           "apps/web/src/.htaccess"
         ],

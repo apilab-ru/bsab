@@ -1,0 +1,45 @@
+.difficulties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.difficulty {
+  box-sizing: border-box;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+
+  @media (max-width: 600px) {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  &[data-difficulty='easy'] {
+    background: var(--color-difficulty-easy);
+  }
+
+  &[data-difficulty='normal'] {
+    border-color: var(--color-tag-border);
+    background: var(--color-difficulty-normal);
+    color: var(--color-text);
+  }
+
+  &[data-difficulty='hard'] {
+    background: var(--color-difficulty-hard);
+  }
+
+  &[data-difficulty='expert'] {
+    background: var(--color-difficulty-expert);
+  }
+
+  &[data-difficulty='expertPlus'] {
+    background: var(--color-difficulty-expert-plus);
+  }
+}

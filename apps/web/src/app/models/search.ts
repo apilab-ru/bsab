@@ -5,7 +5,7 @@ import { TAGS_LIST } from '@bsab/ui-kit/filter/models/tags';
 
 export const ORDER_FIELDS = [
    {
-      name: 'Date Create',
+      name: 'Date added',
       key: 'createdAt',
    },
    {

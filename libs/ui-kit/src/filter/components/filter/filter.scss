@@ -8,13 +8,15 @@
     font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.5;
-    color: #303030;
-    background-color: #fff;
+    color: var(--color-input-text, #303030);
+    background-color: var(--color-input, #fff);
     background-clip: padding-box;
-    border: 1px solid #222;
+    border: 1px solid var(--color-input-border, #222);
     appearance: none;
     border-radius: 0.25rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    // A click opens the filter menu.
+    cursor: pointer;
 
     &.-text {
       width: 250px;

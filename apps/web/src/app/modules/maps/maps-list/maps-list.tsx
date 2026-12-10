@@ -1,38 +1,64 @@
 import { type FC, useEffect, useRef } from 'react';
 import styles from './maps-list.module.scss';
 
-import chunk from 'lodash/chunk';
 import debounce from 'lodash/debounce';
-import { MapListItem } from '@bsab/ui-kit/map-list-item';
-import Tags from '../tags/tags';
 import { type MapDetail } from '@bsab/api/map/map-detail';
-import { Skeleton } from '@mui/material';
+import { useIsMobile } from '../../../helpers/use-is-mobile';
+import MapCard from '../map-card/map-card';
+import MapCardSkeleton from '../map-card-skeleton/map-card-skeleton';
 
 interface MapsListProps {
   list: MapDetail[];
   showed: string[];
+  isLoading: boolean;
+  playingId: string | null;
   handleClick: (itemId: string) => void;
+  togglePreview: (item: MapDetail) => void;
   changeOffset: (item: number) => void;
   offset?: number;
 }
 
-const oneRowHeight = 130;
-const preloadList = new Array(6)
-  .fill(null)
-  .map((i, index) => 'preload_' + index);
+const FIRST_LOAD_SKELETONS = 12;
+const NEXT_LOAD_SKELETONS = 4;
+
+/**
+ * Calculates the number of the first visible map. Uses the average row height, because long content makes a card higher.
+ */
+function getCurrentItem(scroller: HTMLElement, listLength: number): number {
+  const grid = scroller.firstElementChild;
+  const firstCard = grid?.children[0] as HTMLElement | undefined;
+  const lastCard = grid?.children[listLength - 1] as HTMLElement | undefined;
+
+  if (!grid || !firstCard || !lastCard) return 1;
+
+  const { gridTemplateColumns, rowGap } = getComputedStyle(grid);
+  const columnCount = gridTemplateColumns.split(' ').length;
+  const rowCount = Math.ceil(listLength / columnCount);
+  const listHeight =
+    lastCard.offsetTop + lastCard.offsetHeight - firstCard.offsetTop;
+  const rowHeight = (listHeight + parseFloat(rowGap)) / rowCount;
+
+  return Math.ceil(scroller.scrollTop / rowHeight) * columnCount + 1;
+}
 
 const MapsList: FC<MapsListProps> = ({
   list,
   handleClick,
+  togglePreview,
   showed,
+  isLoading,
+  playingId,
   changeOffset,
   offset,
 }) => {
-  const rows = chunk(list, 2);
-
+  const isMobile = useIsMobile();
   const listInnerRef = useRef<HTMLDivElement>(null);
-  const updateOffset = debounce((scrollTop: number) => {
-    const currentItem = Math.ceil(scrollTop / oneRowHeight) * 2 + 1;
+  const skeletonCount = list.length
+    ? NEXT_LOAD_SKELETONS
+    : FIRST_LOAD_SKELETONS;
+
+  const updateOffset = debounce((scroller: HTMLElement) => {
+    const currentItem = getCurrentItem(scroller, list.length);
 
     if (offset !== currentItem) {
       changeOffset(currentItem);
@@ -48,37 +74,31 @@ const MapsList: FC<MapsListProps> = ({
   return (
     <div
       className={styles.mapsList}
-      onScroll={(event) => updateOffset(event.currentTarget.scrollTop)}
+      onScroll={(event) => updateOffset(event.currentTarget)}
       ref={listInnerRef}
     >
-      <div className={styles.container}>
-        {!list?.length &&
-          preloadList.map((id) => (
-            <div className={styles.row + ' js-row'} key={id}>
-              <Skeleton width="100%" height={120} />
-              <Skeleton width="100%" height={120} />
-            </div>
-          ))}
-
-        {rows.map((row) => (
-          <div className={styles.row + ' js-row'} key={row[0].id}>
-            {row.map((item) => (
-              <MapListItem
-                className={
-                  styles.item +
-                  ' ' +
-                  (showed.includes(item.id) ? styles.itemShowed : '')
-                }
-                item={item}
-                key={item.id}
-                click={() => handleClick(item.id)}
-              >
-                {!item.tags?.length ? '' : <Tags tags={item.tags} />}
-              </MapListItem>
-            ))}
-          </div>
+      <div className={styles.grid}>
+        {list.map((item) => (
+          <MapCard
+            item={item}
+            key={item.id}
+            isShowed={showed.includes(item.id)}
+            isMobile={isMobile}
+            isPlaying={playingId === item.id}
+            onOpen={() => handleClick(item.id)}
+            onTogglePreview={() => togglePreview(item)}
+          />
         ))}
+
+        {isLoading &&
+          Array.from({ length: skeletonCount }, (_, index) => (
+            <MapCardSkeleton key={'skeleton_' + index} />
+          ))}
       </div>
+
+      {!isLoading && !list.length && (
+        <p className={styles.empty}>No maps match the filter.</p>
+      )}
     </div>
   );
 };

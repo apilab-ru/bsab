@@ -4,6 +4,7 @@ import { filterQueryUpdater } from './filter/middleware';
 import { createEpicMiddleware } from 'redux-observable';
 import { mapsCountEpic, mapsLoadEpic } from './maps/epics';
 import { mapsReducer, type MapsState } from './maps/store';
+import { themeReducer, type ThemeState } from './theme/store';
 import { userReducer, type UserState } from './user/store';
 import thunkMiddleware from 'redux-thunk';
 
@@ -16,6 +17,7 @@ declare module 'react-redux' {
 export interface RootState {
    filter: FilterState;
    maps: MapsState;
+   theme: ThemeState;
    user: UserState;
 }
 
@@ -23,6 +25,7 @@ export const AppStore = configureStore({
    reducer: {
       filter: filterReducer,
       maps: mapsReducer,
+      theme: themeReducer,
       user: userReducer,
    },
    middleware: [thunkMiddleware, filterQueryUpdater, epicMiddleware],

@@ -12,20 +12,3 @@
   position: absolute;
   bottom: 0;
 }
-
-.counter {
-  background: var(--color-secondary-inverted);
-  margin-bottom: 12px;
-  padding: 8px;
-  border-radius: 8px;
-
-  &.isRight {
-    margin-left: auto;
-    margin-right: 12px;
-  }
-
-  &.isLeft {
-    margin-left: 12px;
-    margin-right: auto;
-  }
-}

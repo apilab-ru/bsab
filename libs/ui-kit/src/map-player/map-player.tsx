@@ -1,5 +1,6 @@
 import { type FC, type ReactNode } from 'react';
-import { Dialog } from '@mui/material';
+import { Dialog, IconButton } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 import './map-player.scss';
 
 const player = 'https://skystudioapps.com/bs-viewer/?noProxy=true&url=';
@@ -37,7 +38,19 @@ export const MapPlayer: FC<MapPlayerProps> = ({
   };
 
   return (
-    <Dialog onClose={handleClose} open={isOpened} maxWidth={false}>
+    <Dialog
+      classes={{ paper: 'mapPlayerPaper' }}
+      onClose={handleClose}
+      open={isOpened}
+      maxWidth={false}
+    >
+      <IconButton
+        className="mapPlayerClose"
+        aria-label="Close"
+        onClick={handleClose}
+      >
+        <CloseIcon />
+      </IconButton>
       <div className="mapPlayerContent">
         <iframe
           className="mapPlayerFrame"

@@ -1,21 +1,44 @@
 .tags {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  row-gap: 4px;
-  column-gap: 4px;
-  font-size: 14px;
+  gap: 6px;
+
+  &[data-single-line='true'] {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+}
+
+.tag,
+.more {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid var(--color-tag-border);
+  border-radius: 10px;
+  background: var(--color-tag);
+  color: var(--color-text-secondary);
+  font-size: 12px;
   font-weight: 500;
+  line-height: 18px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .tag {
-  text-decoration: none;
-  color: var(--color-primary);
-
-  &:after {
-    content: ',';
+  &:hover {
+    border-color: var(--color-primary-light);
   }
 
-  &:last-of-type:after {
-    display: none;
+  // Keep the size of a tag that does not fit, so that it can be measured again.
+  &[data-hidden='true'] {
+    position: absolute;
+    visibility: hidden;
   }
+}
+
+.more {
+  color: var(--color-link);
 }

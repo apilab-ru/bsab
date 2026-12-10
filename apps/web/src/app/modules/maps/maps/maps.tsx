@@ -16,10 +16,12 @@ import { resetShowed } from '../../../store/maps/store';
 import { type AnyAction } from '@reduxjs/toolkit';
 import { Filter } from '@bsab/ui-kit/filter';
 import { FILTER_ITEMS } from '../../../models/search';
+import { useIsMobile } from '../../../helpers/use-is-mobile';
 
 export function Maps() {
   const dispatch = useDispatch();
   const filterItems = FILTER_ITEMS;
+  const isMobile = useIsMobile();
   const { values, orderField, orderDirection } = useSelector<
     RootState,
     FilterState
@@ -30,6 +32,19 @@ export function Maps() {
     dispatch(resetShowed());
     dispatch(action);
   }
+
+  const orderControl = (
+    <OrderControl
+      orderField={orderField}
+      orderDirection={orderDirection}
+      orderFieldChange={(orderField) =>
+        dispatch(filterSet({ orderField, offset: 0 }))
+      }
+      orderDirectionChange={(orderDirection) =>
+        dispatch(filterSet({ orderDirection, offset: 0 }))
+      }
+    />
+  );
 
   return (
     <>
@@ -42,19 +57,10 @@ export function Maps() {
           onDeleteValue={(index) => updateFilter(remove(index))}
           onAddValue={(value) => updateFilter(add(value))}
         />
-        <OrderControl
-          orderField={orderField}
-          orderDirection={orderDirection}
-          orderFieldChange={(orderField) =>
-            dispatch(filterSet({ orderField, offset: 0 }))
-          }
-          orderDirectionChange={(orderDirection) =>
-            dispatch(filterSet({ orderDirection, offset: 0 }))
-          }
-        />
+        {!isMobile && orderControl}
       </Header>
       <div className={styles.appContent}>
-        <MapsPage />
+        <MapsPage orderControl={isMobile && orderControl} />
       </div>
     </>
   );

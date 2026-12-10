@@ -1,21 +1,29 @@
-@import 'libs/ui-kit/src/theme/colors';
+@import './styles/theme';
 @import './styles/vars';
 
 html {
   height: 100vh;
+
+  @include baseTheme();
+  @include lightTheme();
+  @include vars();
+
+  &[data-theme='dark'] {
+    @include darkTheme();
+  }
 }
 
 body {
   margin: 0;
   height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  // Keeps the end of the list above the browser toolbar on a phone.
+  height: 100dvh;
+  font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Roboto', 'Helvetica Neue', sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @include materialUiColors();
-  @include vars();
 }
 
 #root {

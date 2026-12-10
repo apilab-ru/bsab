@@ -1,37 +1,121 @@
 .header {
-  background: var(--color-primary);
-  color: var(--color-primary-inverted);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  padding: 8px 16px;
-  box-shadow: 0 3px 5px -1px #0003, 0 6px 10px #00000024, 0 1px 18px #0000001f;
+  gap: 20px;
   box-sizing: border-box;
-  min-height: 56px;
+  min-height: 67px;
+  padding: 10px var(--size-gutter);
+  background: var(--color-header);
+  border-bottom: 1px solid var(--color-header-border);
+
+  @media (max-width: 1100px) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    padding-bottom: 12px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  @media (max-width: 600px) {
+    gap: 8px;
+    font-size: 18px;
+  }
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+
+  @media (max-width: 600px) {
+    width: 32px;
+    height: 32px;
+  }
 }
 
 .content {
-  width: var(--size-content);
-  margin: 0 auto;
-  text-align: left;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+
+  &:empty {
+    display: none;
+  }
+
+  @media (max-width: 1100px) {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+    order: 1;
+  }
+}
+
+.actions {
   display: flex;
   align-items: center;
+  gap: 12px;
+  margin-left: auto;
 }
 
-.row {
-  flex: 1;
+.login,
+.profile {
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 18px !important;
+  border: 1px solid var(--color-primary-light) !important;
+  border-radius: 10px !important;
+  color: var(--color-text) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+
+  @media (max-width: 600px) {
+    width: 40px;
+    min-width: 0 !important;
+    height: 40px;
+    padding: 0 !important;
+    border-color: transparent !important;
+  }
 }
 
-.title {
-  color: #fff;
-  text-decoration: none;
+.login {
+  gap: 8px;
 }
 
 .profile {
-  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
 
-  &Active {
-    text-decoration: none;
-    color: #fff;
+  &:hover,
+  &[aria-current='page'] {
+    background: var(--color-hover);
+  }
+}
+
+.actionLabel {
+  overflow: hidden;
+  max-width: 160px;
+  text-overflow: ellipsis;
+
+  @media (max-width: 600px) {
+    display: none;
   }
 }

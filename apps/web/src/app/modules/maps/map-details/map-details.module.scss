@@ -1,7 +1,14 @@
 .mapDetails {
   padding: 14px;
   width: 350px;
-  background: var(--color-background);
+
+  @media (max-width: 900px) {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .pre {
@@ -17,6 +24,11 @@
 .description {
   max-height: 220px;
   overflow: auto;
+
+  // The description is HTML from the API, so its links have no class.
+  a {
+    color: var(--color-link);
+  }
 }
 
 .rows {

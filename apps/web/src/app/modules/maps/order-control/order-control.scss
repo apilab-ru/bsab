@@ -1,27 +1,62 @@
 .OrderControl {
   display: flex;
   align-items: center;
-  color: var(--color-primary-inverted);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+
+  @media (max-width: 600px) {
+    border: 1px solid var(--color-input-border);
+    border-radius: 10px;
+    background: var(--color-input);
+  }
+
+  .orderLabel {
+    margin-right: 12px;
+
+    @media (max-width: 600px) {
+      display: none;
+    }
+  }
 
   .MuiOutlinedInput-root {
+    border-radius: 10px;
+    background: var(--color-input);
+    color: var(--color-text);
     line-height: 1em;
-    color: var(--color-primary-inverted);
+  }
+
+  .MuiOutlinedInput-notchedOutline {
+    border-color: var(--color-input-border);
+
+    @media (max-width: 600px) {
+      border: 0;
+    }
   }
 
   .MuiSelect-select {
-    padding: 10px 32px 10px 12px;
+    padding: 11px 36px 11px 14px;
     min-height: 0 !important;
+
+    @media (max-width: 600px) {
+      padding-left: 4px;
+      font-size: 14px;
+    }
   }
 
-  .MuiSvgIcon-root {
-    color: var(--color-primary-inverted);
+  .MuiSelect-icon {
+    color: var(--color-link);
   }
 
   .orderDirection {
-    margin-left: 6px;
-    cursor: pointer;
+    margin-left: 12px;
+    color: var(--color-text-secondary);
 
-    &.-asc {
+    @media (max-width: 600px) {
+      order: -1;
+      margin-left: 0;
+    }
+
+    &[data-direction='asc'] {
       transform: rotate(180deg);
     }
   }

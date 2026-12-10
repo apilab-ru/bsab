@@ -1,8 +1,38 @@
 .mapPlayerFrame {
   width: 1280px;
   height: 720px;
+  border: 0;
+
+  @media (max-width: 900px) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .mapPlayerContent {
   display: flex;
+
+  @media (max-width: 900px) {
+    display: block;
+  }
+}
+
+.mapPlayerPaper {
+  @media (max-width: 900px) {
+    width: calc(100% - 24px);
+    max-width: none !important;
+    max-height: calc(100% - 24px) !important;
+    margin: 12px !important;
+  }
+}
+
+.mapPlayerClose {
+  display: none !important;
+
+  @media (max-width: 900px) {
+    display: flex !important;
+    margin-left: auto !important;
+  }
 }

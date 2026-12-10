@@ -1,4 +1,5 @@
 .mapsList {
+  flex: 1;
   overflow: auto;
 
   &::-webkit-scrollbar {
@@ -6,23 +7,25 @@
   }
 }
 
-.row {
-  display: flex;
-  column-gap: 10px;
-  margin-bottom: 10px;
-}
-
-.container {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
   width: var(--size-content);
-  margin: 4px auto;
+  margin: 0 auto;
+  padding-bottom: 24px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    row-gap: 10px;
+  }
 }
 
-.item {
-  cursor: pointer;
-  flex: 1;
-
-  &Showed {
-    opacity: 0.5;
-    background: var(--color-secondary-opposite) !important;
-  }
+.empty {
+  margin: 48px 0;
+  color: var(--color-text-secondary);
+  text-align: center;
 }
