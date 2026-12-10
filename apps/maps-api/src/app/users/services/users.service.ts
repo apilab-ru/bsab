@@ -54,26 +54,29 @@ export class UsersService {
       return this.repositoryArtists.save(entityList);
    }
 
-   async registration(params: UserRegParams): Promise<User> {
-      if (!params.email || !params.password) {
+   async registration({ name, email, password }: UserRegParams): Promise<User> {
+      if (!email || !password) {
          throw new Error('notFillData');
       }
 
       return this.repositoryUser
          .findOneBy({
-            email: params.email,
+            email,
          })
          .then((user) => {
             if (user) {
                throw new Error('userAlreadyExisted');
             }
 
+            // Do not save other fields of the request. An `id` would overwrite an existing user.
             return this.repositoryUser.save({
-               ...params,
-               password: this.passwordHash(params.password),
+               name,
+               email,
+               password: this.passwordHash(password),
                token: this.generateToken(),
             });
-         });
+         })
+         .then((user) => this.toUser(user));
    }
 
    async login({ email, password }: UserAuthParams): Promise<User> {
@@ -99,11 +102,14 @@ export class UsersService {
 
             return this.repositoryUser.save(user);
          })
-         .then((user) => {
-            delete user.password;
+         .then((user) => this.toUser(user));
+   }
 
-            return user;
-         });
+   /**
+    * Returns the public fields of a user. The password hash must not leave the server.
+    */
+   private toUser({ id, name, email, token }: UserEntity): User {
+      return { id, name, email, token };
    }
 
    private passwordHash(password: string): string {
