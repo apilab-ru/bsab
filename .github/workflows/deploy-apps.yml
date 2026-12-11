@@ -78,8 +78,9 @@ jobs:
           output="dist/apps/$PROJECT"
           if [ "$PROJECT" = maps-api ]; then
             test -s "$output/main.js"
-            npm prune --omit=dev --ignore-scripts --no-audit --no-fund
-            mv node_modules "$output/"
+            # Use the workspace lockfile to resolve the API's generated manifest.
+            cp package-lock.json "$output/"
+            npm --prefix "$output" install --omit=dev --ignore-scripts --no-audit --no-fund
             tar --exclude='./assets/cert' -czf "$RUNNER_TEMP/release.tar.gz" -C "$output" .
           else
             test -s "$output/index.html"
