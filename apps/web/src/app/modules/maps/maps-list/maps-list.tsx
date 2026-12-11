@@ -14,7 +14,9 @@ interface MapsListProps {
   playingId: string | null;
   handleClick: (itemId: string) => void;
   togglePreview: (item: MapDetail) => void;
-  changeOffset: (item: number) => void;
+  /** Receives the index of the first visible map in the list. */
+  changeVisibleIndex: (index: number) => void;
+  /** The position is undefined after the list starts again from the first map. */
   offset?: number;
 }
 
@@ -22,23 +24,27 @@ const FIRST_LOAD_SKELETONS = 12;
 const NEXT_LOAD_SKELETONS = 4;
 
 /**
- * Calculates the number of the first visible map. Uses the average row height, because long content makes a card higher.
+ * Returns the index of the first map that the user sees. A card counts when at least half of it is below the toolbar.
  */
-function getCurrentItem(scroller: HTMLElement, listLength: number): number {
-  const grid = scroller.firstElementChild;
-  const firstCard = grid?.children[0] as HTMLElement | undefined;
-  const lastCard = grid?.children[listLength - 1] as HTMLElement | undefined;
+function getFirstVisibleIndex(
+  scroller: HTMLElement,
+  listLength: number
+): number {
+  const cards = Array.from(scroller.firstElementChild?.children || []).slice(
+    0,
+    listLength
+  );
+  const visibleTop =
+    scroller.getBoundingClientRect().top +
+    parseFloat(getComputedStyle(scroller).paddingTop);
 
-  if (!grid || !firstCard || !lastCard) return 1;
+  const index = cards.findIndex((card) => {
+    const { top, height } = card.getBoundingClientRect();
 
-  const { gridTemplateColumns, rowGap } = getComputedStyle(grid);
-  const columnCount = gridTemplateColumns.split(' ').length;
-  const rowCount = Math.ceil(listLength / columnCount);
-  const listHeight =
-    lastCard.offsetTop + lastCard.offsetHeight - firstCard.offsetTop;
-  const rowHeight = (listHeight + parseFloat(rowGap)) / rowCount;
+    return top + height / 2 >= visibleTop;
+  });
 
-  return Math.ceil(scroller.scrollTop / rowHeight) * columnCount + 1;
+  return index === -1 ? Math.max(cards.length - 1, 0) : index;
 }
 
 const MapsList: FC<MapsListProps> = ({
@@ -48,7 +54,7 @@ const MapsList: FC<MapsListProps> = ({
   showed,
   isLoading,
   playingId,
-  changeOffset,
+  changeVisibleIndex,
   offset,
 }) => {
   const isMobile = useIsMobile();
@@ -58,18 +64,14 @@ const MapsList: FC<MapsListProps> = ({
     : FIRST_LOAD_SKELETONS;
 
   const updateOffset = debounce((scroller: HTMLElement) => {
-    const currentItem = getCurrentItem(scroller, list.length);
-
-    if (offset !== currentItem) {
-      changeOffset(currentItem);
-    }
+    changeVisibleIndex(getFirstVisibleIndex(scroller, list.length));
   }, 15);
 
   useEffect(() => {
-    if (offset === 0 && listInnerRef.current) {
+    if (offset === undefined && listInnerRef.current) {
       listInnerRef.current.scrollTop = 0;
     }
-  });
+  }, [offset]);
 
   return (
     <div

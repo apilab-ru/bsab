@@ -48,8 +48,10 @@ const MapsPage: FC<MapsPageProps> = ({ orderControl }) => {
     dispatch(mapMarkShowed(id));
   };
 
-  const changeOffset = (item: number) => {
-    dispatch(setOffset(item + baseOffset));
+  const changeVisibleIndex = (index: number) => {
+    const nextOffset = baseOffset + index;
+
+    if (nextOffset !== offset) dispatch(setOffset(nextOffset));
   };
 
   return (
@@ -64,7 +66,7 @@ const MapsPage: FC<MapsPageProps> = ({ orderControl }) => {
         handleClick={(id) => openMap(id)}
         togglePreview={(item) => toggle(item.id, item.soundURL)}
         offset={offset}
-        changeOffset={changeOffset}
+        changeVisibleIndex={changeVisibleIndex}
       />
 
       {openedItem && <MapDialog item={openedItem} onClose={closeMap} />}

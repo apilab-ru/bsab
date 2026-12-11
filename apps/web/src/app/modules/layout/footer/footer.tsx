@@ -5,10 +5,11 @@ import { type RootState } from '../../../store/store';
 import { removeNotifications, type UserState } from '../../../store/user/store';
 import { useAppDispatch } from '../../../store';
 import { type MapsState } from '../../../store/maps/store';
+import NotificationActions from '../notification-actions/notification-actions';
 import ProgressLoader from '@bsab/ui-kit/progress-loader/progress-loader';
 
 export function Footer() {
-  const { enqueueSnackbar } = useSnackbar();
+  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
   const dispatch = useAppDispatch();
   const { notifications } = useSelector<RootState, UserState>(
     (state) => state.user
@@ -18,10 +19,13 @@ export function Footer() {
   );
 
   if (notifications.length) {
-    notifications.forEach((notification) => {
+    notifications.forEach(({ link, ...notification }) => {
       enqueueSnackbar({
         ...notification,
         variant: notification.type,
+        action: (key) => (
+          <NotificationActions link={link} onClose={() => closeSnackbar(key)} />
+        ),
       });
     });
 

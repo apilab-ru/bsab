@@ -60,7 +60,13 @@ export const filterQueryUpdater: Middleware<RootState> =
 
          location.hash = offset ? '#' + offset : '';
 
-         if (!isLoading && hasMore && offset + LOAD_NEXT_OFFSET > list.length) {
+         const visibleIndex = offset - baseOffset;
+
+         if (
+            !isLoading &&
+            hasMore &&
+            visibleIndex + LOAD_NEXT_OFFSET > list.length
+         ) {
             store.dispatch(
                load({
                   values,

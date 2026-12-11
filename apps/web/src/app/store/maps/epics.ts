@@ -64,7 +64,8 @@ export function mapsLoadEpic(
 
          return setList({
             list,
-            isMerge: payload.offset! > 1,
+            // The first page replaces the list. The next pages add maps to it.
+            isMerge: (payload.offset || 0) !== state.value.filter.baseOffset,
             strategy: payload.strategy,
             ...params,
          });

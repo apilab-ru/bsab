@@ -7,6 +7,8 @@ import { useAppDispatch } from './store';
 import { userLoad } from './store/user/middlewares';
 import { type SnackbarOrigin, SnackbarProvider } from 'notistack';
 
+const NOTIFICATION_DURATION_MS = 15000;
+
 function App() {
   const dispatch = useAppDispatch();
   dispatch(userLoad());
@@ -19,7 +21,7 @@ function App() {
   return (
     <SnackbarProvider
       maxSnack={3}
-      autoHideDuration={5000}
+      autoHideDuration={NOTIFICATION_DURATION_MS}
       anchorOrigin={position}
     >
       <div className="app">

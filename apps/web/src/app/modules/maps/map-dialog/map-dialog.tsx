@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import axios from 'axios';
 import styles from './map-dialog.module.scss';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackIosNew';
@@ -17,6 +18,7 @@ import { format, parseISO } from 'date-fns';
 import { type MapDetail } from '@bsab/api/map/map-detail';
 import { formatDuration } from '@bsab/ui-kit/date-utils/duration';
 import { MapPlayerFrame } from '@bsab/ui-kit/map-player';
+import { waitAppLaunch } from '../../../helpers/wait-app-launch';
 import { type NotificationParam } from '../../../models/notification';
 import { localApiService } from '../../../services/local-api.service';
 import { useAppDispatch } from '../../../store';
@@ -34,6 +36,9 @@ interface MapDialogProps {
 const COMPACT_QUERY =
   '(max-width: 900px), (max-height: 500px) and (orientation: landscape)';
 const BEAT_SAVER_MAP_URL = 'https://beatsaver.com/maps/';
+const BS_MANAGER_URL = 'https://github.com/Zagrios/bs-manager';
+const LOCAL_API_URL =
+  'https://github.com/apilab-ru/bsab/tree/master/apps/local-api';
 
 /**
  * Shows the 3D player of a map with the map data and the actions.
@@ -74,11 +79,41 @@ const MapDialog: FC<MapDialogProps> = ({ item, onClose }) => {
     }
   };
 
-  const addToPlaylist = () =>
-    localApiService
-      .addSongToPlaylist(item.id)
-      .then(() => notify('Added to the playlist', 'success'))
-      .catch(() => notify('Cannot add to the playlist', 'error'));
+  const addToPlaylist = async () => {
+    try {
+      await localApiService.addSongToPlaylist(item.id);
+      notify('Added to the playlist', 'success');
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response) {
+        notify('Cannot add to the playlist', 'error');
+
+        return;
+      }
+
+      // The local application did not answer.
+      dispatch(
+        addNotification({
+          message:
+            'Cannot add to the playlist. You need to install and start the BSAB Local app.',
+          type: 'error',
+          link: { url: LOCAL_API_URL, label: 'Get BSAB Local' },
+        })
+      );
+    }
+  };
+
+  const checkInstall = async () => {
+    if (await waitAppLaunch()) return;
+
+    dispatch(
+      addNotification({
+        message:
+          'No app opened to install the map. Install BS Manager and turn on OneClick installations in its settings.',
+        type: 'warning',
+        link: { url: BS_MANAGER_URL, label: 'Get BS Manager' },
+      })
+    );
+  };
 
   const requestInfo = (
     <div className={styles.facts}>
@@ -136,6 +171,7 @@ const MapDialog: FC<MapDialogProps> = ({ item, onClose }) => {
       <a
         className={styles.action + ' ' + styles.install}
         href={'beatsaver://' + item.id}
+        onClick={checkInstall}
       >
         <BoltIcon fontSize="small" />
         Install in game

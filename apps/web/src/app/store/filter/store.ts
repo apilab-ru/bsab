@@ -10,11 +10,21 @@ export const FILER_INIT_STATE = {
    values: [] as SearchValue[],
    orderField: OrderField.createdAt,
    orderDirection: OrderDirection.desc,
+   /** The number of maps before the first visible map. It is undefined until the user scrolls. */
    offset: undefined as number | undefined,
+   /** The number of maps before the first loaded map. */
    baseOffset: 0,
 };
 
 export type FilterState = typeof FILER_INIT_STATE;
+
+/**
+ * Starts the list again from the first map.
+ */
+function resetOffset(state: FilterState): void {
+   state.offset = undefined;
+   state.baseOffset = 0;
+}
 
 export const filterSlice = createSlice({
    name: 'filter',
@@ -22,18 +32,19 @@ export const filterSlice = createSlice({
    reducers: {
       add: (state, { payload }: StorePayload<SearchValue>) => {
          state.values.push(payload);
-         state.offset = 0;
+         resetOffset(state);
       },
 
       remove: (state, { payload }: StorePayload<number>) => {
          state.values.splice(payload, 1);
-         state.offset = 0;
+         resetOffset(state);
       },
 
       filterSetFromLocation: (
          state,
          { payload }: StorePayload<Partial<FilterState>>
       ) => {
+         resetOffset(state);
          state.baseOffset = payload.offset || 0;
 
          Object.entries(payload).forEach(([key, value]) => {
@@ -43,6 +54,8 @@ export const filterSlice = createSlice({
       },
 
       filterSet: (state, { payload }: StorePayload<Partial<FilterState>>) => {
+         resetOffset(state);
+
          Object.entries(payload).forEach(([key, value]) => {
             // @ts-expect-error -- dynamic key assignment on the store state
             state[key] = value;

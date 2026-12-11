@@ -37,11 +37,9 @@ export function Maps() {
     <OrderControl
       orderField={orderField}
       orderDirection={orderDirection}
-      orderFieldChange={(orderField) =>
-        dispatch(filterSet({ orderField, offset: 0 }))
-      }
+      orderFieldChange={(orderField) => dispatch(filterSet({ orderField }))}
       orderDirectionChange={(orderDirection) =>
-        dispatch(filterSet({ orderDirection, offset: 0 }))
+        dispatch(filterSet({ orderDirection }))
       }
     />
   );
