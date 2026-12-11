@@ -1,0 +1,15 @@
+.buttons {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    gap: 8px;
+  }
+}

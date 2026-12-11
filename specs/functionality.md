@@ -59,6 +59,8 @@ The mockups are the visual reference:
 - [Map dialog](../apps/web/specs/screens/map-dialog-dark.png)
 - [Map dialog on mobile](../apps/web/specs/screens/map-dialog-mobile.png)
 - [Login dialog](../apps/web/specs/screens/login-dialog-dark.png)
+- [Search](../apps/web/specs/screens/filter-search-dark.png)
+- [Filters](../apps/web/specs/screens/filter-tags-dark.png)
 
 ### Requirements
 
@@ -89,12 +91,29 @@ The mockups are the visual reference:
 | WEB-23 | The install button opens a `beatsaver://` link. When no application opens in 2 seconds, a message tells the user to install BS Manager and to turn on its OneClick installations. The message has a link to BS Manager. |
 | WEB-24 | Each notification has a button that hides it. It also closes automatically after 15 seconds.                                                                                                                            |
 | WEB-25 | When the playlist button gets no answer from the `local-api` application, the error tells the user to install and start it. The error has a link to the application.                                                    |
+| WEB-26 | The text search and the tag filter are separate. The search field in the header contains only the text. The toolbar contains the filter buttons and the active filters.                                                 |
+| WEB-27 | When the user types in the search field, a list opens. The first item searches the text in titles and descriptions. The other items are the tags that match the text.                                                   |
+| WEB-28 | In the search list, the arrow keys select an item, Enter applies it and Esc closes the list. The `/` key moves the focus to the search field.                                                                           |
+| WEB-29 | The selection of a tag in the search list adds a tag filter. It does not change the active text search.                                                                                                                 |
+| WEB-30 | The toolbar has the filter buttons Tags, NPS, BPM, Duration, Score, Date added and More. Each button opens a popover and shows the number of its active filters.                                                        |
+| WEB-31 | In the Tags popover, the first click on a tag includes it, the second click excludes it and the third click clears it. A map must have all the included tags and none of the excluded tags.                             |
+| WEB-32 | A change in a popover applies automatically 500 ms after the last change. Thus, quick changes send one list request and one count request. The popover does not show the number of matches.                             |
+| WEB-33 | Each active filter has a button that removes it. The Clear all button removes all the filters. It does not remove the text search.                                                                                      |
+| WEB-34 | The Viewed and Recommended filters are available only to a logged-in user.                                                                                                                                              |
+| WEB-35 | On a screen of 600 px or less, the filter buttons stay on one line. The user scrolls them horizontally.                                                                                                                 |
 
-Not in scope: the new filter controls and the favorites from the mockups. The filter keeps its current controls and behavior.
+Not in scope: these items from the mockups.
+
+- The favorites.
+- The search in artists and mappers.
+- The switch between all tags and any tag.
+- The button with the number of matches in the popover.
 
 ### Verification
 
 - Select each theme. Make sure that the list, the profile page, the login dialog and the player dialog use it.
 - Reload the page. Make sure that the theme does not change.
 - Play the preview of one map and then of a different map. Make sure that the first preview stops.
+- Click three tags quickly. Make sure that the browser sends one `GET /maps/list` request.
+- Search a text that contains `&`. Reload the page. Make sure that the search does not change.
 - Open the list and the player on a screen that is 390 px wide. Make sure that the page does not scroll horizontally.

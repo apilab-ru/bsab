@@ -1,5 +1,5 @@
 .page {
-  --size-toolbar: 48px;
+  --size-toolbar: 72px;
 
   position: relative;
   overflow: hidden;
@@ -8,6 +8,14 @@
   flex-direction: column;
 
   @media (max-width: 600px) {
-    --size-toolbar: 60px;
+    --size-toolbar: 108px;
+  }
+
+  &[data-has-chips='true'] {
+    --size-toolbar: 120px;
+
+    @media (max-width: 600px) {
+      --size-toolbar: 152px;
+    }
   }
 }

@@ -13,10 +13,17 @@ import { addNotification } from '../../../store/user/store';
 import { useAppDispatch } from '../../../store';
 
 interface MapsPageProps {
-  orderControl?: ReactNode;
+  orderControl: ReactNode;
+  filterButtons: ReactNode;
+  /** The value is false when no filter is active. */
+  filterChips: ReactNode;
 }
 
-const MapsPage: FC<MapsPageProps> = ({ orderControl }) => {
+const MapsPage: FC<MapsPageProps> = ({
+  orderControl,
+  filterButtons,
+  filterChips,
+}) => {
   const dispatch = useAppDispatch();
   const { list, openedId, showed, isLoading } = useSelector<
     RootState,
@@ -55,8 +62,12 @@ const MapsPage: FC<MapsPageProps> = ({ orderControl }) => {
   };
 
   return (
-    <div className={styles.page}>
-      <MapsToolbar>{orderControl}</MapsToolbar>
+    <div className={styles.page} data-has-chips={!!filterChips}>
+      <MapsToolbar
+        orderControl={orderControl}
+        filterButtons={filterButtons}
+        filterChips={filterChips}
+      />
 
       <MapsList
         list={list}

@@ -47,7 +47,7 @@ client-side routes fall back to `index.html`.
 
 The map list state is stored in the URL, so links can be shared:
 
-- `?filter=<JSON SearchValue[]>`: active filter chips
+- `?filter=<JSON SearchValue[]>`: active text search and filters
 - `&orderField=...&orderDirection=...`: added only when they differ from the defaults (`createdAt` / `desc`)
 - `#<offset>`: scroll position. On reload, the list starts from this offset.
 
@@ -57,10 +57,10 @@ The map list state is stored in the URL, so links can be shared:
 src/app
 ├── app.tsx                 routes + notistack SnackbarProvider
 ├── helpers/url.ts          query-string builder
-├── models/                 search/filter definitions, notification, theme and user-config types
+├── models/                 filter groups, sort fields, notification, theme and user-config types
 ├── modules/
-│   ├── layout/             header (title, filter slot, theme toggle, login/profile), MUI theme and footer (loader, snackbars)
-│   ├── maps/               maps-root → maps → maps-page → maps-toolbar / maps-list → map-card; map-dialog → map-description; order-control / tags
+│   ├── layout/             header (title, search slot, theme toggle, login/profile), MUI theme and footer (loader, snackbars)
+│   ├── maps/               maps-root → maps → maps-page → maps-toolbar / maps-list → map-card; map-dialog → map-description; search-box / filter-buttons / filter-chips / order-control / tags
 │   └── user/               auth dialog (login + registration), profile page
 ├── services/               API clients (maps, users, local API) and filter → URL helper
 ├── store/                  Redux Toolkit store (main state)
@@ -99,16 +99,18 @@ logged in, calls `POST /maps/showed`.
 
 ### Filters
 
-`models/search.ts` defines the available filter chips (`FILTER_ITEMS`) and the sort fields
-(`ORDER_FIELDS`). The filter chips are: Search, Tag (positive/negative), NPS from/to, Date from,
-Showed\*, Ranked, Recommended\*, BPM from/to, Duration from/to, Score from and BL Ranked. \* = only for logged-in users.
+- `models/filter.ts` defines the filter groups: `RANGE_FILTERS` (NPS, BPM, Duration, Score, Date added), `FLAG_FILTERS`
+  (Ranked, BL Ranked, Viewed\*, Recommended\*) and `TAG_SECTIONS`. \* = only for logged-in users.
+- `models/search.ts` defines the sort fields (`ORDER_FIELDS`).
+- `search-box` changes only the text search. Its list can also add a tag filter.
+- `useFilterDraft` applies the changes from the popovers after a pause of 500 ms, because the count request is expensive.
 
-`prepareFilterRequest` turns chips into `FilterRequest`. Tags are split into
+`prepareFilterRequest` turns the filter values into `FilterRequest`. Tags are split into
 `tagsPositive` and `tagsNegative`.
 
 ## Dependencies
 
-- `@bsab/ui-kit`: `Filter`, `MapPlayer` (iframe viewer), difficulty names, `ProgressLoader`, `Input`, tag list
+- `@bsab/ui-kit`: `MapPlayer` (iframe viewer), difficulty names, `ProgressLoader`, `Input`, tag list
 - `@bsab/api`: `MapDetail`, `PageResponse`, `FilterKey`, `OrderField`, `User`, …
 - `@shared`: `buildForm`, `StorePayload`, `makeCheckAction`, `hashCodeNumber`
 - MUI 5, notistack, date-fns, lodash, axios, rxjs, mobx

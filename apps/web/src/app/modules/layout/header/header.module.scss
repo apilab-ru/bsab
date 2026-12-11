@@ -8,6 +8,13 @@
   background: var(--color-header);
   border-bottom: 1px solid var(--color-header-border);
 
+  // Dims the page below the header while the search list is open. A shadow does not make the page scroll.
+  &:has(input[role='combobox'][aria-expanded='true']) {
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 0 0 100vmax #0c0a1e99;
+  }
+
   @media (max-width: 1100px) {
     flex-wrap: wrap;
     gap: 10px;

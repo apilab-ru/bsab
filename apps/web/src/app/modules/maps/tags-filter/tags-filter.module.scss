@@ -1,0 +1,114 @@
+@use '../filter-controls';
+
+.tagsFilter {
+  display: flex;
+  flex-direction: column;
+  width: 526px;
+  max-width: 100%;
+  // The find field and the footer stay visible when the tags scroll.
+  max-height: min(560px, calc(100dvh - 80px));
+}
+
+.search {
+  @include filter-controls.field;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+
+  &Icon {
+    color: var(--color-text-muted);
+    font-size: 17px !important;
+  }
+
+  &Input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+  }
+}
+
+.hint {
+  margin: 14px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.sections {
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: 14px;
+}
+
+.title {
+  margin: 14px 0 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 17px;
+  background: var(--color-inset);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  &[data-state='included'] {
+    border-color: var(--color-action-border);
+    background: var(--color-action);
+    color: var(--color-primary-inverted);
+    font-weight: 700;
+  }
+
+  &[data-state='excluded'] {
+    border-color: var(--color-error);
+    background: var(--color-error-background);
+    color: var(--color-error-text);
+    font-weight: 700;
+  }
+}
+
+.footer {
+  flex-shrink: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.clear {
+  @include filter-controls.clear-button;
+}

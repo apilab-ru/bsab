@@ -30,16 +30,6 @@ export const filterSlice = createSlice({
    name: 'filter',
    initialState: FILER_INIT_STATE,
    reducers: {
-      add: (state, { payload }: StorePayload<SearchValue>) => {
-         state.values.push(payload);
-         resetOffset(state);
-      },
-
-      remove: (state, { payload }: StorePayload<number>) => {
-         state.values.splice(payload, 1);
-         resetOffset(state);
-      },
-
       filterSetFromLocation: (
          state,
          { payload }: StorePayload<Partial<FilterState>>
@@ -68,6 +58,6 @@ export const filterSlice = createSlice({
    },
 });
 
-export const { add, remove, filterSet, setOffset, filterSetFromLocation } =
+export const { filterSet, setOffset, filterSetFromLocation } =
    filterSlice.actions;
 export const filterReducer = filterSlice.reducer;

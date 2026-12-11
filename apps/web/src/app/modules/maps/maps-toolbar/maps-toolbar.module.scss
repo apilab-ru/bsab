@@ -5,20 +5,52 @@
   top: 0;
   right: 0;
   left: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'filters viewed total'
+    'chips chips chips';
+  align-content: start;
   align-items: center;
+  gap: 12px 10px;
+  box-sizing: border-box;
   width: var(--size-content);
   height: var(--size-toolbar);
   margin: 0 auto;
+  padding-top: 16px;
   pointer-events: none;
 
-  > * {
+  // The empty areas do not block the cards under the toolbar.
+  > *,
+  .filters > *,
+  .chips > * {
     pointer-events: auto;
   }
 
   @media (max-width: 600px) {
-    gap: 6px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'order viewed total'
+      'filters filters filters'
+      'chips chips chips';
+    gap: 8px 6px;
+    padding-top: 8px;
   }
+}
+
+.filters,
+.chips {
+  display: flex;
+  min-width: 0;
+  pointer-events: none !important;
+}
+
+.filters {
+  grid-area: filters;
+}
+
+.chips {
+  grid-area: chips;
 }
 
 .viewed,
@@ -37,25 +69,26 @@
 }
 
 .viewed {
+  grid-area: viewed;
   overflow: hidden;
   color: var(--color-text-secondary);
   font-size: 14px;
   text-overflow: ellipsis;
 
   @media (max-width: 600px) {
-    margin-left: auto;
+    justify-self: end;
+    max-width: 100%;
+    box-sizing: border-box;
     font-size: 12px;
   }
 }
 
 .total {
-  flex-shrink: 0;
-  margin-left: auto;
+  grid-area: total;
   font-size: 16px;
   font-weight: 600;
 
   @media (max-width: 600px) {
-    margin-left: 0;
     font-size: 13px;
   }
 }

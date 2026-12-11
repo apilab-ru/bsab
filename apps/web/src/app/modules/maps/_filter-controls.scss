@@ -1,0 +1,46 @@
+// Controls that more than one filter popover uses.
+
+@mixin field() {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  background: var(--color-inset);
+  color: var(--color-input-text);
+  font: inherit;
+  font-size: 14px;
+
+  &:focus-within {
+    border-color: var(--color-primary);
+    outline: 0;
+  }
+
+  // Safari zooms in when the font of an input is smaller.
+  @media (max-width: 600px) {
+    font-size: 16px;
+  }
+}
+
+@mixin clear-button() {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-hover);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}

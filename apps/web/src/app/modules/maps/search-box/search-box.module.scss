@@ -1,0 +1,180 @@
+.searchBox {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 674px;
+
+  @media (max-width: 1100px) {
+    max-width: none;
+  }
+
+  @media (max-width: 600px) {
+    flex-basis: 100%;
+  }
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 10px;
+  background: var(--color-input);
+
+  &:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-focus-ring);
+  }
+
+  @media (max-width: 600px) {
+    height: 44px;
+    padding: 0 12px;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: 20px !important;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-input-text);
+  font: inherit;
+  // Safari zooms in when the font of an input is smaller.
+  font-size: 16px;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+}
+
+.clear {
+  display: flex;
+  flex-shrink: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 18px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-hover);
+    color: var(--color-text);
+  }
+}
+
+.shortcut,
+.key {
+  box-sizing: border-box;
+  min-width: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.popup {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 14px);
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 640px;
+  padding: 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 12px;
+  background: var(--color-popover);
+  box-shadow: 0 12px 32px #00000059;
+
+  @media (max-width: 600px) {
+    top: calc(100% + 6px);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+
+  &[aria-selected='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-selected);
+  }
+
+  &Icon {
+    flex-shrink: 0;
+    color: var(--color-link);
+    font-size: 16px !important;
+  }
+
+  &Text {
+    flex: 1;
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &Type {
+    color: var(--color-text-muted);
+    font-size: 12px;
+  }
+}
+
+.title {
+  padding: 12px 12px 6px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.hints {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
