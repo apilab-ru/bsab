@@ -5,15 +5,16 @@ import { BeatSaverItem } from '../interfaces/beatsaver';
 import { TagsService } from '@bsab/shared/maps/services/tags-service';
 import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
 import { AuthorsService } from './authors-service';
-import { MapsService } from '@bsab/shared/maps/services/maps-service';
+import {
+   MapFieldsUpdate,
+   MapsService,
+} from '@bsab/shared/maps/services/maps-service';
 
 import { camelCase, flatMap, uniq } from 'lodash';
 
-import { ErrorsService } from '@utils/exceptions/errors-service';
 import { DifficultyDetail } from '@bsab/shared/maps/interfaces/map';
 import { Difficulty } from '@bsab/api/map/difficulty';
 
-import { ErrorEntity } from '@utils/exceptions/entities/error.entity';
 import { MapUrls } from '@bsab/api/map/map-detail';
 
 @Injectable()
@@ -24,8 +25,7 @@ export class ParserBeatSaverService {
       private httpService: HttpService,
       private tagsService: TagsService,
       private authorsService: AuthorsService,
-      private mapsService: MapsService,
-      private errorsService: ErrorsService
+      private mapsService: MapsService
    ) {}
 
    loadPage(page = 0, reload = false): Observable<MapEntity[]> {
@@ -87,6 +87,9 @@ export class ParserBeatSaverService {
       );
    }
 
+   /**
+    * Saves only the fields that BeatSaver changes. Other columns, such as `blRankedDate`, keep their values.
+    */
    private updateMaps(
       sourceList: BeatSaverItem[],
       list: MapEntity[]
@@ -95,73 +98,28 @@ export class ParserBeatSaverService {
          return of([]);
       }
 
-      const updateList = [];
-
-      sourceList.forEach((source) => {
+      const updateList: MapFieldsUpdate[] = sourceList.map((source) => {
          const version = source.versions[source.versions.length - 1]!;
 
-         const entity = list.find((it) => it.id === source.id);
-
-         entity.originalCoverURL = version.coverURL;
-         entity.originalDownloadURL = version.downloadURL;
-         entity.originalSoundURL = version.previewURL;
-         entity.updatedAt = new Date(source.updatedAt);
-         entity.lastPublishedAt = new Date(source.lastPublishedAt);
-         entity.ranked = source.ranked;
-
-         entity.stats = source.stats;
-
-         updateList.push(entity);
-
-         /*entity.coverURL = this.clearDir(entity.coverURL);
-      entity.downloadURL = this.clearDir(entity.downloadURL);
-      entity.soundURL = this.clearDir(entity.soundURL);*/
+         return {
+            id: source.id,
+            originalCoverURL: version.coverURL,
+            originalDownloadURL: version.downloadURL,
+            originalSoundURL: version.previewURL,
+            updatedAt: new Date(source.updatedAt),
+            lastPublishedAt: new Date(source.lastPublishedAt),
+            ranked: source.ranked,
+            stats: source.stats,
+         };
       });
 
-      return this.mapsService.saveList(updateList);
-   }
-
-   private filterIncorrectMaps(list: MapEntity[]): MapEntity[] {
-      return list
-         .filter((item) => item.duration > 90)
-         .filter((item) => item.songName.length < 250)
-         .filter((item) => item.songSubName.length < 250)
-         .filter((item) => item.name.length < 250);
+      return this.mapsService.updateFields(updateList).pipe(map(() => list));
    }
 
    private filterIncorrectSourceMaps(list: BeatSaverItem[]): BeatSaverItem[] {
       return list
          .filter((item) => item.metadata.duration > 90)
          .filter((item) => item.name.length < 250);
-   }
-
-   private async getErrorsByType(): Promise<Record<string, number>> {
-      const result = await this.errorsService.loadErrors();
-
-      const byError = {};
-
-      result.forEach((item) => {
-         if (!byError[item.error]) {
-            byError[item.error] = 0;
-         }
-
-         byError[item.error] = byError[item.error] + 1;
-      });
-
-      return byError;
-   }
-
-   private parseErrorList(list: ErrorEntity[]): MapEntity[] {
-      return list.map((item) => {
-         const data = JSON.parse(item.data) as MapEntity;
-
-         const nps = this.calcNps(data.difsDetails);
-
-         data.minNps = nps.maxNps;
-         data.maxNps = nps.maxNps;
-
-         return data;
-      });
    }
 
    private calcNps(difs: DifficultyDetail[]): {

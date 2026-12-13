@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ScheduleModule } from '@nestjs/schedule';
 import { ParserController } from './parser.controler';
 import { ParserBeatSaverService } from './services/parser-beat-saver.service';
 import { AuthorsService } from './services/authors-service';
@@ -13,11 +12,7 @@ import { SongsMetaApiService } from './services/songs-meta-api.service';
 import { BeatLeaderService } from './services/beat-leader.service';
 
 @Module({
-   imports: [
-      HttpModule,
-      TypeOrmModule.forFeature([]),
-      ScheduleModule.forRoot(),
-   ],
+   imports: [HttpModule, TypeOrmModule.forFeature([])],
    controllers: [ParserController],
    providers: [
       ParserBeatSaverService,

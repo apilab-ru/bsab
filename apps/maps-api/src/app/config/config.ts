@@ -13,6 +13,8 @@ export interface Config {
       url: string;
       token: string;
    };
+   /** When it is `false`, the server does not start the cron jobs. */
+   cronEnabled: boolean;
 }
 
 const DEFAULT_DB_PORT = 3306;
@@ -48,6 +50,7 @@ export function loadConfig(): Config {
          url: requireEnv('DISCSONGS_URL'),
          token: requireEnv('DISCSONGS_TOKEN'),
       },
+      cronEnabled: process.env.CRON_ENABLED !== 'false',
    };
 }
 

@@ -65,18 +65,14 @@ export class BeatLeaderService {
                rankedMap[item.id] = item;
             });
 
-            source.forEach((item) => {
-               item.blRankedDate = rankedMap[item.id].rankedDate;
-            });
-
-            const result = await firstValueFrom(
-               this.mapsService.saveList(source)
-            );
-
-            return result.map((item) => ({
+            const result = source.map((item) => ({
                id: item.id,
-               blRankedDate: item.blRankedDate,
+               blRankedDate: rankedMap[item.id].rankedDate,
             }));
+
+            await firstValueFrom(this.mapsService.updateFields(result));
+
+            return result;
          })
       );
    }
@@ -142,7 +138,7 @@ export class BeatLeaderService {
             ? this.uncertainDate
             : format(
                  new Date(item.difficulty.rankedTime * 1000),
-                 'yyyy-MM-dd hh:mm:ss'
+                 'yyyy-MM-dd HH:mm:ss'
               ),
          stars: item.difficulty.stars,
       };

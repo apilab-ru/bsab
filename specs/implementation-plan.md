@@ -127,7 +127,7 @@ One day is one working day of one developer who knows the repository.
 #### Step 2. Local and CI environment
 
 - [ ] Add a setup command for a local PostgreSQL 17 database.
-- [ ] Add a setting that turns off the cron jobs. Rehearsals must not start the parsers.
+- [x] Add a setting that turns off the cron jobs. Rehearsals must not start the parsers.
 - [ ] Run the integration tests with PostgreSQL 17 in GitHub Actions before the deployment job.
 
 #### Step 3. Schema and entities
@@ -150,9 +150,9 @@ Context: `maps-service.ts`, `interfaces/map.ts`, `beat-leader.service.ts`, `song
 - [ ] Change the search, the login and the song match (PG-4).
 - [ ] Change the Recommended filter, the sort order and the view import (PG-5, PG-6, PG-8).
 - [ ] Remove the MySQL zero date and correct the date format in `beat-leader.service.ts` (DATA-4).
-- [ ] Remove the unused methods `filterIncorrectMaps`, `getErrorsByType` and `parseErrorList` from `parser-beat-saver.service.ts`. `parseErrorList` sets `minNps` to the maximum NPS.
+- [x] Remove the unused methods `filterIncorrectMaps`, `getErrorsByType` and `parseErrorList` from `parser-beat-saver.service.ts`. `parseErrorList` sets `minNps` to the maximum NPS.
 - [ ] One day after the deployment of change 1, count the new `errors` rows by error text. Only the DATA-3 and DATA-7 errors can remain. Explain each other error.
-- [ ] Correct the key `bkRankedDate` in `apps/web/src/app/models/search.ts`. Now the API ignores it and sorts by `createdAt`.
+- [x] Correct the key `bkRankedDate` in `apps/web/src/app/models/search.ts`. Now the API ignores it and sorts by `createdAt`.
 
 #### Step 5. Integration tests
 

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { MapsService } from '@bsab/shared/maps';
-import { combineLatest, from, map, Observable, switchMap, tap } from 'rxjs';
+import { combineLatest, from, map, Observable, of, switchMap } from 'rxjs';
 import { SongsMetaApiService } from './songs-meta-api.service';
 import {
    And,
@@ -56,8 +56,12 @@ export class SongsService {
             },
          })
       ).pipe(
-         switchMap((list) =>
-            combineLatest(
+         switchMap((list) => {
+            if (!list.length) {
+               return of({ updatedSongsWithTags: [] });
+            }
+
+            return combineLatest(
                list.map((item) =>
                   this.songsApiService.loadSongMeta(item.name, item.band)
                )
@@ -100,8 +104,8 @@ export class SongsService {
                      }))
                   );
                })
-            )
-         )
+            );
+         })
       );
    }
 
@@ -116,12 +120,12 @@ export class SongsService {
             })
          ).pipe(
             map((maps) =>
-               maps.map((item) => ({
-                  ...item,
-                  tags: [...item.tags, ...this.newTags(item.tags, song.tags)],
+               maps.map(({ id, tags }) => ({
+                  id,
+                  tags: [...tags, ...this.newTags(tags, song.tags)],
                }))
             ),
-            switchMap((maps) => this.mapsService.saveList(maps))
+            switchMap((maps) => this.mapsService.updateFields(maps))
          ),
       ]).pipe(map(() => {}));
    }
@@ -159,24 +163,36 @@ export class SongsService {
                recordBySong[key].push(item);
             });
 
-            return combineLatest([
-               ...Object.values(recordBySong).map((items) =>
+            const groups = Object.values(recordBySong);
+
+            if (!groups.length) {
+               return of(undefined);
+            }
+
+            return combineLatest(
+               groups.map((items) =>
                   from(this.addSong(items[0])).pipe(
-                     tap((song) =>
-                        items.forEach((item) => {
-                           const mapItem = item.mapItem;
+                     switchMap((song) =>
+                        combineLatest(
+                           items.map((item) => {
+                              const { id, tags } = item.mapItem;
 
-                           mapItem.songId = song.id;
-                           mapItem.tags.push(
-                              ...this.newTags(mapItem.tags, song.tags)
-                           );
-
-                           this.mapsService.updateItem(mapItem);
-                        })
+                              return this.mapsService.updateFields([
+                                 {
+                                    id,
+                                    songId: song.id,
+                                    tags: [
+                                       ...tags,
+                                       ...this.newTags(tags, song.tags),
+                                    ],
+                                 },
+                              ]);
+                           })
+                        )
                      )
                   )
-               ),
-            ]).pipe(map(() => {}));
+               )
+            ).pipe(map(() => undefined));
          })
       );
    }
@@ -202,7 +218,7 @@ export class SongsService {
 
          if (newTags.length) {
             existSong.tags.push(...newTags);
-            this.songRepo.save(existSong);
+            await this.songRepo.save(existSong);
          }
 
          return existSong;

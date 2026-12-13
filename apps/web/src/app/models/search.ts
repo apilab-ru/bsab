@@ -24,7 +24,7 @@ export const ORDER_FIELDS = [
    },
    {
       name: 'BLRankedDate',
-      key: 'bkRankedDate',
+      key: 'blRankedDate',
    },
 ];
 

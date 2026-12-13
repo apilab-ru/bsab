@@ -41,6 +41,9 @@ const FILTER_KEYS: (keyof MapsFilter)[] = [
    'blRanked',
 ];
 
+/** The ID of a map and the columns to change. Other columns keep their values. */
+export type MapFieldsUpdate = Pick<MapEntity, 'id'> & Partial<MapEntity>;
+
 /** A cached count query. It keeps the promise, so parallel requests share one query. */
 interface CountCacheEntry {
    expiresAt: number;
@@ -83,8 +86,25 @@ export class MapsService {
       return from(this.repository.findByIds(ids));
    }
 
-   updateItem(item: MapEntity): Observable<MapEntity> {
-      return from(this.repository.save(item)).pipe(map(() => item));
+   /**
+    * Saves only the given columns of each map. A failed map goes to the errors table.
+    */
+   updateFields(list: MapFieldsUpdate[]): Observable<void> {
+      if (!list.length) {
+         return of(undefined);
+      }
+
+      return combineLatest(
+         list.map(({ id, ...fields }) =>
+            from(this.repository.update(id, fields)).pipe(
+               catchError((error) => {
+                  this.errorsService.addError(error, { id, ...fields });
+
+                  return of(null);
+               })
+            )
+         )
+      ).pipe(mapTo(undefined));
    }
 
    upsertItem(item: MapEntity): Observable<MapEntity> {
@@ -156,6 +176,7 @@ export class MapsService {
          OrderDirectionDTO[query.orderDirection] || OrderDirectionDTO.desc;
 
       queryRunner.orderBy(orderFiled, orderDirection);
+      queryRunner.addOrderBy('maps.id', orderDirection);
 
       const list = await queryRunner.getMany();
 

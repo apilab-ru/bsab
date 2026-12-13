@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Connection, Repository } from 'typeorm';
 import { ErrorEntity } from './entities/error.entity';
 import { StringableObject } from './stringable-object';
@@ -9,6 +9,7 @@ import { DeleteResult } from 'typeorm/query-builder/result/DeleteResult';
 
 @Injectable()
 export class ErrorsService {
+   private readonly logger = new Logger(ErrorsService.name);
    private repository: Repository<ErrorEntity>;
 
    constructor(connection: Connection) {
@@ -20,10 +21,16 @@ export class ErrorsService {
          error = new StringableObject(error);
       }
 
-      this.repository.save({
-         error: error.toString(),
-         data: JSON.stringify(data),
-      });
+      const text = error.toString();
+
+      this.repository
+         .save({
+            error: text,
+            data: JSON.stringify(data),
+         })
+         .catch((saveError) =>
+            this.logger.error(`Error was not saved: ${text}`, saveError?.stack)
+         );
    }
 
    loadErrors(options?: FindManyOptions<ErrorEntity>): Promise<ErrorEntity[]> {

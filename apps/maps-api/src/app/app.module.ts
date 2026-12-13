@@ -7,6 +7,8 @@ import { MapsModule } from './maps/maps.module';
 import { AuthModule } from '@bsab/shared/auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { ParserModule } from './parser/parser.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import { config } from './config/config';
 
 @Module({
    imports: [
@@ -16,6 +18,7 @@ import { ParserModule } from './parser/parser.module';
       AuthModule,
       UsersModule,
       ParserModule,
+      ...(config.cronEnabled ? [ScheduleModule.forRoot()] : []),
    ],
    controllers: [],
    providers: [SettingsService],

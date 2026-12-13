@@ -1,5 +1,5 @@
 import { ApiQuery, ApiTags } from '@nestjs/swagger';
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Logger, Query } from '@nestjs/common';
 import { ParserBeatSaverService } from './services/parser-beat-saver.service';
 import { SettingsService } from '@bsab/shared/settings/services/settings-service';
 import { Cron } from '@nestjs/schedule';
@@ -11,6 +11,7 @@ import { BeatLeaderService } from './services/beat-leader.service';
 @ApiTags('parser')
 @Controller('parser')
 export class ParserController {
+   private readonly logger = new Logger(ParserController.name);
    private parsingStopped = false;
    private lastMetaParsed = {};
 
@@ -57,6 +58,21 @@ export class ParserController {
    }
 
    @Cron('0 */5 * * * *')
+   parseSongsJob(): Promise<void> {
+      return this.runJob('parseSongs', () => this.parserSongs());
+   }
+
+   @Cron('30 */5 * * * *')
+   loadSongsJob(): Promise<void> {
+      return this.runJob('loadSongs', () => this.loadSongs());
+   }
+
+   // https://crontab.guru/#0_0_*_*_*/3
+   @Cron('0 0 0 * * */3')
+   updateBlRankedJob(): Promise<void> {
+      return this.runJob('updateBlRanked', () => this.updateBlRanked());
+   }
+
    @Get('songs')
    parserSongs() {
       const timeStart = new Date().getTime();
@@ -71,7 +87,6 @@ export class ParserController {
          .toPromise();
    }
 
-   @Cron('30 */5 * * * *')
    @Get('songs/load')
    loadSongs() {
       const timeStart = new Date().getTime();
@@ -87,8 +102,6 @@ export class ParserController {
          .toPromise();
    }
 
-   // https://crontab.guru/#0_0_*_*_*/3
-   @Cron('0 0 0 * * */3')
    @Get('songs/bl-ranked')
    updateBlRanked() {
       return firstValueFrom(this.beatLeaderService.updateBeatLeaders());
@@ -106,33 +119,62 @@ export class ParserController {
       return this.lastMetaParsed;
    }
 
+   /**
+    * Runs a cron job and writes its error to the log. An error must not stop the process.
+    */
+   private runJob(name: string, job: () => Promise<unknown>): Promise<void> {
+      return Promise.resolve()
+         .then(job)
+         .then(
+            () => undefined,
+            (error) =>
+               this.logger.error(`Cron job ${name} failed`, error?.stack)
+         );
+   }
+
    private parserPage(page: number, reload: boolean) {
       const start = new Date().getTime();
 
-      this.parserService.loadPage(page, reload).subscribe((list) => {
-         const time = Math.ceil((new Date().getTime() - start) / 1000);
-         this.settingsService.updateSettings('parserProcess', {
-            time,
-            page,
-         });
-
-         this.lastMetaParsed = {
-            ...this.lastMetaParsed,
-            time,
-            page,
-         };
-
-         if (!this.parsingStopped && list.length) {
-            setTimeout(
-               () => this.parserPage(page + 1, reload),
-               environment.timeout
-            );
-         } else {
+      this.parserService.loadPage(page, reload).subscribe({
+         next: (list) => this.onPageParsed(list.length, page, reload, start),
+         error: (error) => {
+            this.logger.error(`Parser page ${page} failed`, error?.stack);
             this.lastMetaParsed = {
                ...this.lastMetaParsed,
                stopDate: new Date().toISOString(),
             };
-         }
+         },
       });
+   }
+
+   private onPageParsed(
+      count: number,
+      page: number,
+      reload: boolean,
+      start: number
+   ): void {
+      const time = Math.ceil((new Date().getTime() - start) / 1000);
+      this.settingsService.updateSettings('parserProcess', {
+         time,
+         page,
+      });
+
+      this.lastMetaParsed = {
+         ...this.lastMetaParsed,
+         time,
+         page,
+      };
+
+      if (!this.parsingStopped && count) {
+         setTimeout(
+            () => this.parserPage(page + 1, reload),
+            environment.timeout
+         );
+      } else {
+         this.lastMetaParsed = {
+            ...this.lastMetaParsed,
+            stopDate: new Date().toISOString(),
+         };
+      }
    }
 }
