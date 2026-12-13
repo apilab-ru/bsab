@@ -1,22 +1,27 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+   Column,
+   CreateDateColumn,
+   Entity,
+   PrimaryGeneratedColumn,
+} from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
 @Entity({
    name: 'errors',
 })
 export class ErrorEntity {
-   @PrimaryGeneratedColumn()
+   @PrimaryGeneratedColumn('identity', { generatedIdentity: 'BY DEFAULT' })
    id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text' })
    error: string;
 
    @ApiProperty()
-   @Column()
-   date: string;
+   @CreateDateColumn({ type: 'timestamptz' })
+   date: Date;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text' })
    data: string;
 }

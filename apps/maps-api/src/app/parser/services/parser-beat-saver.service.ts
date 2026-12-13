@@ -186,6 +186,7 @@ export class ParserBeatSaverService {
          uploaded: new Date(item.uploaded),
          automapper: item.automapper,
          ranked: item.ranked,
+         blRanked: false,
          blRankedDate: null,
          qualified: item.qualified,
          createdAt: new Date(item.createdAt),

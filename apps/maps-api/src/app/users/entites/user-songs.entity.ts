@@ -5,14 +5,14 @@ import { ApiProperty } from '@nestjs/swagger';
    name: 'user_songs',
 })
 export class UserSongsEntity {
-   @PrimaryGeneratedColumn()
+   @PrimaryGeneratedColumn('identity', { generatedIdentity: 'BY DEFAULT' })
    id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'integer' })
    user_id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text' })
    song: string;
 }

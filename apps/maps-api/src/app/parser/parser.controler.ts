@@ -103,8 +103,16 @@ export class ParserController {
    }
 
    @Get('songs/bl-ranked')
-   updateBlRanked() {
-      return firstValueFrom(this.beatLeaderService.updateBeatLeaders());
+   @ApiQuery({
+      name: 'full',
+      type: 'boolean',
+      required: false,
+      description: 'Load all the ranked maps, not only the new ones.',
+   })
+   updateBlRanked(@Query('full') full?: string) {
+      return firstValueFrom(
+         this.beatLeaderService.updateBeatLeaders(full === 'true')
+      );
    }
 
    @Get('info')

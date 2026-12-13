@@ -5,10 +5,10 @@ import { ApiProperty } from '@nestjs/swagger';
    name: 'tags',
 })
 export class TagEntity {
-   @PrimaryGeneratedColumn()
+   @PrimaryGeneratedColumn('identity', { generatedIdentity: 'BY DEFAULT' })
    id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text', unique: true })
    name: string;
 }

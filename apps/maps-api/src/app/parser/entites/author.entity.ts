@@ -1,26 +1,27 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, PrimaryColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
+/** A BeatSaver uploader. BeatSaver gives the ID. */
 @Entity({
    name: 'authors',
 })
 export class AuthorEntity {
-   @PrimaryGeneratedColumn()
+   @PrimaryColumn({ type: 'integer' })
    id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text' })
    name: string;
 
    @ApiProperty()
-   @Column()
-   hash: string;
+   @Column({ type: 'text', nullable: true })
+   hash: string | null;
 
    @ApiProperty()
-   @Column()
-   avatar: string;
+   @Column({ type: 'text', nullable: true })
+   avatar: string | null;
 
    @ApiProperty()
-   @Column()
-   curator: boolean;
+   @Column({ type: 'boolean', nullable: true })
+   curator: boolean | null;
 }

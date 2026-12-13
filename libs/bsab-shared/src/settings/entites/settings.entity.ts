@@ -1,16 +1,17 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
 @Entity({
    name: 'settings',
 })
 export class SettingsEntity {
-   @PrimaryGeneratedColumn()
+   @PrimaryColumn({ type: 'text' })
    id: string;
 
    @ApiProperty()
-   @Column({
-      type: 'json',
-   })
+   @Column({ type: 'jsonb' })
    data: unknown;
+
+   @UpdateDateColumn({ type: 'timestamptz' })
+   time?: Date;
 }

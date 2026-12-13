@@ -4,6 +4,6 @@
   "private": true,
   "description": "Runtime dependencies that the build cannot find. The build adds the bundled dependencies.",
   "dependencies": {
-    "mysql": "2.18.1"
+    "pg": "8.23.1"
   }
 }

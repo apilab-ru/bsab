@@ -5,21 +5,21 @@ import { ApiProperty } from '@nestjs/swagger';
    name: 'users',
 })
 export class UserEntity {
-   @PrimaryGeneratedColumn()
+   @PrimaryGeneratedColumn('identity', { generatedIdentity: 'BY DEFAULT' })
    id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text' })
    name: string;
 
    @ApiProperty()
-   @Column()
-   email: string;
+   @Column({ type: 'text', nullable: true })
+   email: string | null;
 
-   @Column()
-   password: string;
+   @Column({ type: 'text', nullable: true })
+   password: string | null;
 
    @ApiProperty()
-   @Column()
-   token: string;
+   @Column({ type: 'text', nullable: true })
+   token: string | null;
 }

@@ -12,7 +12,6 @@ import {
    Repository,
 } from 'typeorm';
 import { SongEntity } from '../entites/song.entity';
-import { BandEntity } from '../entites/band.entity';
 import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
 import { SettingsService } from '@bsab/shared/settings/services/settings-service';
 import { BeatLeaderService } from './beat-leader.service';
@@ -26,7 +25,6 @@ interface MapWithSong extends SongMinimal {
 @Injectable()
 export class SongsService {
    private songRepo: Repository<SongEntity>;
-   private bandsRepo: Repository<BandEntity>;
 
    constructor(
       private mapsService: MapsService,
@@ -36,7 +34,6 @@ export class SongsService {
       connection: Connection
    ) {
       this.songRepo = connection.getRepository(SongEntity);
-      this.bandsRepo = connection.getRepository(BandEntity);
    }
 
    private prepareName(name?: string): string | null {

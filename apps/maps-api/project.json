@@ -60,6 +60,13 @@
         "jestConfig": "apps/maps-api/jest.config.ts",
         "passWithNoTests": true
       }
+    },
+    "db-migrate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "TS_NODE_PROJECT=apps/maps-api/scripts/tsconfig.json node --env-file-if-exists=apps/maps-api/.env -r ts-node/register apps/maps-api/scripts/migrate.ts",
+        "cwd": "."
+      }
     }
   },
   "tags": []

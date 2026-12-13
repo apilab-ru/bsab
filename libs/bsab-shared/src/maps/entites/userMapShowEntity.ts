@@ -1,18 +1,19 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, PrimaryGeneratedColumn, Unique } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
 @Entity({
    name: 'user_map_show',
 })
+@Unique(['userId', 'mapId'])
 export class UserMapShowEntity {
-   @PrimaryGeneratedColumn()
-   id: string;
+   @PrimaryGeneratedColumn('identity', { generatedIdentity: 'BY DEFAULT' })
+   id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text' })
    mapId: string;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'integer' })
    userId: number;
 }

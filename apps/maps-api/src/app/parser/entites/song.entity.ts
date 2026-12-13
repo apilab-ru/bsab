@@ -1,36 +1,42 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+   Column,
+   Entity,
+   PrimaryGeneratedColumn,
+   UpdateDateColumn,
+} from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 
 @Entity({
    name: 'songs',
 })
 export class SongEntity {
-   @PrimaryGeneratedColumn()
+   @PrimaryGeneratedColumn('identity', { generatedIdentity: 'BY DEFAULT' })
    id: number;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'integer', nullable: true })
    discId: number | null;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text' })
    name: string;
 
    @ApiProperty()
-   @Column()
-   subName: string;
+   @Column({ type: 'text', nullable: true })
+   subName: string | null;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'text', nullable: true })
    band: string | null;
 
    @ApiProperty()
-   @Column()
+   @Column({ type: 'integer' })
    duration: number;
 
    @ApiProperty()
-   @Column({
-      type: 'json',
-   })
+   @Column({ type: 'integer', array: true })
    tags: number[];
+
+   @UpdateDateColumn({ type: 'timestamptz' })
+   updatedAt?: Date;
 }

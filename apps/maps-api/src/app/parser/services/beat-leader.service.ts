@@ -6,63 +6,67 @@ import {
 } from '../interfaces/beat-leader';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom, from, map, Observable, of, switchMap } from 'rxjs';
-import { format } from 'date-fns';
 import { OrderDirection } from '@bsab/api/request/request';
 import { MapsService } from '@bsab/shared/maps';
-import { In } from 'typeorm/find-options/operator/In';
+import { In } from 'typeorm';
 import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
 
 // Documentation https://api.beatleader.xyz/swagger/index.html
+
+/** The result of a BeatLeader update for one map. */
+export interface BeatLeaderUpdate {
+   id: string;
+   blRankedDate: Date | null;
+}
 
 @Injectable()
 export class BeatLeaderService {
    private readonly api = 'https://api.beatleader.xyz/';
    private readonly limit = 1000;
    private readonly loadMore = true;
-   private readonly uncertainDate = '0000-00-00 00:00:00';
 
    constructor(
       private httpService: HttpService,
       private mapsService: MapsService
    ) {}
 
-   private getTime(item?: MapEntity): number {
-      if (!item) {
-         return 0;
-      }
-
-      if (item.blRankedDate === this.uncertainDate) {
-         return 0;
-      }
-
-      return new Date(item.blRankedDate).getTime() / 1000;
-   }
-
-   updateBeatLeaders() {
-      const lastDate$ = from(
-         this.mapsService
-            .loadList({
-               blRanked: 'true',
-               orderField: 'blRankedDate',
-               orderDirection: OrderDirection.desc,
-               limit: 1,
-               offset: 0,
-            })
-            .then(({ list }) => this.getTime(list?.[0]))
-      );
+   /**
+    * Loads the ranked maps from BeatLeader and saves the ranked flag and date.
+    * Without `full`, it loads only the maps after the last known ranked date.
+    */
+   updateBeatLeaders(full = false): Observable<BeatLeaderUpdate[]> {
+      const lastDate$ = full
+         ? of(0)
+         : from(
+              this.mapsService
+                 .loadList({
+                    blRanked: 'true',
+                    orderField: 'blRankedDate',
+                    orderDirection: OrderDirection.desc,
+                    limit: 1,
+                    offset: 0,
+                 })
+                 .then(({ list }) => this.getTime(list?.[0]))
+           );
 
       return lastDate$.pipe(
-         switchMap((lastDate) => this.loadRankedSongs(lastDate)),
+         switchMap((lastDate) => this.loadPage(1, lastDate)),
          switchMap(async (list) => {
-            const source = await this.mapsService.loadSource({
-               where: {
-                  id: In(list.map((item) => item.id)),
-               },
-            });
+            if (!list.length) {
+               return [];
+            }
 
-            const rankedMap = {};
+            const rankedMap: Record<string, BeatLeaderItem> = {};
+
             list.forEach((item) => {
                rankedMap[item.id] = item;
+            });
+
+            const source = await this.mapsService.loadSource({
+               select: { id: true },
+               where: {
+                  id: In(Object.keys(rankedMap)),
+               },
             });
 
             const result = source.map((item) => ({
@@ -70,27 +74,28 @@ export class BeatLeaderService {
                blRankedDate: rankedMap[item.id].rankedDate,
             }));
 
-            await firstValueFrom(this.mapsService.updateFields(result));
+            await firstValueFrom(
+               this.mapsService.updateFields(
+                  result.map((item) => ({ ...item, blRanked: true }))
+               )
+            );
 
             return result;
          })
       );
    }
 
-   private loadRankedSongs(
-      dateFrom?: number,
-      page = 1
-   ): Observable<BeatLeaderItem[]> {
-      if (isNaN(dateFrom)) {
-         dateFrom = 0;
+   private getTime(item?: MapEntity): number {
+      if (!item?.blRankedDate) {
+         return 0;
       }
 
-      return this.loadPage(page, dateFrom);
+      return Math.floor(item.blRankedDate.getTime() / 1000);
    }
 
    private loadPage(
       page: number,
-      dateFrom?: number
+      dateFrom: number
    ): Observable<BeatLeaderItem[]> {
       return this.httpService
          .get<BeatLeaderResponse>(this.api + 'leaderboards', {
@@ -125,21 +130,14 @@ export class BeatLeaderService {
          );
    }
 
-   private convertDateStringToTimestamp(dateISO: string): number {
-      return Math.ceil(new Date(dateISO).getTime() / 1000);
-   }
-
    private mapResponseItem(item: BeatLeaderResponseItem): BeatLeaderItem {
       const [bsabId] = item.song.id.split('xxx');
 
       return {
          id: bsabId,
-         rankedDate: !item.difficulty.rankedTime
-            ? this.uncertainDate
-            : format(
-                 new Date(item.difficulty.rankedTime * 1000),
-                 'yyyy-MM-dd HH:mm:ss'
-              ),
+         rankedDate: item.difficulty.rankedTime
+            ? new Date(item.difficulty.rankedTime * 1000)
+            : null,
          stars: item.difficulty.stars,
       };
    }

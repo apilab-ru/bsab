@@ -1,6 +1,7 @@
+/** A ranked BeatLeader map. `rankedDate` is `null` when BeatLeader does not give it. */
 export interface BeatLeaderItem {
    id: string;
-   rankedDate: string;
+   rankedDate: Date | null;
    stars: number;
 }
 
