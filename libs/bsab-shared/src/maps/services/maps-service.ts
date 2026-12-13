@@ -9,6 +9,7 @@ import {
    of,
 } from 'rxjs';
 import { Connection, Repository, SelectQueryBuilder } from 'typeorm';
+import { chunk, uniq } from 'lodash';
 import { MapEntity } from '../entites/mapEntity';
 import { ErrorsService } from '@utils/exceptions/errors-service';
 import { MapsFilter, MapsSearch } from '../interfaces/maps-search';
@@ -41,6 +42,23 @@ const FILTER_KEYS: (keyof MapsFilter)[] = [
    'blRanked',
 ];
 
+/** The search text of a map. It must be the same as the expression of `maps_search_idx`. */
+const SEARCH_EXPRESSION =
+   "search_key(maps.name || E'\\n' || maps.songName || E'\\n' || maps.description)";
+
+/** A map is recommended when its song or artist is in the lists of the user. Case and accents do not matter. */
+const RECOMMENDED_CONDITION = `(
+   search_key(maps.songName) IN
+      (SELECT search_key(song) FROM user_songs WHERE user_id = :userId)
+   OR search_key(maps.songSubName) IN
+      (SELECT search_key(song) FROM user_songs WHERE user_id = :userId)
+   OR search_key(maps.songAuthorName) IN
+      (SELECT search_key(artist) FROM user_artists WHERE user_id = :userId)
+)`;
+
+/** The maximum number of views in one insert. One query accepts a maximum of 65,535 parameters. */
+const SHOWED_BATCH_SIZE = 1000;
+
 /** The ID of a map and the columns to change. Other columns keep their values. */
 export type MapFieldsUpdate = Pick<MapEntity, 'id'> & Partial<MapEntity>;
 
@@ -65,6 +83,36 @@ function buildCountKey(query: MapsFilter, userId?: number): string {
    });
 }
 
+/**
+ * Reads a JSON list of tag IDs from a query parameter. Returns only integers.
+ */
+export function parseTagIds(value?: string): number[] {
+   if (!value) {
+      return [];
+   }
+
+   let list: unknown;
+
+   try {
+      list = JSON.parse(value);
+   } catch {
+      return [];
+   }
+
+   if (!Array.isArray(list)) {
+      return [];
+   }
+
+   return list.map((item) => Number(item)).filter(Number.isInteger);
+}
+
+/**
+ * Escapes the LIKE wildcards in a user text, so that they match literally.
+ */
+function escapeLike(value: string): string {
+   return value.replace(/[\\%_]/g, '\\$&');
+}
+
 @Injectable()
 export class MapsService {
    private repository: Repository<MapEntity>;
@@ -76,10 +124,20 @@ export class MapsService {
       this.shownRepo = connection.getRepository(UserMapShowEntity);
    }
 
-   markAsShowedList(userId: number, ids: string[]): Promise<void> {
-      const list = ids.map((mapId) => ({ userId, mapId }));
+   /**
+    * Saves the views of a user. It ignores duplicate IDs and views that exist.
+    */
+   async markAsShowedList(userId: number, ids: string[]): Promise<void> {
+      const list = uniq(ids).map((mapId) => ({ userId, mapId }));
 
-      return this.shownRepo.upsert(list, ['mapId', 'userId']).then();
+      for (const batch of chunk(list, SHOWED_BATCH_SIZE)) {
+         await this.shownRepo
+            .createQueryBuilder()
+            .insert()
+            .values(batch)
+            .orIgnore()
+            .execute();
+      }
    }
 
    getByIds(ids: string[]): Observable<MapEntity[]> {
@@ -175,7 +233,13 @@ export class MapsService {
       const orderDirection =
          OrderDirectionDTO[query.orderDirection] || OrderDirectionDTO.desc;
 
-      queryRunner.orderBy(orderFiled, orderDirection);
+      queryRunner.orderBy(
+         orderFiled,
+         orderDirection,
+         orderDirection === OrderDirectionDTO.desc
+            ? 'NULLS LAST'
+            : 'NULLS FIRST'
+      );
       queryRunner.addOrderBy('maps.id', orderDirection);
 
       const list = await queryRunner.getMany();
@@ -228,43 +292,24 @@ export class MapsService {
       }
 
       if (query.search) {
-         queryRunner.andWhere(
-            '(maps.name like :search ' +
-               'or maps.description like :search ' +
-               'or maps.songName like :search' +
-               ')',
-            {
-               search: '%' + query.search + '%',
-            }
-         );
+         // The expression must be the same as in `maps_search_idx`.
+         queryRunner.andWhere(`${SEARCH_EXPRESSION} LIKE search_key(:search)`, {
+            search: `%${escapeLike(query.search)}%`,
+         });
       }
 
-      if (query.tagsPositive) {
-         const ids = JSON.parse(query.tagsPositive).map((it) => +it);
+      const tagsPositive = parseTagIds(query.tagsPositive);
 
-         if (ids.length) {
-            queryRunner.andWhere(
-               '(' +
-                  ids
-                     .map((tag) => `JSON_CONTAINS(maps.tags, "${tag}")`)
-                     .join(' AND ') +
-                  ')'
-            );
-         }
+      if (tagsPositive.length) {
+         queryRunner.andWhere('maps.tags @> :tagsPositive', { tagsPositive });
       }
 
-      if (query.tagsNegative) {
-         const ids = JSON.parse(query.tagsNegative).map((it) => +it);
+      const tagsNegative = parseTagIds(query.tagsNegative);
 
-         if (ids.length) {
-            queryRunner.andWhere(
-               '(' +
-                  ids
-                     .map((tag) => `not JSON_CONTAINS(maps.tags, "${tag}")`)
-                     .join(' AND ') +
-                  ')'
-            );
-         }
+      if (tagsNegative.length) {
+         queryRunner.andWhere('NOT (maps.tags && :tagsNegative)', {
+            tagsNegative,
+         });
       }
 
       if (query.npsFrom) {
@@ -280,87 +325,64 @@ export class MapsService {
       }
 
       if (query.dateFrom) {
-         queryRunner.andWhere('DATE(maps.createdAt) >= :dateFrom', {
+         // Do not use DATE(). It prevents the use of the index.
+         queryRunner.andWhere('maps.createdAt >= :dateFrom', {
             dateFrom: query.dateFrom,
          });
       }
 
       if (query.showed !== undefined && userId) {
-         queryRunner.leftJoin(
-            'user_map_show',
-            'userShown',
-            'userShown.mapId = maps.id and userShown.userId = :userId',
-            { userId }
-         );
+         const exists = query.showed === 'true' ? 'EXISTS' : 'NOT EXISTS';
 
          queryRunner.andWhere(
-            `userShown.userId ${
-               query.showed === 'true' ? '= ' + userId : 'IS NULL'
-            }`,
-            {
-               showed: query.showed === 'true' ? userId : '',
-            }
+            `${exists} (SELECT 1 FROM user_map_show shown ` +
+               'WHERE shown."mapId" = maps.id AND shown."userId" = :userId)',
+            { userId }
          );
       }
 
       if (query.bpmFrom) {
-         queryRunner.andWhere('bpm >= :bpmFrom', {
+         queryRunner.andWhere('maps.bpm >= :bpmFrom', {
             bpmFrom: query.bpmFrom,
          });
       }
 
       if (query.bpmTo) {
-         queryRunner.andWhere('bpm <= :bpmTo', {
+         queryRunner.andWhere('maps.bpm <= :bpmTo', {
             bpmTo: query.bpmTo,
          });
       }
 
       if (query.recommended && userId) {
-         queryRunner.distinctOn(['maps.id']);
-
-         queryRunner.leftJoin(
-            'user_songs',
-            'us',
-            '(us.song = maps.songName or us.song = maps.songSubName) and us.user_id = :userId',
-            { userId }
-         );
-
-         queryRunner.leftJoin(
-            'user_artists',
-            'ua',
-            'ua.artist = maps.songAuthorName and ua.user_id = :userId',
-            { userId }
-         );
-
-         queryRunner.andWhere('((us.id is not NULL) or (ua.id is not NULL))');
+         queryRunner.andWhere(RECOMMENDED_CONDITION, { userId });
       }
 
       if (query.ranked) {
-         queryRunner.andWhere('ranked = :ranked', {
-            ranked: query.ranked === 'true' ? 1 : 0,
+         queryRunner.andWhere('maps.ranked = :ranked', {
+            ranked: query.ranked === 'true',
          });
       }
 
       if (query.durationFrom) {
-         queryRunner.andWhere('duration >= :durationFrom', {
+         queryRunner.andWhere('maps.duration >= :durationFrom', {
             durationFrom: query.durationFrom,
          });
       }
 
       if (query.durationTo) {
-         queryRunner.andWhere('duration <= :durationTo', {
+         queryRunner.andWhere('maps.duration <= :durationTo', {
             durationTo: query.durationTo,
          });
       }
 
       if (query.scoreFrom) {
-         queryRunner.andWhere('JSON_EXTRACT(maps.stats, "$.score") >= :score', {
+         queryRunner.andWhere('maps.score >= :score', {
             score: +query.scoreFrom / 100,
          });
       }
 
       if (query.blRanked) {
-         queryRunner.andWhere('blRankedDate is not NULL');
+         queryRunner.andWhere('maps.blRanked');
       }
 
       return queryRunner;

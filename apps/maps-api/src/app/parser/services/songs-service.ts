@@ -36,12 +36,20 @@ export class SongsService {
       this.songRepo = connection.getRepository(SongEntity);
    }
 
+   /**
+    * Makes the key of a song name: no spaces at the ends, no accents and lower case.
+    */
    private prepareName(name?: string): string | null {
       if (!name || !name.trim()) {
          return null;
       }
 
-      return name.trim().toLocaleLowerCase();
+      return name
+         .trim()
+         .normalize('NFD')
+         .replace(/[\u0300-\u036f]/g, '')
+         .normalize('NFC')
+         .toLocaleLowerCase();
    }
 
    loadSongs() {
@@ -204,7 +212,8 @@ export class SongsService {
       const existSongList = await this.songRepo.find({
          where: {
             name: item.name,
-            band: item.band,
+            // TypeORM ignores a `null` value. Without IsNull(), a song without a band matches each song with this name.
+            band: item.band ?? IsNull(),
          },
          take: 1,
       });

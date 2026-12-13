@@ -10,12 +10,8 @@ import {
    MapsService,
 } from '@bsab/shared/maps/services/maps-service';
 
-import { camelCase, flatMap, uniq } from 'lodash';
-
-import { DifficultyDetail } from '@bsab/shared/maps/interfaces/map';
-import { Difficulty } from '@bsab/api/map/difficulty';
-
-import { MapUrls } from '@bsab/api/map/map-detail';
+import { flatMap, uniq } from 'lodash';
+import { convertBeatSaverItem } from './beat-saver-convert';
 
 @Injectable()
 export class ParserBeatSaverService {
@@ -117,89 +113,20 @@ export class ParserBeatSaverService {
    }
 
    private filterIncorrectSourceMaps(list: BeatSaverItem[]): BeatSaverItem[] {
-      return list
-         .filter((item) => item.metadata.duration > 90)
-         .filter((item) => item.name.length < 250);
-   }
-
-   private calcNps(difs: DifficultyDetail[]): {
-      minNps: number;
-      maxNps: number;
-   } {
-      const npsList = difs.map((it) => it.nps).filter((nps) => !!nps);
-
-      if (!npsList.length) {
-         return {
-            minNps: 0,
-            maxNps: 0,
-         };
-      }
-
-      const minNps = Math.min(...npsList);
-      const maxNps = Math.max(...npsList);
-
-      return {
-         minNps,
-         maxNps,
-      };
-   }
-
-   private prepareItemUrls(itemId: string): MapUrls {
-      return {
-         downloadURL: `/${itemId}/zip.zip`,
-         coverURL: `/${itemId}/cover.jpg`,
-         soundURL: `/${itemId}/sound.mp3`,
-      };
+      return list.filter((item) => item.metadata.duration > 90);
    }
 
    private convertItem(
       item: BeatSaverItem,
       tagsMap: Record<string, number>
    ): Observable<MapEntity> {
-      const version = item.versions[item.versions.length - 1]!;
       this.authorsService.pushAuthor(item.uploader);
 
-      const diffsDetails = version.diffs.map((it) => ({
-         ...it,
-         difficulty: camelCase(it.difficulty) as Difficulty,
-      }));
-
-      const { minNps, maxNps } = this.calcNps(diffsDetails);
-
-      const entity: MapEntity = {
-         id: item.id,
-         name: item.name,
-         description: item.description,
-         author: item.uploader.id,
-         bpm: item.metadata.bpm,
-         duration: item.metadata.duration,
-         songId: null,
-         songName: item.metadata.songName,
-         songSubName: item.metadata.songSubName,
-         songAuthorName: item.metadata.songAuthorName,
-         difs: version.diffs.map(
-            (it) => camelCase(it.difficulty) as Difficulty
-         ),
-         difsDetails: diffsDetails,
-         tags: this.tagsService.idsByTags(item.tags, tagsMap),
-         stats: item.stats,
-         uploaded: new Date(item.uploaded),
-         automapper: item.automapper,
-         ranked: item.ranked,
-         blRanked: false,
-         blRankedDate: null,
-         qualified: item.qualified,
-         createdAt: new Date(item.createdAt),
-         updatedAt: new Date(item.updatedAt),
-         lastPublishedAt: new Date(item.lastPublishedAt),
-         ...this.prepareItemUrls(item.id),
-         originalCoverURL: version.coverURL,
-         originalDownloadURL: version.downloadURL,
-         originalSoundURL: version.previewURL,
-         minNps,
-         maxNps,
-      };
-
-      return of(entity);
+      return of(
+         convertBeatSaverItem(
+            item,
+            this.tagsService.idsByTags(item.tags, tagsMap)
+         )
+      );
    }
 }

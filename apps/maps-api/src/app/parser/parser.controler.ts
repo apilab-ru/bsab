@@ -7,6 +7,10 @@ import { environment } from '../../environments/environment';
 import { SongsService } from './services/songs-service';
 import { firstValueFrom, map } from 'rxjs';
 import { BeatLeaderService } from './services/beat-leader.service';
+import { ErrorsService } from '@utils/exceptions/errors-service';
+
+/** The errors table keeps the rows of the last 30 days. */
+const ERRORS_KEEP_DAYS = 30;
 
 @ApiTags('parser')
 @Controller('parser')
@@ -19,7 +23,8 @@ export class ParserController {
       private parserService: ParserBeatSaverService,
       private songsService: SongsService,
       private beatLeaderService: BeatLeaderService,
-      private settingsService: SettingsService
+      private settingsService: SettingsService,
+      private errorsService: ErrorsService
    ) {}
 
    @Cron('0 23 22 * * *')
@@ -71,6 +76,13 @@ export class ParserController {
    @Cron('0 0 0 * * */3')
    updateBlRankedJob(): Promise<void> {
       return this.runJob('updateBlRanked', () => this.updateBlRanked());
+   }
+
+   @Cron('0 0 3 * * *')
+   deleteOldErrorsJob(): Promise<void> {
+      return this.runJob('deleteOldErrors', () =>
+         this.errorsService.deleteOlderThan(ERRORS_KEEP_DAYS)
+      );
    }
 
    @Get('songs')

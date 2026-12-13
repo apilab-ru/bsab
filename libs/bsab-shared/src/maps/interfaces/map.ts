@@ -5,7 +5,7 @@ export enum OrderField {
    minNps = 'maps.minNps',
    maxNps = 'maps.maxNps',
    bpm = 'maps.bpm',
-   score = 'JSON_EXTRACT(maps.stats, "$.score")',
+   score = 'maps.score',
    blRankedDate = 'maps.blRankedDate',
 }
 

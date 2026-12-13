@@ -18,9 +18,21 @@ import { TagEntity } from '../entites/tag.entity';
 import { camelCase } from 'lodash';
 
 const TAGS_CAST_MAP = {
-   hipHop: 'hipHopRock',
+   hipHop: 'hipHopRap',
    drumNBass: 'drumAndBass',
 };
+
+/**
+ * Converts source tag names to the stored names. Removes empty names and duplicates.
+ */
+function prepareTagNames(tags: string[]): string[] {
+   const names = tags
+      .map((it) => camelCase(it))
+      .map((tag) => TAGS_CAST_MAP[tag] ?? tag)
+      .filter((tag) => !!tag);
+
+   return [...new Set(names)];
+}
 
 @Injectable()
 export class TagsService {
@@ -53,11 +65,9 @@ export class TagsService {
          return [];
       }
 
-      const preparedTags = tags
-         .map((it) => camelCase(it))
-         .map((tag) => (TAGS_CAST_MAP[tag] ? TAGS_CAST_MAP[tag] : tag));
-
-      return preparedTags.map((tag) => tagsMap[camelCase(tag)]);
+      return prepareTagNames(tags)
+         .map((tag) => tagsMap[tag])
+         .filter((id) => Number.isInteger(id));
    }
 
    findTags(tagsInput: string[]): Observable<Record<string, number>> {
@@ -65,9 +75,11 @@ export class TagsService {
          return of({});
       }
 
-      const tags = tagsInput
-         .map((it) => camelCase(it))
-         .map((tag) => (TAGS_CAST_MAP[tag] ? TAGS_CAST_MAP[tag] : tag));
+      const tags = prepareTagNames(tagsInput);
+
+      if (!tags.length) {
+         return of({});
+      }
 
       return this.list$.pipe(
          take(1),
@@ -92,7 +104,15 @@ export class TagsService {
    private addTags(tags: string[]): Observable<void> {
       const list = tags.map((name) => ({ name }));
 
-      return from(this.repository.save(list)).pipe(mapTo(undefined));
+      // Another request can add the same tag at the same time. The name is unique.
+      return from(
+         this.repository
+            .createQueryBuilder()
+            .insert()
+            .values(list)
+            .orIgnore()
+            .execute()
+      ).pipe(mapTo(undefined));
    }
 
    private loadMap(): Promise<Record<string, number>> {

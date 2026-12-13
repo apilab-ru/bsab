@@ -11,14 +11,19 @@ export class SettingsService {
       this.repository = connection.getRepository(SettingsEntity);
    }
 
-   updateSettings(id: string, data: unknown): void {
-      this.repository
+   /**
+    * Saves the settings. It writes a failed save to the log, so a caller does not have to wait.
+    */
+   updateSettings(id: string, data: unknown): Promise<void> {
+      return this.repository
          .save({
             id,
             data,
          })
-         .catch((error) =>
-            this.logger.error(`Settings ${id} were not saved`, error?.stack)
+         .then(
+            () => undefined,
+            (error) =>
+               this.logger.error(`Settings ${id} were not saved`, error?.stack)
          );
    }
 }

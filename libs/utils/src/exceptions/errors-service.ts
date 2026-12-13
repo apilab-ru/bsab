@@ -1,11 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Connection, Repository } from 'typeorm';
+import { Connection, LessThan, Repository } from 'typeorm';
 import { ErrorEntity } from './entities/error.entity';
 import { StringableObject } from './stringable-object';
-import { FindManyOptions } from 'typeorm/find-options/FindManyOptions';
-import { ObjectId } from 'typeorm/driver/mongodb/typings';
-import { FindOptionsWhere } from 'typeorm/find-options/FindOptionsWhere';
-import { DeleteResult } from 'typeorm/query-builder/result/DeleteResult';
 
 @Injectable()
 export class ErrorsService {
@@ -16,39 +12,38 @@ export class ErrorsService {
       this.repository = connection.getRepository(ErrorEntity);
    }
 
-   addError(error: Error | object, data: unknown): void {
+   /**
+    * Saves an error. It writes a failed save to the log, so a caller does not have to wait.
+    */
+   addError(error: Error | object, data: unknown): Promise<void> {
       if (!(error instanceof Error)) {
          error = new StringableObject(error);
       }
 
       const text = error.toString();
 
-      this.repository
+      return this.repository
          .save({
             error: text,
             data: JSON.stringify(data),
          })
-         .catch((saveError) =>
-            this.logger.error(`Error was not saved: ${text}`, saveError?.stack)
+         .then(
+            () => undefined,
+            (saveError) =>
+               this.logger.error(
+                  `Error was not saved: ${text}`,
+                  saveError?.stack
+               )
          );
    }
 
-   loadErrors(options?: FindManyOptions<ErrorEntity>): Promise<ErrorEntity[]> {
-      return this.repository.find(options);
-   }
+   /**
+    * Deletes the errors that are older than the given number of days. Returns the number of deleted rows.
+    */
+   async deleteOlderThan(days: number): Promise<number> {
+      const date = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      const result = await this.repository.delete({ date: LessThan(date) });
 
-   deleteErrors(
-      criteria:
-         | string
-         | string[]
-         | number
-         | number[]
-         | Date
-         | Date[]
-         | ObjectId
-         | ObjectId[]
-         | FindOptionsWhere<ErrorEntity>
-   ): Promise<DeleteResult> {
-      return this.repository.delete(criteria);
+      return result.affected ?? 0;
    }
 }
