@@ -9,6 +9,7 @@ export default {
    },
    testEnvironment: 'node',
    testMatch: ['<rootDir>/integration/**/*.integration.ts'],
+   setupFiles: ['<rootDir>/integration/env.ts'],
    transform: {
       '^.+\\.[tj]s$': 'ts-jest',
    },
