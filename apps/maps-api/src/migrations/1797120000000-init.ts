@@ -42,7 +42,7 @@ const UP: string[] = [
       "originalCoverURL" text,
       "originalSoundURL" text
    )`,
-   'CREATE INDEX maps_created_idx ON maps ("createdAt" DESC, id DESC)',
+   'CREATE INDEX maps_created_idx ON maps ("createdAt" DESC NULLS LAST, id DESC)',
    'CREATE INDEX maps_score_idx ON maps (score DESC NULLS LAST, id DESC)',
    'CREATE INDEX maps_tags_idx ON maps USING gin (tags)',
    'CREATE INDEX maps_song_idx ON maps ("songId")',
