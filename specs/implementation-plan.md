@@ -21,12 +21,14 @@ The VPS uses fewer resources, because it runs only one database server. The `map
 
 ### Decisions
 
-| ID   | Decision                                                                                                          |
-| ---- | ----------------------------------------------------------------------------------------------------------------- |
-| PD-1 | The purpose is to decrease the resource usage of the VPS.                                                         |
-| PD-2 | A maintenance stop of a maximum of 1 hour is permitted.                                                           |
-| PD-3 | The database uses the PostgreSQL 17 server on the same VPS. MySQL stops after the migration.                      |
-| PD-6 | The databases `crm_lang`, `filecab` and `leads` are not important. Only a backup is necessary before MySQL stops. |
+| ID   | Decision                                                                                                                                |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| PD-1 | The purpose is to decrease the resource usage of the VPS.                                                                               |
+| PD-2 | A maintenance stop of a maximum of 1 hour is permitted.                                                                                 |
+| PD-3 | The database uses the PostgreSQL 17 server on the same VPS. MySQL stops after the migration.                                            |
+| PD-6 | The databases `crm_lang`, `filecab` and `leads` are not important. Only a backup is necessary before MySQL stops.                       |
+| PD-4 | Keep TypeORM. Do not change to Prisma at the same time. Two large changes together make errors difficult to find.                       |
+| PD-5 | For an unknown BeatLeader date, the API returns `NULL` and the new `blRanked` flag. The `web` application does not read `blRankedDate`. |
 
 ### Current state
 
@@ -126,48 +128,58 @@ One day is one working day of one developer who knows the repository.
 
 #### Step 2. Local and CI environment
 
-- [ ] Add a setup command for a local PostgreSQL 17 database.
+- [x] Add a setup command for a local PostgreSQL 17 database.
 - [x] Add a setting that turns off the cron jobs. Rehearsals must not start the parsers.
-- [ ] Run the integration tests with PostgreSQL 17 in GitHub Actions before the deployment job.
+- [x] Run the integration tests with PostgreSQL 17 in GitHub Actions before the deployment job.
+
+Result (2026-12-13): `apps/maps-api/README.md` gives the local setup (`createdb`, `npx nx db-migrate maps-api`). The workflow `test.yml` runs for pull requests, and `deploy-apps.yml` calls it before `build`. The workflow has not run on GitHub yet.
 
 #### Step 3. Schema and entities
 
 Context: `mapEntity.ts`, `song.entity.ts`, `settings.entity.ts`, `error.entity.ts`, `user.entity.ts`, `userMapShowEntity.ts`, `db-config.ts`.
 
-- [ ] Change the driver and the connection settings. Remove the `charset` setting. Set a small connection pool.
-- [ ] Set an explicit type and the `NULL` rule for each column (PG-2, PG-3, PG-9 to PG-12).
-- [ ] Write the first migration and a command that runs migrations.
-- [ ] Add unique indexes for the views, `tags.name` and the user email.
-- [ ] Add a GIN index for `maps.tags`, one trigram index for the search and indexes for the date and the score.
-- [ ] Use `text` for `authors.avatar` and `authors.name` (DATA-7).
-- [ ] Delete `errors` rows that are older than 30 days automatically (DATA-8).
+- [x] Change the driver and the connection settings. Remove the `charset` setting. Set a small connection pool.
+- [x] Set an explicit type and the `NULL` rule for each column (PG-2, PG-3, PG-9 to PG-12).
+- [x] Write the first migration and a command that runs migrations.
+- [x] Add unique indexes for the views, `tags.name` and the user email.
+- [x] Add a GIN index for `maps.tags`, one trigram index for the search and indexes for the date and the score.
+- [x] Use `text` for `authors.avatar` and `authors.name` (DATA-7).
+- [x] Delete `errors` rows that are older than 30 days automatically (DATA-8).
+
+Result (2026-12-13): the production build made the schema in an empty database and `GET /bsab/maps/list` returned an empty list. `maps_created_idx` uses `NULLS LAST`. With the default order, the date list did not use the index.
 
 #### Step 4. Queries
 
 Context: `maps-service.ts`, `interfaces/map.ts`, `beat-leader.service.ts`, `songs-service.ts`, `users.service.ts`.
 
-- [ ] Change the tag, score and BeatLeader conditions (PG-1, PG-3, PG-7).
-- [ ] Change the search, the login and the song match (PG-4).
-- [ ] Change the Recommended filter, the sort order and the view import (PG-5, PG-6, PG-8).
-- [ ] Remove the MySQL zero date and correct the date format in `beat-leader.service.ts` (DATA-4).
+- [x] Change the tag, score and BeatLeader conditions (PG-1, PG-3, PG-7).
+- [x] Change the search, the login and the song match (PG-4).
+- [x] Change the Recommended filter, the sort order and the view import (PG-5, PG-6, PG-8).
+- [x] Remove the MySQL zero date and correct the date format in `beat-leader.service.ts` (DATA-4).
 - [x] Remove the unused methods `filterIncorrectMaps`, `getErrorsByType` and `parseErrorList` from `parser-beat-saver.service.ts`. `parseErrorList` sets `minNps` to the maximum NPS.
 - [ ] One day after the deployment of change 1, count the new `errors` rows by error text. Only the DATA-3 and DATA-7 errors can remain. Explain each other error.
 - [x] Correct the key `bkRankedDate` in `apps/web/src/app/models/search.ts`. Now the API ignores it and sorts by `createdAt`.
 
+Result (2026-12-13): the code is on the branch `postgresql`. The check of the `errors` rows needs the deployment of change 1.
+
 #### Step 5. Integration tests
 
-- [ ] Test each filter and each sort field with a real PostgreSQL database.
-- [ ] Test the list and the count with the same filter. Test paging with equal sort values.
-- [ ] Test `upsert`, views, login, registration, settings and the parser with fixtures.
+- [x] Test each filter and each sort field with a real PostgreSQL database.
+- [x] Test the list and the count with the same filter. Test paging with equal sort values.
+- [x] Test `upsert`, views, login, registration, settings and the parser with fixtures.
+
+Result (2026-12-13): 23 integration tests pass with a local PostgreSQL 17 (`npx nx test-integration maps-api`).
 
 #### Step 6. Copy script
 
-- [ ] Read MySQL with a read-only account. Write in batches and in one fixed table order.
-- [ ] Convert the values from the two tables above. Stop on an unknown value and show the row ID.
-- [ ] Merge the duplicate tag `hyperpop` and remove the empty tag. Replace the old tag IDs in `maps.tags` and `songs.tags`.
-- [ ] Set each ID sequence to the highest ID after the copy.
-- [ ] Make the script safe to run again from the start.
-- [ ] Compare the row counts and a checksum of the converted rows.
+- [x] Read MySQL with a read-only account. Write in batches and in one fixed table order.
+- [x] Convert the values from the two tables above. Stop on an unknown value and show the row ID.
+- [x] Merge the duplicate tag `hyperpop` and remove the empty tag. Replace the old tag IDs in `maps.tags` and `songs.tags`.
+- [x] Set each ID sequence to the highest ID after the copy.
+- [x] Make the script safe to run again from the start.
+- [x] Compare the row counts and a checksum of the converted rows.
+
+Result (2026-12-13, Mac, dump of 2026-12-02 in a local MySQL 8.4 as `bsab` and `bsab_legacy`): 30 to 37 seconds, all row counts and checksums equal. The second run with `--replace` gave the same checksums. Conversions: 433 of 435 tags (1 merged, 1 empty), 933 maps with `blRanked`, 160 maps with `null` in `tags`, 87 maps with duplicate tags. In this rehearsal, the source and the legacy database were the same dump, so all `maps` dates moved by 3 hours. The dates of a sample of maps were then equal to BeatSaver, except for the milliseconds.
 
 #### Step 7. Data repair from the source services
 
@@ -178,6 +190,8 @@ This step can run after the production change, while the API operates.
 - [ ] Add the maps that are missing (DATA-3).
 - [ ] Load the BeatLeader dates again (DATA-4). Make the songs again (DATA-5).
 - [ ] Keep maps that BeatSaver does not return.
+
+Result (2026-12-13): the script `npx nx repair-maps maps-api` is ready. On the local copy, the preview of 100 maps showed 74 maps with changes: 61 statistics, 20 song links, 13 artists, 7 descriptions, 4 names and 4 dates. 3 maps were not on BeatSaver. `--apply --limit=100` added 14 authors, and the next run continued after the saved map ID. The step runs after the production change.
 
 #### Step 8. Rehearsal
 
@@ -198,7 +212,7 @@ Context: the `server-config` repository.
 - [ ] Change the `DB_*` values in `/etc/maps-api/maps-api.env` and keep a copy of the old file. Turn off the cron jobs.
 - [ ] Merge the branch. The merge deploys `maps-api` and starts the service.
 - [ ] Examine the list, the filters, the login and the views. Then turn on the cron jobs.
-- [ ] Update `.env.example`, the default port `5432` and `apps/maps-api/README.md`. The README still describes PM2.
+- [x] Update `.env.example`, the default port `5432` and `apps/maps-api/README.md`. The README still describes PM2.
 
 #### Step 10. Stop of MySQL
 
@@ -214,13 +228,6 @@ The MySQL server also has the databases `crm_lang`, `filecab` and `leads`. They 
 
 - Before the API accepts writes: restore the old settings file and the old release. Restore both, because the old release cannot use PostgreSQL.
 - After the API accepts writes: the same steps. Export the new views first. The parsers can load the new maps again.
-
-### Open decisions
-
-| ID   | Question                                                 | Recommendation                                                                          |
-| ---- | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| PD-4 | Change from TypeORM to Prisma at the same time?          | No. Two large changes together make errors difficult to find.                           |
-| PD-5 | What does the API return for an unknown BeatLeader date? | `NULL` and the new `blRanked` flag. The `web` application does not read `blRankedDate`. |
 
 ### Verification
 

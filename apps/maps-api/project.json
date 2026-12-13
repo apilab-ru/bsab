@@ -11,14 +11,7 @@
         "outputPath": "dist/apps/maps-api",
         "main": "apps/maps-api/src/main.ts",
         "tsConfig": "apps/maps-api/tsconfig.app.json",
-        "assets": [
-          "apps/maps-api/src/assets",
-          {
-            "input": "apps/maps-api/deploy",
-            "glob": "ecosystem.config.cjs",
-            "output": "."
-          }
-        ],
+        "assets": ["apps/maps-api/src/assets"],
         "target": "node",
         "generatePackageJson": true,
         "compiler": "tsc",
