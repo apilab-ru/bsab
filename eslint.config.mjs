@@ -180,6 +180,14 @@ export default tseslint.config(
     },
   },
 
+  // Command-line scripts print their reports to the console.
+  {
+    files: ['apps/maps-api/scripts/**/*.ts'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
+
   // Build, test runner and tool configuration files run in Node.js.
   {
     files: NODE_CONFIG_FILES,

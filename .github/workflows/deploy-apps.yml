@@ -54,8 +54,12 @@ jobs:
           echo "projects=$projects" >> "$GITHUB_OUTPUT"
           echo "Deployment targets: $projects"
 
+  test:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/test.yml
+
   build:
-    needs: affected
+    needs: [affected, test]
     if: needs.affected.outputs.projects != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 20

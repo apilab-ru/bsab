@@ -1,0 +1,45 @@
+name: Test BSAB apps
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  NX_DAEMON: 'false'
+  NX_ISOLATE_PLUGINS: 'false'
+  NODE_VERSION: 24.14.0
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: bsab
+          POSTGRES_PASSWORD: bsab
+          POSTGRES_DB: bsab_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bsab -d bsab_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npx nx run-many --target=test --all
+      - name: Integration tests
+        env:
+          TEST_DATABASE_URL: postgres://bsab:bsab@localhost:5432/bsab_test
+        run: npx nx test-integration maps-api

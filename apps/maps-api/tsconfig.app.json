@@ -8,6 +8,13 @@
     "target": "es2015",
     "allowSyntheticDefaultImports": true
   },
-  "exclude": ["jest.config.ts", "**/*.spec.ts", "**/*.test.ts"],
+  "exclude": [
+    "jest.config.ts",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "jest.integration.config.ts",
+    "integration/**/*.ts",
+    "scripts/**/*.ts"
+  ],
   "include": ["**/*.ts"]
 }
