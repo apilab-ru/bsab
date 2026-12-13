@@ -26,7 +26,7 @@ Swagger UI: `https://localhost:3000/swagger` (dev, HTTPS with the bundled self-s
 
 | Tag      | Endpoints                                                                                                                                      |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `maps`   | `GET maps/list` (auth optional), `GET maps/:id`, `GET maps/tags`, `POST maps/showed`\*, `POST maps/not-work`, `POST maps/showed-list`          |
+| `maps`   | `GET maps/list` (auth optional), `GET maps/:id`, `GET maps/tags`, `POST maps/showed`\*, `POST maps/not-work`, `POST maps/showed-list`\*        |
 | `users`  | `POST users/login`, `POST users/registration`, `POST users/songs`_, `POST users/artists`_                                                      |
 | `parser` | `GET parser/beat?page&reload`, `GET parser/songs`, `GET parser/songs/load`, `GET parser/songs/bl-ranked`, `GET parser/info`, `GET parser/stop` |
 

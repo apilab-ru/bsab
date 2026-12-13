@@ -7,6 +7,7 @@ import {
 } from '@nestjs/swagger';
 import {
    applyDecorators,
+   BadRequestException,
    Body,
    Controller,
    Get,
@@ -142,16 +143,28 @@ export class MapsController {
    }
 
    @Post('showed-list')
+   @UseGuards(AuthGuard())
+   @ApiBearerAuth()
    @ApiBody({
       schema: {
          properties: {
-            ids: { type: 'array' },
+            ids: { type: 'array', items: { type: 'string' } },
          },
       },
    })
-   markShowedList(@Body('ids') ids: string[]): Promise<BaseRequest> {
+   markShowedList(
+      @Body('ids') ids: unknown,
+      @Request() { user }: { user: User }
+   ): Promise<BaseRequest> {
+      if (
+         !Array.isArray(ids) ||
+         !ids.every((id) => typeof id === 'string' && id)
+      ) {
+         throw new BadRequestException('ids must be a list of map IDs');
+      }
+
       return this.mapsService
-         .markAsShowedList(1, ids)
+         .markAsShowedList(user.id, ids)
          .then(() => BASE_RESPONSE);
    }
 }
