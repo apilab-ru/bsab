@@ -15,6 +15,7 @@ import { SongEntity } from '../entites/song.entity';
 import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
 import { SettingsService } from '@bsab/shared/settings/services/settings-service';
 import { BeatLeaderService } from './beat-leader.service';
+import { prepareSongName } from './song-name';
 
 interface SongMinimal extends Omit<SongEntity, 'id' | 'discId'> {}
 
@@ -34,22 +35,6 @@ export class SongsService {
       connection: Connection
    ) {
       this.songRepo = connection.getRepository(SongEntity);
-   }
-
-   /**
-    * Makes the key of a song name: no spaces at the ends, no accents and lower case.
-    */
-   private prepareName(name?: string): string | null {
-      if (!name || !name.trim()) {
-         return null;
-      }
-
-      return name
-         .trim()
-         .normalize('NFD')
-         .replace(/[\u0300-\u036f]/g, '')
-         .normalize('NFC')
-         .toLocaleLowerCase();
    }
 
    loadSongs() {
@@ -149,9 +134,9 @@ export class SongsService {
          switchMap((entities) => {
             const list: MapWithSong[] = entities.map((item) => ({
                mapItem: item,
-               name: this.prepareName(item.songName),
-               subName: this.prepareName(item.songSubName),
-               band: this.prepareName(item.songAuthorName),
+               name: prepareSongName(item.songName),
+               subName: prepareSongName(item.songSubName),
+               band: prepareSongName(item.songAuthorName),
                duration: item.duration,
                tags: item.tags,
             }));
