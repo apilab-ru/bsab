@@ -67,20 +67,6 @@
         "jestConfig": "apps/maps-api/jest.integration.config.ts",
         "runInBand": true
       }
-    },
-    "copy-mysql": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "TS_NODE_PROJECT=apps/maps-api/scripts/tsconfig.json node --env-file-if-exists=apps/maps-api/.env -r ts-node/register apps/maps-api/scripts/copy-mysql/main.ts",
-        "cwd": "."
-      }
-    },
-    "repair-maps": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "TS_NODE_PROJECT=apps/maps-api/scripts/tsconfig.json node --env-file-if-exists=apps/maps-api/.env -r ts-node/register apps/maps-api/scripts/repair-maps/main.ts",
-        "cwd": "."
-      }
     }
   },
   "tags": []

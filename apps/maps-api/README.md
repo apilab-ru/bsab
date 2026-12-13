@@ -53,7 +53,7 @@ The server reads its settings from environment variables. `src/app/config/config
 
 - **Local:** copy `.env.example` to `apps/maps-api/.env` and fill in the values. `nx serve maps-api` loads it with `node --env-file-if-exists`. Git ignores `.env`.
 - **Production:** `/etc/maps-api/maps-api.env` on the VPS. See [Deployment](#deployment).
-- `nx serve maps-api` starts the cron jobs above. Set `CRON_ENABLED=false` when the parsers must not write, for example in a rehearsal. Use the read-only role when you connect to the production database from a local API.
+- `nx serve maps-api` starts the cron jobs above. Set `CRON_ENABLED=false` when the parsers must not write, for example in a rehearsal. Use the read-only role `bsab_ro` when you connect to the production database from a local API.
 - `src/environments/environment.ts` (dev): no prefix, no delay between parser requests, HTTPS with `src/assets/cert/*.pem`.
 - `src/environments/environment.prod.ts`: prefix `/bsab/`, 30 ms delay between parser requests, plain HTTP.
 - The port comes from `PORT` (default `3000`).
@@ -93,7 +93,7 @@ The integration tests delete all objects in the test database and run the real m
 
 ### Connect to production PostgreSQL through SSH
 
-Use Node.js 24 and the read-only PostgreSQL role to test map reads against production. You need SSH access to the VPS and the password of this role.
+Use Node.js 24 and the read-only PostgreSQL role `bsab_ro` to test map reads against production. You need SSH access to the VPS and the password of this role.
 
 1. Open a terminal and start the tunnel. Leave this terminal open while you use the API.
 
@@ -110,8 +110,8 @@ Use Node.js 24 and the read-only PostgreSQL role to test map reads against produ
    DB_HOST=127.0.0.1
    DB_PORT=15432
    DB_DATABASE=bsab
-   DB_USERNAME=<read-only role>
-   DB_PASSWORD=<read-only role password>
+   DB_USERNAME=bsab_ro
+   DB_PASSWORD=<password from /root/bsab-ro.env on the VPS>
    CRON_ENABLED=false
    ```
 
@@ -131,17 +131,6 @@ Use Node.js 24 and the read-only PostgreSQL role to test map reads against produ
 
 4. When you finish, press `Ctrl+C` in the API terminal, then in the SSH terminal.
 
-### Migration scripts
-
-These scripts run on a developer computer. The server does not need them. See [PostgreSQL migration](../../specs/postgresql-migration.md).
-
-| Command                                     | Purpose                                                                                                |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `npx nx copy-mysql maps-api [-- --replace]` | Copy MySQL to PostgreSQL. Needs `SOURCE_MYSQL_URL`, `TARGET_DATABASE_URL` and `LEGACY_MYSQL_DATABASE`. |
-| `npx nx repair-maps maps-api [-- --apply]`  | Load all maps from BeatSaver again. Without `--apply`, it shows the changes for 100 maps. Uses `DB_*`. |
-
-Run each command with `-- --help` for all options.
-
 ## Deployment
 
 A push to `master` runs `.github/workflows/deploy-apps.yml`. It runs the tests, builds `maps-api` for production and sends the release to the VPS. The VPS runs it as `maps-api.service` from `/opt/maps-api`. The service loads `/etc/maps-api/maps-api.env`. A failed health check restores the previous release, not the settings file. Nginx proxies `/bsab/` to port 3000. The `server-config` repository owns the service, the receiver and the database role.
@@ -158,7 +147,7 @@ src/app/
   config/   config from environment variables, DB options and the entity list
 src/migrations/   TypeORM migrations
 integration/      integration tests with PostgreSQL
-scripts/          migrate, copy-mysql and repair-maps
+scripts/          migrate
 ```
 
 Related libraries: `libs/bsab-shared` (entities, services, auth) and `libs/bsab-models` (shared interfaces).

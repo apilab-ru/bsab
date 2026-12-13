@@ -10,7 +10,6 @@
     "**/*.test.ts",
     "**/*.spec.ts",
     "**/*.d.ts",
-    "integration/**/*.ts",
-    "scripts/**/*.spec.ts"
+    "integration/**/*.ts"
   ]
 }
