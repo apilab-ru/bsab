@@ -128,4 +128,4 @@ jobs:
             cat release.tar.gz
           } | ssh -T -i "$RUNNER_TEMP/bsab-key" \
             -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            -o "UserKnownHostsFile=$RUNNER_TEMP/bsab-known-hosts" bsab-actions@92.53.119.95
+            -o "UserKnownHostsFile=$RUNNER_TEMP/bsab-known-hosts" bsab-actions@107.173.165.46
