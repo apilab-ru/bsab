@@ -1,6 +1,6 @@
 import styles from './profile.module.scss';
 import Header from '../../layout/header/header';
-import { type FormEvent, useRef, useState } from 'react';
+import { type FormEvent, useRef } from 'react';
 import { mapsApiService } from '../../../services/maps-api-service';
 import { usersApiService } from '../../../services/users-api.service';
 import Button from '@mui/material/Button';
@@ -9,8 +9,6 @@ import { setConfig, type UserState } from '../../../store/user/store';
 import { type RootState } from '../../../store/store';
 import { buildForm } from '@shared/forms/build-form';
 import { Input } from '@bsab/ui-kit/input/input';
-import { observer } from 'mobx-react';
-import { userService } from '../../../store-mobx/user-service';
 
 const Profile = () => {
   const dispatch = useDispatch();
@@ -21,8 +19,6 @@ const Profile = () => {
   const { user, config } = useSelector<RootState, UserState>(
     (state) => state.user
   );
-
-  const [userTest] = useState(() => userService);
 
   const importShowedItems = () => {
     const ids = JSON.parse(showedIdsRef.current!.value);
@@ -47,8 +43,6 @@ const Profile = () => {
   return (
     <div>
       <Header />
-
-      <p>{JSON.stringify(userTest.user)}</p>
 
       <div className={styles.content}>
         <div className={styles.row}>
@@ -115,4 +109,4 @@ const Profile = () => {
   );
 };
 
-export default observer(Profile);
+export default Profile;

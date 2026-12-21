@@ -63,8 +63,7 @@ src/app
 │   ├── maps/               maps-root → maps → maps-page → maps-toolbar / maps-list → map-card; map-dialog → map-description; search-box / filter-buttons / filter-chips / order-control / tags
 │   └── user/               auth dialog (login + registration), profile page
 ├── services/               API clients (maps, users, local API) and filter → URL helper
-├── store/                  Redux Toolkit store (main state)
-└── store-mobx/             experimental MobX user service (only used for a debug print on /profile)
+└── store/                  Redux Toolkit store (main state)
 ```
 
 ### State (Redux Toolkit + redux-observable)
@@ -113,11 +112,10 @@ logged in, calls `POST /maps/showed`.
 - `@bsab/ui-kit`: `MapPlayer` (iframe viewer), difficulty names, `ProgressLoader`, `Input`, tag list
 - `@bsab/api`: `MapDetail`, `PageResponse`, `FilterKey`, `OrderField`, `User`, …
 - `@shared`: `buildForm`, `StorePayload`, `makeCheckAction`, `hashCodeNumber`
-- MUI 5, notistack, date-fns, lodash, axios, rxjs, mobx
+- MUI 5, notistack, date-fns, lodash, axios, rxjs
 
 ## Known rough edges
 
-- `store-mobx/user-service.ts` is a prototype. It emits a fake user every 3 s and is printed on `/profile`.
 - `App` dispatches `userLoad()` on every render, not inside an effect.
 - The "Import liked songs" and "Parsing" buttons on `/profile` don't do anything yet.
 - `plans.md` holds the TODO list (in Russian).
