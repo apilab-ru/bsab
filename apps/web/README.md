@@ -38,10 +38,10 @@ client-side routes fall back to `index.html`.
 
 ## Routes
 
-| Path       | Component                | Purpose                                                                         |
-| ---------- | ------------------------ | ------------------------------------------------------------------------------- |
-| `/`        | `modules/maps/maps-root` | Map list with filter, sorting, infinite scroll and the details/player dialog    |
-| `/profile` | `modules/user/profile`   | Import IDs of maps you have already seen, and edit the user config (`localApi`) |
+| Path       | Component                | Purpose                                                                          |
+| ---------- | ------------------------ | -------------------------------------------------------------------------------- |
+| `/`        | `modules/maps/maps-root` | Map list with filter, sorting, infinite scroll and the details/player dialog     |
+| `/profile` | `modules/user/profile`   | Import viewed map IDs and liked song titles, and save or clear the local API URL |
 
 ### URL state
 
@@ -117,5 +117,4 @@ logged in, calls `POST /maps/showed`.
 ## Known rough edges
 
 - `App` dispatches `userLoad()` on every render, not inside an effect.
-- The "Import liked songs" and "Parsing" buttons on `/profile` don't do anything yet.
 - `plans.md` holds the TODO list (in Russian).

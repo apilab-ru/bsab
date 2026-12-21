@@ -1,6 +1,6 @@
 import styles from './theme-toggle.module.scss';
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
+import { ReactComponent as MoonIcon } from '../../../../assets/icons/moon.svg';
+import { ReactComponent as SunIcon } from '../../../../assets/icons/sun.svg';
 import IconButton from '@mui/material/IconButton';
 import { useDispatch, useSelector } from 'react-redux';
 import { ThemeMode } from '../../../models/theme';
@@ -25,9 +25,9 @@ export function ThemeToggle() {
       onClick={() => dispatch(setTheme(nextMode))}
     >
       {isDark ? (
-        <DarkModeIcon fontSize="small" />
+        <MoonIcon width={20} height={20} aria-hidden="true" />
       ) : (
-        <LightModeIcon fontSize="small" />
+        <SunIcon width={20} height={20} aria-hidden="true" />
       )}
     </IconButton>
   );

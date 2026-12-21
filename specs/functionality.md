@@ -45,6 +45,38 @@ The `maps-api` server creates accounts and logs users in.
 
 - Run `npx nx test maps-api`.
 
+## Profile and settings
+
+### Purpose
+
+The profile page lets the user import viewed maps and liked songs. It also lets the user set the local API URL.
+
+### Requirements
+
+| ID         | Requirement                                                                                                                                                          |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PROFILE-1  | The page has three sections: Import viewed maps, Import liked songs and Local API settings.                                                                          |
+| PROFILE-2  | Each import accepts a JSON array of non-empty strings. The viewed maps import requires at least one map ID.                                                          |
+| PROFILE-3  | The viewed maps import adds map IDs to the viewing history. It keeps the existing history and ignores duplicate IDs.                                                 |
+| PROFILE-4  | The liked songs import replaces the list of song titles for the Recommended filter. An empty array clears the list.                                                  |
+| PROFILE-5  | The page tells the user that the liked songs import replaces the current list.                                                                                       |
+| PROFILE-6  | Only a logged-in user can send an import request. The page shows a message when the user must log in.                                                                |
+| PROFILE-7  | The page shows an error for invalid input or a failed request. The page keeps the input when the request fails.                                                      |
+| PROFILE-8  | The import button is disabled while its request is in progress. The page shows a success notification after the request succeeds.                                    |
+| PROFILE-9  | The local API field accepts an HTTP or HTTPS base URL without a query or fragment. It also accepts an empty value. The Save settings button saves it in the browser. |
+| PROFILE-10 | The Clear button removes the local API URL from the saved settings and clears the field.                                                                             |
+| PROFILE-11 | The page shows a notification when the user saves or clears the local API URL.                                                                                       |
+| PROFILE-12 | Each section shows instructions for its fields. On a small screen, the instructions and fields are in one column.                                                    |
+| PROFILE-13 | The page uses the selected theme. The page does not scroll horizontally on a screen that is 390 px wide.                                                             |
+
+### Verification
+
+- Open the page in each theme at widths of 1536 px and 390 px.
+- Try to import invalid JSON. Make sure that the browser sends no request and shows an error.
+- Import viewed maps two times. Make sure that both requests succeed and the history has no duplicate IDs.
+- Import a list of liked songs. Make sure that the Recommended filter uses the new list.
+- Save a local API URL. Reload the page. Make sure that the field has the saved URL. Clear the field with the Clear button. Reload the page again.
+
 ## Web appearance
 
 ### Purpose

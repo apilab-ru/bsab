@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { type RootState } from '../../../store/store';
 import { type UserState } from '../../../store/user/store';
-import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import { ReactComponent as UserIcon } from '../../../../assets/icons/user.svg';
 import Button from '@mui/material/Button';
 import { Auth } from '../../user/auth/auth';
 import ThemeToggle from '../theme-toggle/theme-toggle';
@@ -39,7 +39,7 @@ const Header: FC<HeaderProps> = ({ children }) => {
             to="/profile"
             aria-label={user.name || 'Profile'}
           >
-            <PersonOutlineIcon fontSize="small" />
+            <UserIcon width={20} height={20} aria-hidden="true" />
             <span className={styles.actionLabel}>{user.name || 'Profile'}</span>
           </NavLink>
         ) : (
@@ -49,7 +49,7 @@ const Header: FC<HeaderProps> = ({ children }) => {
             variant="outlined"
             aria-label="Log in"
           >
-            <PersonOutlineIcon fontSize="small" />
+            <UserIcon width={20} height={20} aria-hidden="true" />
             <span className={styles.actionLabel}>Log in</span>
           </Button>
         )}

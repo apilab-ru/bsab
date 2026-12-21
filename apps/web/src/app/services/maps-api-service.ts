@@ -91,7 +91,11 @@ class MapsApiService {
             'Content-Type': 'application/json',
             Authorization: 'Bearer ' + userToken,
          },
-      }).then((res) => res.json());
+      }).then((res) => {
+         if (!res.ok) {
+            throw new Error('Import request failed: ' + res.status);
+         }
+      });
    }
 
    private authHeaders(userToken?: string): Record<string, string> {
