@@ -10,14 +10,9 @@ import { OrderDirection } from '@bsab/api/request/request';
 import { MapsService } from '@bsab/shared/maps';
 import { In } from 'typeorm';
 import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
+import { type BeatLeaderUpdate } from '../models/beat-leader-update';
 
 // Documentation https://api.beatleader.xyz/swagger/index.html
-
-/** The result of a BeatLeader update for one map. */
-export interface BeatLeaderUpdate {
-   id: string;
-   blRankedDate: Date | null;
-}
 
 @Injectable()
 export class BeatLeaderService {

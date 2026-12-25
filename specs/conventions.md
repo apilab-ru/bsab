@@ -6,6 +6,7 @@ Rules marked **(ESLint)** are enforced by `eslint.config.mjs`. Rules marked **(f
 
 ## Functions
 
+- Write an explicit return type for each function and method.
 - Add a short JSDoc comment to every module-level function declaration. This includes helpers that are not exported.
 - Put a blank line before a function declaration. When the function has a JSDoc comment, put the blank line before the comment. **(format)**
 - Put a blank line before `if` and `return` statements when another statement precedes them in the same block. **(format)**
@@ -24,6 +25,7 @@ Rules marked **(ESLint)** are enforced by `eslint.config.mjs`. Rules marked **(f
 
 ## Types and models
 
+- Prefer interfaces for named object shapes. Declare interfaces in model files.
 - Use primitive types (`string`, `number`) for individual IDs, timestamps, versions and cursors. Do not use branded types or aliases for them.
 - Prefer string enums to derived `as const` value sets. Use `Object.values(EnumName)`. Keep the serialized values.
 - Put shared model declarations in a `models/` directory. Shared models are enums, model constants, interfaces and types that more than one module uses.

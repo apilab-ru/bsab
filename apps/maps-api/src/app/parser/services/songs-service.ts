@@ -12,16 +12,11 @@ import {
    Repository,
 } from 'typeorm';
 import { SongEntity } from '../entites/song.entity';
-import { MapEntity } from '@bsab/shared/maps/entites/mapEntity';
 import { SettingsService } from '@bsab/shared/settings/services/settings-service';
 import { BeatLeaderService } from './beat-leader.service';
 import { prepareSongName } from './song-name';
-
-interface SongMinimal extends Omit<SongEntity, 'id' | 'discId'> {}
-
-interface MapWithSong extends SongMinimal {
-   mapItem: MapEntity;
-}
+import { type SongMetadataImportResult } from '../models/song-import-result';
+import { type MapWithSong, type SongMinimal } from './model-songs-service';
 
 @Injectable()
 export class SongsService {
@@ -37,7 +32,7 @@ export class SongsService {
       this.songRepo = connection.getRepository(SongEntity);
    }
 
-   loadSongs() {
+   loadSongs(): Observable<SongMetadataImportResult> {
       return from(
          this.songRepo.find({
             take: 20,
@@ -193,7 +188,7 @@ export class SongsService {
 
    private async addSong(
       item: SongMinimal
-   ): Promise<{ id: number; tags: number[] }> {
+   ): Promise<Pick<SongEntity, 'id' | 'tags'>> {
       const existSongList = await this.songRepo.find({
          where: {
             name: item.name,
