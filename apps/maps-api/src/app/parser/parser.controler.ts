@@ -1,5 +1,6 @@
-import { ApiQuery, ApiTags } from '@nestjs/swagger';
-import { Controller, Get, Logger, Query } from '@nestjs/common';
+import { ApiBearerAuth, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { Controller, Get, Logger, Query, UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 import { ParserBeatSaverService } from './services/parser-beat-saver.service';
 import { SettingsService } from '@bsab/shared/settings/services/settings-service';
 import { Cron } from '@nestjs/schedule';
@@ -8,11 +9,14 @@ import { SongsService } from './services/songs-service';
 import { firstValueFrom, map } from 'rxjs';
 import { BeatLeaderService } from './services/beat-leader.service';
 import { ErrorsService } from '@utils/exceptions/errors-service';
+import { ParserAdminGuard } from './parser-admin.guard';
 
 /** The errors table keeps the rows of the last 30 days. */
 const ERRORS_KEEP_DAYS = 30;
 
 @ApiTags('parser')
+@ApiBearerAuth()
+@UseGuards(AuthGuard(), ParserAdminGuard)
 @Controller('parser')
 export class ParserController {
    private readonly logger = new Logger(ParserController.name);

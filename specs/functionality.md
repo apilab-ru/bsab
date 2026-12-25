@@ -45,6 +45,27 @@ The `maps-api` server creates accounts and logs users in.
 
 - Run `npx nx test maps-api`.
 
+## Parser access
+
+### Purpose
+
+Administrators use the `maps-api` parser routes to run and monitor imports.
+
+### Requirements
+
+| ID       | Requirement                                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| PARSER-1 | All `/parser/` routes require a valid bearer token for an administrator.                                                       |
+| PARSER-2 | `ADMIN_USER_IDS` lists administrator user IDs. Use commas to separate the IDs.                                                 |
+| PARSER-3 | If `ADMIN_USER_IDS` is empty or absent, no user has administrator access to the parser.                                        |
+| PARSER-4 | The server returns `401` if authentication fails. It returns `403` for an authenticated user whose ID is absent from the list. |
+
+### Verification
+
+- Send a request to a parser route without a token. Make sure that the response is `401`.
+- Send a request with the token of a user whose ID is absent from the list. Make sure that the response is `403`.
+- Send `GET /parser/info` with the token of a listed user. Make sure that the response is `200`.
+
 ## Profile and settings
 
 ### Purpose

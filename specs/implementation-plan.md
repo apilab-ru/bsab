@@ -84,7 +84,6 @@ Context: `songs-service.ts`, `songs-meta-api.service.ts`, `tags-service.ts`.
 - [ ] Send requests one after the other, below the rate limit. Obey the `429` response.
 - [ ] Isolate the error of each song and save it with `ErrorsService` (P-2).
 - [ ] Try failed songs again. Try songs with no result again after a longer delay (P-3).
-- [ ] Protect the manual import endpoint (P-7).
 - [ ] Add unit tests for the match, the retry, the rate limit and the tag mapping. Use fixtures.
 
 #### Step 4. API
@@ -129,7 +128,7 @@ Estimate: 2 to 3 days. Show the genres that are already in `maps.tags`, load the
 | D-1 | Full plan or smaller option?                         | Full plan. The user sees wrong genres with the smaller option.               |
 | D-2 | Keep the current import on until the release?        | Turn it off. It continues to add unverified genres to `maps.tags`.           |
 | D-3 | Show all the Discogs styles or only a selected list? | Show the styles that have a minimum of 50 maps. Find the others with search. |
-| D-4 | Who can start a manual import?                       | Only an authenticated administrator. The user model has no roles now.        |
+| D-4 | Who can start a manual import?                       | Decided. Only an authenticated user listed in `ADMIN_USER_IDS`.              |
 
 ### Verification
 

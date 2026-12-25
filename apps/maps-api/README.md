@@ -33,23 +33,26 @@ Swagger UI: `https://localhost:3000/swagger` (dev, HTTPS with the bundled self-s
 
 \* Requires `Authorization: Bearer <token>`.
 
+All `/parser/` routes require a bearer token for a user listed in `ADMIN_USER_IDS`. Send the token in the `Authorization: Bearer <token>` header.
+
 `maps/list` query parameters: `limit`, `offset`, `search`, `tagsPositive`, `tagsNegative`, `npsFrom`, `npsTo`, `orderField`, `orderDirection`.
 
 ## Configuration
 
 The server reads its settings from environment variables. `src/app/config/config.ts` loads them and stops at startup with the name of the first missing variable.
 
-| Variable          | Required | Purpose                                          |
-| ----------------- | -------- | ------------------------------------------------ |
-| `DB_HOST`         | Yes      | PostgreSQL host                                  |
-| `DB_PORT`         | No       | PostgreSQL port. Default: `5432`                 |
-| `DB_USERNAME`     | Yes      | PostgreSQL role                                  |
-| `DB_PASSWORD`     | Yes      | PostgreSQL password                              |
-| `DB_DATABASE`     | Yes      | PostgreSQL database                              |
-| `DISCSONGS_URL`   | Yes      | Discogs API URL                                  |
-| `DISCSONGS_TOKEN` | Yes      | Discogs API token                                |
-| `CRON_ENABLED`    | No       | `false` turns off the cron jobs. Default: `true` |
-| `PORT`            | No       | HTTP port. Default: `3000`                       |
+| Variable          | Required | Purpose                                                                                               |
+| ----------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `DB_HOST`         | Yes      | PostgreSQL host                                                                                       |
+| `DB_PORT`         | No       | PostgreSQL port. Default: `5432`                                                                      |
+| `DB_USERNAME`     | Yes      | PostgreSQL role                                                                                       |
+| `DB_PASSWORD`     | Yes      | PostgreSQL password                                                                                   |
+| `DB_DATABASE`     | Yes      | PostgreSQL database                                                                                   |
+| `DISCSONGS_URL`   | Yes      | Discogs API URL                                                                                       |
+| `DISCSONGS_TOKEN` | Yes      | Discogs API token                                                                                     |
+| `CRON_ENABLED`    | No       | `false` turns off the cron jobs. Default: `true`                                                      |
+| `ADMIN_USER_IDS`  | No       | Comma-separated user IDs that can access `/parser/`. An empty list denies all manual parser requests. |
+| `PORT`            | No       | HTTP port. Default: `3000`                                                                            |
 
 - **Local:** copy `.env.example` to `apps/maps-api/.env` and fill in the values. `nx serve maps-api` loads it with `node --env-file-if-exists`. Git ignores `.env`.
 - **Production:** `/etc/maps-api/maps-api.env` on the VPS. See [Deployment](#deployment).

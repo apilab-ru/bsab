@@ -10,9 +10,10 @@ import { MapsService, TagsService } from '@bsab/shared/maps';
 import { SongsService } from './services/songs-service';
 import { SongsMetaApiService } from './services/songs-meta-api.service';
 import { BeatLeaderService } from './services/beat-leader.service';
+import { AuthModule } from '@bsab/shared/auth/auth.module';
 
 @Module({
-   imports: [HttpModule, TypeOrmModule.forFeature([])],
+   imports: [HttpModule, TypeOrmModule.forFeature([]), AuthModule],
    controllers: [ParserController],
    providers: [
       ParserBeatSaverService,

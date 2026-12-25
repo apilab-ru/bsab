@@ -4,6 +4,9 @@ Tools for **Beat Saber** custom maps: a public map catalogue and a local compani
 
 App: https://bsab.apilab.ru/
 
+## Schema
+<img src="specs/schema.svg" width="100%">
+
 ## Projects
 
 | Project                                     | Type | What it is                                                                                  |
